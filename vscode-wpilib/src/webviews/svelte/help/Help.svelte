@@ -14,8 +14,8 @@
     <p>
       Welcome to WPILib Help! Thank you for alpha testing the Systemcore and 2027 WPILib. Please see
       <a href="https://github.com/wpilibsuite/SystemcoreTesting/">
-        https://github.com/wpilibsuite/SystemcoreTesting/</a
-      >
+        https://github.com/wpilibsuite/SystemcoreTesting/
+      </a>
       for the expectations for testing and to provide your feedback.
     </p>
 
