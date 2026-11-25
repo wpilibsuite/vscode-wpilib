@@ -31,12 +31,8 @@ export abstract class WebViewBase {
       const defaultDomain = localeDomains[0];
       const scriptBlocks = localeDomains
         .map((domain) => {
-          const localeJson = JSON.stringify(loadLocaleFile(domain)).replace(
-            /<\/(script)/gi,
-            '<\\/$1'
-          );
           const defaultAttr = defaultDomain === domain ? ' data-default-domain' : '';
-          return `<script data-locale data-domain="${domain}"${defaultAttr} type="application/json">${localeJson}</script>`;
+          return `<script data-locale data-domain="${domain}"${defaultAttr} type="application/json">${JSON.stringify(loadLocaleFile(domain))}</script>`;
         })
         .join('\n');
 
