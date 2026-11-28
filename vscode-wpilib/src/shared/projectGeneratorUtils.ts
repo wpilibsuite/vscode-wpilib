@@ -1,13 +1,13 @@
 'use strict';
 
-import { cp, mkdir, readFile, writeFile } from 'fs/promises';
-import { glob } from 'glob';
+import { mkdir, readFile, writeFile } from 'fs/promises';
 import * as path from 'path';
 import { localize as i18n } from '../locale';
 import { logger } from '../logger';
 import * as fileUtils from './fileUtils';
 import * as pathUtils from './pathUtils';
 import { setExecutePermissions } from './permissions';
+import { cpWithWritePermsissions } from '../utilities';
 
 /**
  * Common patterns used in text replacements
@@ -43,19 +43,6 @@ function gradleCopyFilter(sourcePath: string, fromGradleFolder: string): boolean
 }
 
 /**
- * Find all files matching pattern
- */
-export async function findMatchingFiles(
-  baseDir: string,
-  pattern: string = '**/*{.java,.gradle}'
-): Promise<string[]> {
-  return await glob(pattern, {
-    cwd: baseDir,
-    nodir: true,
-  });
-}
-
-/**
  * Setup project structure and copy Gradle files.
  * @param fromGradleFolder The folder where the files, like build.gradle, for a specific project type are located.
  * @param toFolder The folder to copy files to.
@@ -68,13 +55,13 @@ export async function setupProjectStructure(
 ): Promise<boolean> {
   try {
     // Copy gradle files
-    await cp(fromGradleFolder, toFolder, {
+    await cpWithWritePermsissions(fromGradleFolder, toFolder, {
       filter: (cf) => gradleCopyFilter(cf, fromGradleFolder),
       recursive: true,
     });
 
     // Copy shared gradle files
-    await cp(path.join(grRoot, 'shared'), toFolder, {
+    await cpWithWritePermsissions(path.join(grRoot, 'shared'), toFolder, {
       filter: (cf) => gradleCopyFilter(cf, fromGradleFolder),
       recursive: true,
     });

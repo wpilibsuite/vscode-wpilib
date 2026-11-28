@@ -1,11 +1,12 @@
 'use strict';
 
-import { cp } from 'fs/promises';
+import { glob } from 'fs/promises';
 import * as path from 'path';
 import { logger } from '../logger';
 import * as fileUtils from './fileUtils';
 import * as pathUtils from './pathUtils';
 import * as genUtils from './projectGeneratorUtils';
+import { cpWithWritePermsissions } from '../utilities';
 
 export async function generateCopyCpp(
   resourcesFolder: string,
@@ -31,9 +32,9 @@ export async function generateCopyCpp(
     const gradleRioVersion = await genUtils.getGradleRioVersion(grRoot);
 
     // Copy template folders
-    await cp(fromTemplateFolder, codePath, { recursive: true });
+    await cpWithWritePermsissions(fromTemplateFolder, codePath, { recursive: true });
     if (fromTemplateTestFolder !== undefined) {
-      await cp(fromTemplateTestFolder, testPath, { recursive: true });
+      await cpWithWritePermsissions(fromTemplateTestFolder, testPath, { recursive: true });
     }
 
     // Setup project structure
@@ -105,7 +106,7 @@ export async function generateCopyJava(
     if (mainFile !== undefined) {
       // Copy and do replacements on main
       const mainDestFile = path.join(toFolder, 'src', 'main', 'java', 'first', 'Main.java');
-      await cp(mainFile, mainDestFile);
+      await cpWithWritePermsissions(mainFile, mainDestFile);
       await fileUtils.updateFileContents(mainDestFile, (content) =>
         content
           .replace('package org.wpilib;', 'package first;')
@@ -114,13 +115,10 @@ export async function generateCopyJava(
     }
 
     // Copy template folders
-    await cp(fromTemplateFolder, codePath, { recursive: true });
+    await cpWithWritePermsissions(fromTemplateFolder, codePath, { recursive: true });
     if (fromTemplateTestFolder !== undefined) {
-      await cp(fromTemplateTestFolder, testPath, { recursive: true });
+      await cpWithWritePermsissions(fromTemplateTestFolder, testPath, { recursive: true });
     }
-
-    // Find files that need template processing
-    const files = await genUtils.findMatchingFiles(codePath);
 
     // Create replacements map
     const replacements = new Map<RegExp, string>();
@@ -133,18 +131,15 @@ export async function generateCopyJava(
     }
 
     // Process template files
-    await Promise.all(
-      files.map((file) => fileUtils.processFile(path.join(codePath, file), replacements))
-    );
+    for await (const file of glob('**/*.{java,gradle}', { cwd: codePath })) {
+      await fileUtils.processFile(path.join(codePath, file), replacements);
+    }
 
     // Process test files if they exist
     if (fromTemplateTestFolder !== undefined) {
-      const testFiles = await genUtils.findMatchingFiles(testPath);
-      await Promise.all(
-        testFiles.map((testFile) =>
-          fileUtils.processFile(path.join(testPath, testFile), replacements)
-        )
-      );
+      for await (const testFile of glob('**/*.{java,gradle}', { cwd: testPath })) {
+        await fileUtils.processFile(path.join(testPath, testFile), replacements);
+      }
     }
 
     // Setup project structure
