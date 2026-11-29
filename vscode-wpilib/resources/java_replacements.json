@@ -463,7 +463,6 @@
       { "from": "autonomousExit\\(\\)", "to": "autonomousEnd()" },
       { "from": "teleopInit\\(\\)", "to": "teleopStart()" },
       { "from": "teleopExit\\(\\)", "to": "teleopEnd()" },
-      { "from": "robotInit\\(\\)", "to": "robotStart()" },
       { "from": "utilityInit\\(\\)", "to": "utilityStart()" },
       { "from": "utilityExit\\(\\)", "to": "utilityEnd()" },
       { "from": "org.wpilib.hardware.motor.", "to": "org.wpilib.drivers.motor." },
