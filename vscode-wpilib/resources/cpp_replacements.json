@@ -329,7 +329,7 @@
       { "from": "(\\b)wpi::CallbackThread(\\b)", "to": "$1wpi::util::CallbackThread$2" },
       { "from": "(\\b)wpi::CallbackManager(\\b)", "to": "$1wpi::util::CallbackManager$2" },
       { "from": "(\\b)wpi::DenseMap(\\b)", "to": "$1wpi::util::DenseMap$2" },
-      { "from": "(\\b)wpi::CreateEvent(\\b)", "to": "$1wpi::util::CreateEvent$2" },
+      { "from": "(\\b)wpi::CreateEvent(\\b)", "to": "$1wpi::util::MakeEvent$2" },
       { "from": "(\\b)wpi::print(\\b)", "to": "$1wpi::util::print$2" },
       { "from": "(\\b)wpi::is_constexpr(\\b)", "to": "$1wpi::util::is_constexpr$2" },
       { "from": "(\\b)wpi::sgn(\\b)", "to": "$1wpi::util::sgn$2" },
@@ -551,9 +551,12 @@
       { "from": "(\\b)frc::FloorMod(\\b)", "to": "$1wpi::math::FloorMod$2" },
       { "from": "([ \\b{<!\\(])FloorMod(\\b)", "to": "$1wpi::math::FloorMod$2" },
       { "from": "^FloorMod(\\b)", "to": "$1wpi::math::FloorMod" },
-      { "from": "(\\b)frc::ChassisSpeeds(\\b)", "to": "$1wpi::math::ChassisSpeeds$2" },
-      { "from": "([ \\b{<!\\(])ChassisSpeeds(\\b)", "to": "$1wpi::math::ChassisSpeeds$2" },
-      { "from": "^ChassisSpeeds(\\b)", "to": "$1wpi::math::ChassisSpeeds" },
+      { "from": "(\\b)frc::ChassisSpeeds(\\b)", "to": "$1wpi::math::ChassisVelocities$2" },
+      {
+        "from": "([ \\b{<!\\(])ChassisSpeeds(\\b)",
+        "to": "$1wpi::math::ChassisVelocities$2"
+      },
+      { "from": "^ChassisSpeeds(\\b)", "to": "$1wpi::math::ChassisVelocities" },
       {
         "from": "(\\b)frc::DifferentialDriveKinematics(\\b)",
         "to": "$1wpi::math::DifferentialDriveKinematics$2"
@@ -625,13 +628,16 @@
       },
       {
         "from": "(\\b)frc::MecanumDriveWheelSpeeds(\\b)",
-        "to": "$1wpi::math::MecanumDriveWheelSpeeds$2"
+        "to": "$1wpi::math::MecanumDriveWheelVelocities$2"
       },
       {
         "from": "([ \\b{<!\\(])MecanumDriveWheelSpeeds(\\b)",
-        "to": "$1wpi::math::MecanumDriveWheelSpeeds$2"
+        "to": "$1wpi::math::MecanumDriveWheelVelocities$2"
       },
-      { "from": "^MecanumDriveWheelSpeeds(\\b)", "to": "$1wpi::math::MecanumDriveWheelSpeeds" },
+      {
+        "from": "^MecanumDriveWheelSpeeds(\\b)",
+        "to": "$1wpi::math::MecanumDriveWheelVelocities"
+      },
       {
         "from": "(\\b)frc::MecanumDriveKinematics(\\b)",
         "to": "$1wpi::math::MecanumDriveKinematics$2"
@@ -659,9 +665,15 @@
         "to": "$1wpi::math::MecanumDrivePoseEstimator$2"
       },
       { "from": "^MecanumDrivePoseEstimator(\\b)", "to": "$1wpi::math::MecanumDrivePoseEstimator" },
-      { "from": "(\\b)frc::SwerveModuleState(\\b)", "to": "$1wpi::math::SwerveModuleState$2" },
-      { "from": "([ \\b{<!\\(])SwerveModuleState(\\b)", "to": "$1wpi::math::SwerveModuleState$2" },
-      { "from": "^SwerveModuleState(\\b)", "to": "$1wpi::math::SwerveModuleState" },
+      {
+        "from": "(\\b)frc::SwerveModuleState(\\b)",
+        "to": "$1wpi::math::SwerveModuleVelocity$2"
+      },
+      {
+        "from": "([ \\b{<!\\(])SwerveModuleState(\\b)",
+        "to": "$1wpi::math::SwerveModuleVelocity$2"
+      },
+      { "from": "^SwerveModuleState(\\b)", "to": "$1wpi::math::SwerveModuleVelocity" },
       {
         "from": "(\\b)frc::SwerveModulePosition(\\b)",
         "to": "$1wpi::math::SwerveModulePosition$2"
@@ -752,12 +764,18 @@
       { "from": "(\\b)frc::TrajectoryConfig(\\b)", "to": "$1wpi::math::TrajectoryConfig$2" },
       { "from": "([ \\b{<!\\(])TrajectoryConfig(\\b)", "to": "$1wpi::math::TrajectoryConfig$2" },
       { "from": "^TrajectoryConfig(\\b)", "to": "$1wpi::math::TrajectoryConfig" },
-      { "from": "(\\b)frc::TrajectoryGenerator(\\b)", "to": "$1wpi::math::TrajectoryGenerator$2" },
+      {
+        "from": "(\\b)frc::TrajectoryGenerator(\\b)",
+        "to": "$1wpi::math::DrivetrainSplineTrajectoryGenerator$2"
+      },
       {
         "from": "([ \\b{<!\\(])TrajectoryGenerator(\\b)",
-        "to": "$1wpi::math::TrajectoryGenerator$2"
+        "to": "$1wpi::math::DrivetrainSplineTrajectoryGenerator$2"
       },
-      { "from": "^TrajectoryGenerator(\\b)", "to": "$1wpi::math::TrajectoryGenerator" },
+      {
+        "from": "^TrajectoryGenerator(\\b)",
+        "to": "$1wpi::math::DrivetrainSplineTrajectoryGenerator"
+      },
       { "from": "(\\b)frc::DiscretizeAB(\\b)", "to": "$1wpi::math::DiscretizeAB$2" },
       { "from": "([ \\b{<!\\(])DiscretizeAB(\\b)", "to": "$1wpi::math::DiscretizeAB$2" },
       { "from": "^DiscretizeAB(\\b)", "to": "$1wpi::math::DiscretizeAB" },
@@ -770,15 +788,37 @@
       { "from": "(\\b)frc::LinearSystem(\\b)", "to": "$1wpi::math::LinearSystem$2" },
       { "from": "([ \\b{<!\\(])LinearSystem(\\b)", "to": "$1wpi::math::LinearSystem$2" },
       { "from": "^LinearSystem(\\b)", "to": "$1wpi::math::LinearSystem" },
-      { "from": "(\\b)frc::LinearSystemId(\\b)", "to": "$1wpi::math::LinearSystemId$2" },
-      { "from": "([ \\b{<!\\(])LinearSystemId(\\b)", "to": "$1wpi::math::LinearSystemId$2" },
-      { "from": "^LinearSystemId(\\b)", "to": "$1wpi::math::LinearSystemId" },
       {
-        "from": "LinearSystemId::SingleJointedArmSystem",
-        "to": "Models::SingleJointedArmFromPhysicalConstants"
+        "from": "(?:frc::)?LinearSystemId::IdentifyVelocitySystem",
+        "to": "wpi::math::Models::AngularVelocityFromSysId"
       },
-      { "from": "LinearSystemId::FlywheelSystem", "to": "Models::FlywheelFromPhysicalConstants" },
-      { "from": "LinearSystemId::ElevatorSystem", "to": "Models::ElevatorFromPhysicalConstants" },
+      {
+        "from": "(?:frc::)?LinearSystemId::DrivetrainVelocitySystem",
+        "to": "wpi::math::Models::DifferentialDriveFromPhysicalConstants"
+      },
+      {
+        "from": "(?:frc::)?LinearSystemId::IdentifyDrivetrainSystem",
+        "to": "wpi::math::Models::DifferentialDriveFromSysId"
+      },
+      {
+        "from": "(?:frc::)?LinearSystemId::DCMotorSystem\\(\\s*([^,]+)",
+        "to": "wpi::math::Models::AngularPositionFromPhysicalConstants($1"
+      },
+      {
+        "from": "(?:frc::)?LinearSystemId::SingleJointedArmSystem",
+        "to": "wpi::math::Models::AngularPositionFromPhysicalConstants"
+      },
+      {
+        "from": "(?:frc::)?LinearSystemId::FlywheelSystem",
+        "to": "wpi::math::Models::AngularVelocityFromPhysicalConstants"
+      },
+      {
+        "from": "(?:frc::)?LinearSystemId::ElevatorSystem",
+        "to": "wpi::math::Models::LinearPositionFromPhysicalConstants"
+      },
+      { "from": "(\\b)frc::LinearSystemId(\\b)", "to": "$1wpi::math::Models$2" },
+      { "from": "([ \\b{<!\\(])LinearSystemId(\\b)", "to": "$1wpi::math::Models$2" },
+      { "from": "^LinearSystemId(\\b)", "to": "$1wpi::math::Models" },
       {
         "from": "Models::SingleJointedArmFromPhysicalConstants",
         "to": "Models::AngularPositionFromPhysicalConstants"
@@ -1086,7 +1126,102 @@
       { "from": "sysid::Direction::kReverse", "to": "sysid::Direction::REVERSE" },
       { "from": "wpi::Encoder::k4X", "to": "wpi::Encoder::EncodingType::X4" },
       { "from": "wpi::Encoder::k2X", "to": "wpi::Encoder::EncodingType::X2" },
-      { "from": "wpi::Encoder::k1X", "to": "wpi::Encoder::EncodingType::X1" }
+      { "from": "wpi::Encoder::k1X", "to": "wpi::Encoder::EncodingType::X1" },
+      { "from": "\\bToSwerveModuleStates\\b", "to": "ToSwerveModuleVelocities" },
+      { "from": "\\bToWheelSpeeds\\b", "to": "ToWheelVelocities" },
+      { "from": "\\bToChassisSpeeds\\b", "to": "ToChassisVelocities" },
+      { "from": "\\bDesaturateWheelSpeeds\\b", "to": "DesaturateWheelVelocities" },
+      {
+        "from": "\\bGetSouthFaceButtonPressed\\b",
+        "to": "GetFaceDownButtonPressed"
+      },
+      {
+        "from": "\\bGetSouthFaceButtonReleased\\b",
+        "to": "GetFaceDownButtonReleased"
+      },
+      {
+        "from": "\\bGetEastFaceButtonPressed\\b",
+        "to": "GetFaceRightButtonPressed"
+      },
+      {
+        "from": "\\bGetEastFaceButtonReleased\\b",
+        "to": "GetFaceRightButtonReleased"
+      },
+      {
+        "from": "\\bGetWestFaceButtonPressed\\b",
+        "to": "GetFaceLeftButtonPressed"
+      },
+      {
+        "from": "\\bGetWestFaceButtonReleased\\b",
+        "to": "GetFaceLeftButtonReleased"
+      },
+      {
+        "from": "\\bGetNorthFaceButtonPressed\\b",
+        "to": "GetFaceUpButtonPressed"
+      },
+      {
+        "from": "\\bGetNorthFaceButtonReleased\\b",
+        "to": "GetFaceUpButtonReleased"
+      },
+      { "from": "\\bGetSouthFaceButton\\b", "to": "GetFaceDownButton" },
+      { "from": "\\bGetEastFaceButton\\b", "to": "GetFaceRightButton" },
+      { "from": "\\bGetWestFaceButton\\b", "to": "GetFaceLeftButton" },
+      { "from": "\\bGetNorthFaceButton\\b", "to": "GetFaceUpButton" },
+      { "from": "\\bSouthFace\\b", "to": "FaceDown" },
+      { "from": "\\bEastFace\\b", "to": "FaceRight" },
+      { "from": "\\bWestFace\\b", "to": "FaceLeft" },
+      { "from": "\\bNorthFace\\b", "to": "FaceUp" },
+      { "from": "\\bSOUTH_FACE\\b", "to": "FACE_DOWN" },
+      { "from": "\\bEAST_FACE\\b", "to": "FACE_RIGHT" },
+      { "from": "\\bWEST_FACE\\b", "to": "FACE_LEFT" },
+      { "from": "\\bNORTH_FACE\\b", "to": "FACE_UP" },
+      { "from": "\\bGetLeftTriggerAxis\\b", "to": "GetLeftTrigger" },
+      { "from": "\\bGetRightTriggerAxis\\b", "to": "GetRightTrigger" },
+      { "from": "\\bGetL2Axis\\b", "to": "GetL2" },
+      { "from": "\\bGetR2Axis\\b", "to": "GetR2" },
+      { "from": "\\bGetButtonCount\\b", "to": "GetButtonsAvailable" },
+      { "from": "\\bGetAxisCount\\b", "to": "GetAxesAvailable" },
+      { "from": "\\bGetPOVCount\\b", "to": "GetPOVsAvailable" },
+      { "from": "\\bSetJoystickIsXbox\\b", "to": "SetJoystickIsGamepad" },
+      {
+        "from": "DriverStationSim::SetGameSpecificMessage",
+        "to": "DriverStationSim::SetGameData"
+      },
+      { "from": "\\bWPI_CreateEvent\\b", "to": "WPI_MakeEvent" },
+      {
+        "from": "(\\b)wpi::CreateSemaphore(\\b)",
+        "to": "$1wpi::util::MakeSemaphore$2"
+      },
+      { "from": "\\bWPI_CreateSemaphore\\b", "to": "WPI_MakeSemaphore" },
+      { "from": "\\bDeadlineWith\\b", "to": "DeadlineFor" },
+      { "from": "\\bdeadlineWith\\b", "to": "deadlineFor" },
+      {
+        "from": "SetPeriodMultiplier\\(\\s*(?:[\\w:]+::)?k1X\\s*\\)",
+        "to": "SetOutputPeriod(5)"
+      },
+      {
+        "from": "SetPeriodMultiplier\\(\\s*(?:[\\w:]+::)?k2X\\s*\\)",
+        "to": "SetOutputPeriod(10)"
+      },
+      {
+        "from": "SetPeriodMultiplier\\(\\s*(?:[\\w:]+::)?k4X\\s*\\)",
+        "to": "SetOutputPeriod(20)"
+      },
+      { "from": "\\bGetPeriodScale\\b", "to": "GetOutputPeriod" },
+      { "from": "\\bSetPeriodScale\\b", "to": "SetOutputPeriod" },
+      {
+        "from": "\\bTrajectoryParameterizer\\b",
+        "to": "DrivetrainSplineTrajectoryParameterizer"
+      },
+      { "from": "\\bTimeParameterizeTrajectory\\b", "to": "Parameterize" },
+      { "from": "\\bGetTotalTimeSeconds\\b", "to": "Duration" },
+      {
+        "from": "DrivetrainSplineTrajectoryGenerator::GenerateTrajectory",
+        "to": "DrivetrainSplineTrajectoryGenerator::Generate"
+      },
+      { "from": "\\bCalculateWithVelocities\\b", "to": "Calculate" },
+      { "from": "\\bGetAngularVelocityRadPerSec\\b", "to": "GetAngularVelocity" },
+      { "from": "\\bGetAngularPositionRotations\\b", "to": "GetAngularPosition" }
     ]
   }
 ]

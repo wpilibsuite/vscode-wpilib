@@ -478,6 +478,10 @@
       { "from": "\\.omegaRadiansPerSecond", "to": ".omega" },
       { "from": "\\.speedMetersPerSecond", "to": ".velocity" },
       { "from": "getVelocityRadPerSec\\(\\)", "to": "getVelocity()" },
+      {
+        "from": "getAngularVelocityRadPerSec\\(\\)",
+        "to": "getAngularVelocity()"
+      },
       { "from": "getAngularPositionRotations\\(\\)", "to": "getAngularPosition()" },
       { "from": "getNEO550\\(", "to": "getNeo550(" },
       { "from": "getNEO\\(", "to": "getNeo(" },
@@ -632,7 +636,10 @@
       { "from": "MathUtil.clamp\\(", "to": "Math.clamp(" },
       { "from": "MathUtil.interpolate\\(", "to": "MathUtil.lerp(" },
       { "from": "MathUtil.inverseInterpolate\\(", "to": "MathUtil.inverseLerp(" },
-      { "from": "Timer.getFPGATimestamp\\(\\)", "to": "Timer.getTimestamp()" },
+      {
+        "from": "Timer.getFPGATimestamp\\(\\)",
+        "to": "Timer.getMonotonicTimestamp()"
+      },
       { "from": "org.wpilib.driverstation.Alert", "to": "org.wpilib.util.Alert" },
       { "from": "org.wpilib.driverstation.Alert.Level", "to": "org.wpilib.util.Alert.Level" },
       { "from": "SmartDashboard.putNumber", "to": "Telemetry.log" },
@@ -709,6 +716,22 @@
       {
         "from": "LinearSystemId.createElevatorSystem",
         "to": "Models.elevatorFromPhysicalConstants"
+      },
+      {
+        "from": "LinearSystemId.identifyVelocitySystem",
+        "to": "Models.angularVelocityFromSysId"
+      },
+      {
+        "from": "LinearSystemId.createDrivetrainVelocitySystem",
+        "to": "Models.differentialDriveFromPhysicalConstants"
+      },
+      {
+        "from": "LinearSystemId.identifyDrivetrainSystem",
+        "to": "Models.differentialDriveFromSysId"
+      },
+      {
+        "from": "LinearSystemId\\.createDCMotorSystem\\(\\s*([^,]+),",
+        "to": "Models.angularPositionFromPhysicalConstants($1,"
       },
       {
         "from": "Models.singleJointedArmFromPhysicalConstants",
