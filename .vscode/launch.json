@@ -24,7 +24,7 @@
         "--extensionTestsPath=${workspaceFolder}/vscode-wpilib/out/test"
       ],
       "outFiles": ["${workspaceFolder}/vscode-wpilib/out/test/**/*.js"],
-      "preLaunchTask": "npm: build:dev"
+      "preLaunchTask": "npm: build:test"
     }
   ]
 }

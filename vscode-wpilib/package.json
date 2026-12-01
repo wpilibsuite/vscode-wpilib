@@ -434,6 +434,7 @@
         "lint": "eslint .",
         "build": "gulp clean && rolldown -c rolldown.config.mjs --environment NODE_ENV:production",
         "build:dev": "gulp clean && rolldown -c rolldown.config.mjs --environment NODE_ENV:development",
+        "build:test": "gulp clean && tsc --build src/test --clean && tsc --build src/test",
         "watch": "rolldown -c rolldown.config.mjs -w --environment NODE_ENV:development",
         "test": "gulp clean && tsc --build src/test --clean && tsc --build src/test && vscode-test",
         "gulp": "gulp",

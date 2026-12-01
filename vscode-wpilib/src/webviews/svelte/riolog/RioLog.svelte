@@ -67,22 +67,13 @@
     };
   };
 
-  const trimEntries = () => {
-    if (entries.length > maxLogEntries) {
-      entries.splice(0, entries.length - maxLogEntries);
-    }
-  };
-
-  const addMessage = (message: IPrintMessage | IErrorMessage) => {
-    entries.push(buildEntry(message));
-    trimEntries();
-  };
-
-  const addMessages = (messages: (IPrintMessage | IErrorMessage)[]) => {
+  const addMessages = (...messages: (IPrintMessage | IErrorMessage)[]) => {
     for (const message of messages) {
       entries.push(buildEntry(message));
     }
-    trimEntries();
+    if (entries.length > maxLogEntries) {
+      entries.splice(0, entries.length - maxLogEntries);
+    }
   };
 
   const addWelcomeMessageOnce = () => {
@@ -100,7 +91,7 @@
       timestamp: Date.now() / 1000,
       seqNumber: 0,
     };
-    addMessage(welcomeMessage);
+    addMessages(welcomeMessage);
   };
 
   const sendReceiveMessage = (message: unknown, type: ReceiveTypes) =>
@@ -143,7 +134,7 @@
       seqNumber: 0,
       timestamp: Date.now() / 1000,
     };
-    addMessage(message);
+    addMessages(message);
   };
 
   const onHostMessage = (event: MessageEvent<IIPCSendMessage | ThemeColorsMessage>) => {
@@ -157,10 +148,10 @@
 
     switch (data.type) {
       case SendTypes.New:
-        addMessage(data.message as IPrintMessage | IErrorMessage);
+        addMessages(data.message as IPrintMessage | IErrorMessage);
         break;
       case SendTypes.Batch:
-        addMessages(data.message as (IPrintMessage | IErrorMessage)[]);
+        addMessages(...data.message as (IPrintMessage | IErrorMessage)[]);
         break;
       case SendTypes.PauseUpdate:
         pausedCount = data.message as number;
@@ -173,20 +164,10 @@
       }
       default:
     }
+    void tick().then(() => logContainer?.scrollTo({ top: logContainer.scrollHeight }));
   };
 
   addWelcomeMessageOnce();
-
-  let lastVisibleCount = 0;
-  $effect(() => {
-    const count = visibleEntries.length;
-    if (count !== lastVisibleCount) {
-      lastVisibleCount = count;
-      if (autoScroll) {
-        void tick().then(() => logContainer?.scrollTo({ top: logContainer.scrollHeight }));
-      }
-    }
-  });
 </script>
 
 <svelte:window onmessage={onHostMessage} />
