@@ -1,7 +1,7 @@
 'use strict';
 
 import * as assert from 'assert';
-import { isNewerVersion } from '../versions';
+import { isNewerProjectVersion, isNewerVersion, parseProjectVersion } from '../versions';
 
 class TestData {
   public readonly a: string;
@@ -88,5 +88,64 @@ suite('Equal Version Tests', () => {
     test(`Reverse Invert Version Test: a: ${x.b} b: ${x.a}`, () => {
       assert.strictEqual(!isNewerVersion(x.b, x.a), true);
     });
+  });
+});
+
+suite('Project Version Scheme Tests', () => {
+  test('Parses all four version fields', () => {
+    assert.deepStrictEqual(parseProjectVersion('2027.1-2.3'), {
+      imageBreaking: 1,
+      version: '2027.1-2.3',
+      wpilibBreaking: 2,
+      wpilibNonBreaking: 3,
+      year: 2027,
+    });
+  });
+
+  test('Rejects versions outside the scheme', () => {
+    for (const version of [
+      '',
+      '2027',
+      '2027_beta1',
+      '2027.1',
+      '2027.1-1',
+      '2027.1-1.0.1',
+      '2027.1-1.x',
+      '2027.a-1.0',
+      '2027.01-1.0',
+      '2027.1-01.0',
+      '2027.1-1.01',
+    ]) {
+      assert.strictEqual(parseProjectVersion(version), undefined, version);
+    }
+  });
+
+  const comparisonData: Array<[string, string, boolean]> = [
+    ['2027.1-1.0', '2027.1-1.0', false],
+    ['2027.1-1.1', '2027.1-1.0', false],
+    ['2027.1-1.0', '2027.1-1.1', false],
+    ['2027.1-2.0', '2027.1-1.9', true],
+    ['2027.1-1.0', '2027.1-2.0', false],
+    ['2027.10-1.0', '2027.9-9.9', true],
+    ['2027.1-9.9', '2027.10-1.0', false],
+    ['2027.20-1.0', '2027.10-1.0', true],
+    ['2028.1-1.0', '2027.20-9.9', true],
+    ['2026.20-9.9', '2027.1-1.0', false],
+    ['bad-version', '2027.1-1.0', false],
+    ['2027.1-1.0', 'bad-version', false],
+  ];
+
+  comparisonData.forEach(([newer, older, expected]) => {
+    test(`isNewerProjectVersion(${newer}, ${older}) is ${expected}`, () => {
+      assert.strictEqual(isNewerProjectVersion(newer, older), expected);
+    });
+  });
+
+  test('Accepts already parsed versions', () => {
+    const current = parseProjectVersion('2027.1-2.0');
+    const project = parseProjectVersion('2027.1-1.5');
+    assert.ok(current);
+    assert.ok(project);
+    assert.strictEqual(isNewerProjectVersion(current, project), true);
   });
 });

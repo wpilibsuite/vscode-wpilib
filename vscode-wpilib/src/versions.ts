@@ -92,3 +92,52 @@ export function isNewerVersion(version1: IVersion | string, version2: IVersion |
     return version1.else > version2.else;
   }
 }
+
+export interface IProjectVersion {
+  year: number;
+  imageBreaking: number;
+  wpilibBreaking: number;
+  wpilibNonBreaking: number;
+  version: string;
+}
+
+/** Parses a version in the WPILib project version scheme. */
+export function parseProjectVersion(version: string): IProjectVersion | undefined {
+  // Semver numeric identifiers must not have leading zeroes.
+  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)-(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(version.trim());
+  if (!match) {
+    return undefined;
+  }
+
+  return {
+    imageBreaking: parseInt(match[2], 10),
+    version: version.trim(),
+    wpilibBreaking: parseInt(match[3], 10),
+    wpilibNonBreaking: parseInt(match[4], 10),
+    year: parseInt(match[1], 10),
+  };
+}
+
+/**
+ * Checks whether version1 is newer than version2 in the first three fields
+ * (year, imageBreaking, WPILibBreaking). Changes to WPILibNonBreaking are
+ * ignored, as are unparseable versions.
+ */
+export function isNewerProjectVersion(
+  version1: IProjectVersion | string,
+  version2: IProjectVersion | string
+): boolean {
+  const parsed1 = typeof version1 === 'string' ? parseProjectVersion(version1) : version1;
+  const parsed2 = typeof version2 === 'string' ? parseProjectVersion(version2) : version2;
+  if (!parsed1 || !parsed2) {
+    return false;
+  }
+
+  if (parsed1.year !== parsed2.year) {
+    return parsed1.year > parsed2.year;
+  }
+  if (parsed1.imageBreaking !== parsed2.imageBreaking) {
+    return parsed1.imageBreaking > parsed2.imageBreaking;
+  }
+  return parsed1.wpilibBreaking > parsed2.wpilibBreaking;
+}

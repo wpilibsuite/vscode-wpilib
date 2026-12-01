@@ -12,7 +12,7 @@ import { logger } from './logger';
 const defaultPreferences: IPreferencesJson = {
   currentLanguage: 'none',
   enableCppIntellisense: false,
-  projectYear: 'none',
+  projectVersion: 'none',
   teamNumber: -1,
 };
 
@@ -53,7 +53,7 @@ export class Preferences implements IPreferences {
   public workspace: vscode.WorkspaceFolder;
 
   private preferencesFile?: vscode.Uri;
-  private preferencesJson: IPreferencesJson = defaultPreferences;
+  private preferencesJson: IPreferencesJson = { ...defaultPreferences };
   private configFileWatcher: vscode.FileSystemWatcher;
   private readonly preferencesGlob: string = '**/' + Preferences.preferenceFileName;
   private disposables: vscode.Disposable[] = [];
@@ -142,13 +142,18 @@ export class Preferences implements IPreferences {
     await this.writePreferences();
   }
 
-  public getProjectYear(): string {
-    return this.preferencesJson.projectYear;
+  public getProjectVersion(): string {
+    return this.preferencesJson.projectVersion ?? 'none';
   }
 
-  public async setProjectYear(year: string): Promise<void> {
-    this.preferencesJson.projectYear = year;
+  public async setProjectVersion(version: string): Promise<void> {
+    this.preferencesJson.projectVersion = version;
+    delete this.preferencesJson.projectYear;
     await this.writePreferences();
+  }
+
+  public getLegacyProjectYear(): string | undefined {
+    return this.preferencesJson.projectYear;
   }
 
   public async setCurrentLanguage(language: string): Promise<void> {
@@ -206,11 +211,11 @@ export class Preferences implements IPreferences {
       vscode.commands.executeCommand('setContext', 'isWPILibProject', true);
       this.isWPILibProject = true;
       this.preferencesFile = vscode.Uri.file(configFilePath);
-      this.preferencesJson = defaultPreferences;
+      this.preferencesJson = { ...defaultPreferences };
       await this.updatePreferences();
     } catch {
       // Set up defaults, and create
-      this.preferencesJson = defaultPreferences;
+      this.preferencesJson = { ...defaultPreferences };
     }
   }
 
@@ -220,12 +225,15 @@ export class Preferences implements IPreferences {
 
   private async updatePreferences() {
     if (!this.preferencesFile) {
-      this.preferencesJson = defaultPreferences;
+      this.preferencesJson = { ...defaultPreferences };
       return;
     }
 
     const results = await readFile(this.preferencesFile.fsPath, 'utf8');
-    this.preferencesJson = jsonc.parse(results) as IPreferencesJson;
+    this.preferencesJson = {
+      ...defaultPreferences,
+      ...(jsonc.parse(results) as IPreferencesJson),
+    };
   }
 
   private async writePreferences(): Promise<void> {

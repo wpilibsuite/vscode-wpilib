@@ -1,11 +1,24 @@
 'use strict';
 
+import { readFile } from 'fs/promises';
 import * as os from 'os';
 import * as path from 'path';
 import { IUtilitiesAPI } from '../api';
+import { logger } from '../logger';
 
 export function getWPILibYear(): string {
   return '2027_beta1';
+}
+
+/** Reads the WPILib version used by this extension from resources/gradle/version.txt. */
+export async function getProjectVersion(resourceRoot: string): Promise<string> {
+  try {
+    const versionFile = path.join(resourceRoot, 'gradle', 'version.txt');
+    return (await readFile(versionFile, 'utf8')).trim();
+  } catch (err) {
+    logger.error('Failed to read WPILib project version', err);
+    return 'none';
+  }
 }
 
 let wpilibHome: string | undefined;
@@ -44,10 +57,23 @@ export function getWPILibHomeDir(): string {
 }
 
 export class UtilitiesAPI implements IUtilitiesAPI {
+  public static async Create(resourceRoot: string): Promise<UtilitiesAPI> {
+    return new UtilitiesAPI(await getProjectVersion(resourceRoot));
+  }
+
+  private readonly projectVersion: string;
+
+  public constructor(projectVersion: string) {
+    this.projectVersion = projectVersion;
+  }
+
   public getWPILibYear(): string {
     return getWPILibYear();
   }
   public getWPILibHomeDir(): string {
     return getWPILibHomeDir();
+  }
+  public getProjectVersion(): string {
+    return this.projectVersion;
   }
 }
