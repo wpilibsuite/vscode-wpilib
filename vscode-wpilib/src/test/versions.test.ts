@@ -1,7 +1,12 @@
 'use strict';
 
 import * as assert from 'assert';
-import { isNewerProjectVersion, isNewerVersion, parseProjectVersion } from '../versions';
+import {
+  isNewerProjectVersion,
+  isNewerVersion,
+  parseProjectVersion,
+  stripProjectVersionNonBreaking,
+} from '../versions';
 
 class TestData {
   public readonly a: string;
@@ -102,13 +107,27 @@ suite('Project Version Scheme Tests', () => {
     });
   });
 
+  test('Parses a version without the nonbreaking field', () => {
+    assert.deepStrictEqual(parseProjectVersion('2027.1-2'), {
+      imageBreaking: 1,
+      version: '2027.1-2',
+      wpilibBreaking: 2,
+      year: 2027,
+    });
+  });
+
+  test('Strips only the nonbreaking field', () => {
+    assert.strictEqual(stripProjectVersionNonBreaking('2027.1-2.3'), '2027.1-2');
+    assert.strictEqual(stripProjectVersionNonBreaking('2027.1-2'), '2027.1-2');
+    assert.strictEqual(stripProjectVersionNonBreaking('invalid'), 'invalid');
+  });
+
   test('Rejects versions outside the scheme', () => {
     for (const version of [
       '',
       '2027',
       '2027_beta1',
       '2027.1',
-      '2027.1-1',
       '2027.1-1.0.1',
       '2027.1-1.x',
       '2027.a-1.0',
@@ -125,6 +144,7 @@ suite('Project Version Scheme Tests', () => {
     ['2027.1-1.1', '2027.1-1.0', false],
     ['2027.1-1.0', '2027.1-1.1', false],
     ['2027.1-2.0', '2027.1-1.9', true],
+    ['2027.1-2', '2027.1-1.9', true],
     ['2027.1-1.0', '2027.1-2.0', false],
     ['2027.10-1.0', '2027.9-9.9', true],
     ['2027.1-9.9', '2027.10-1.0', false],

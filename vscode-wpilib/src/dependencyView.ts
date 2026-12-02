@@ -5,7 +5,7 @@ import { logger } from './logger';
 import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
 import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
 import { VendorLibraries } from './vendorlibraries';
-import { isNewerVersion } from './versions';
+import { isNewerVersion, stripProjectVersionNonBreaking } from './versions';
 
 export interface IJsonList {
   path: string;
@@ -582,7 +582,8 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
         .getPreferencesAPI()
         .getPreferences(this.wp)
         .getProjectVersion();
-      const manifestURL = this.vendordepMarketplaceURL + `${projectVersion}.json`;
+      const marketplaceVersion = stripProjectVersionNonBreaking(projectVersion);
+      const manifestURL = this.vendordepMarketplaceURL + `${marketplaceVersion}.json`;
       try {
         this.onlineDeps = await this.loadFileFromUrl(manifestURL);
       } catch (err) {

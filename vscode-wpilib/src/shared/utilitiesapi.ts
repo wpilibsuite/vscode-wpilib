@@ -7,7 +7,7 @@ import { IUtilitiesAPI } from '../api';
 import { logger } from '../logger';
 
 export function getWPILibYear(): string {
-  return '2027_beta1';
+  return '2027';
 }
 
 /** Reads the WPILib version used by this extension from resources/gradle/version.txt. */
