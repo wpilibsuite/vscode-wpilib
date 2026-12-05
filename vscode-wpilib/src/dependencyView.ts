@@ -5,7 +5,7 @@ import { logger } from './logger';
 import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
 import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
 import { VendorLibraries } from './vendorlibraries';
-import { isNewerVersion } from './versions';
+import { isNewerVersion, stripProjectVersionNonBreaking } from './versions';
 
 export interface IJsonList {
   path: string;
@@ -89,7 +89,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
 
     const prefs = this.externalApi.getPreferencesAPI().getPreferences(this.wp);
-    if (prefs.getProjectYear() === 'none' || !prefs.getIsWPILibProject()) {
+    if (prefs.getProjectVersion() === 'none' || !prefs.getIsWPILibProject()) {
       webviewView.webview.html = `
         <html>
           <head>
@@ -578,11 +578,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     if (!this.wp) {
       this.onlineDeps = [];
     } else {
-      const projectYear = this.externalApi
+      const projectVersion = this.externalApi
         .getPreferencesAPI()
         .getPreferences(this.wp)
-        .getProjectYear();
-      const manifestURL = this.vendordepMarketplaceURL + `${projectYear}.json`;
+        .getProjectVersion();
+      const marketplaceVersion = stripProjectVersionNonBreaking(projectVersion);
+      const manifestURL = this.vendordepMarketplaceURL + `${marketplaceVersion}.json`;
       try {
         this.onlineDeps = await this.loadFileFromUrl(manifestURL);
       } catch (err) {

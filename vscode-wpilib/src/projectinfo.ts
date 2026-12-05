@@ -22,12 +22,12 @@ export interface IVscodeExtension {
 }
 
 export interface IProjectInfo {
+  wpilibGradleRioVersion: string;
   wpilibProjectVersion: string;
   wpilibExtensionVersion: string;
   vendorLibraries: IVendorLibraryPair[];
   vscodeExtensions: IVscodeExtension[];
   mavenRepositories: Set<string>;
-  wpilibProjectYear: string;
   wpilibLanguage: string;
 }
 
@@ -120,9 +120,9 @@ export class ProjectInfoGatherer {
 
     const infoString = `WPILib Information:
 Project Version: ${projectInfo.wpilibProjectVersion}
+GradleRIO Version: ${projectInfo.wpilibGradleRioVersion}
 VS Code Version: ${vscode.version}
 WPILib Extension Version: ${projectInfo.wpilibExtensionVersion}
-Project Year: ${projectInfo.wpilibProjectYear}
 Language: ${projectInfo.wpilibLanguage}
 C++ Extension Version: ${cppExt}
 Java Extension Version: ${javaExt}
@@ -184,7 +184,7 @@ Note: URLs are based on standard WPILib build.gradle and vendordeps used in the 
     const extensionPackageJson = path.join(extensionContext.extensionPath, 'package.json');
     const packageJson = await readFile(extensionPackageJson, 'utf8');
     const currentVsCodeVersion: string = json.parse(packageJson).version as string;
-    const currentProjectYear: string = prefs.getProjectYear();
+    const currentProjectVersion: string = prefs.getProjectVersion();
     const currentLanguage: string = prefs.getCurrentLanguage();
     const vscodeExtensions = vscode.extensions.all
       .map((extension) => ({
@@ -198,8 +198,8 @@ Note: URLs are based on standard WPILib build.gradle and vendordeps used in the 
       vscodeExtensions,
       mavenRepositories: new Set(vendorLibs.flatMap((lib) => lib.mavenUrls ?? [])),
       wpilibExtensionVersion: currentVsCodeVersion,
-      wpilibProjectVersion: currentGradleVersion,
-      wpilibProjectYear: currentProjectYear,
+      wpilibGradleRioVersion: currentGradleVersion,
+      wpilibProjectVersion: currentProjectVersion,
       wpilibLanguage: currentLanguage,
     };
 
