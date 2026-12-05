@@ -164,6 +164,17 @@ function resetBaseDropdown() {
   }
 }
 
+function updateDesktopSupport(languageValue: string, baseValue: string) {
+  const desktopRow = document.getElementById('desktopRow') as HTMLElement;
+  const desktopCb = document.getElementById('desktopCB') as HTMLInputElement;
+  const showDesktopSupport = languageValue === 'cpp' && !/romi|xrp/i.test(baseValue);
+
+  desktopRow.style.display = showDesktopSupport ? '' : 'none';
+  if (!showDesktopSupport) {
+    desktopCb.checked = false;
+  }
+}
+
 function selectProjectType(type: ProjectType) {
   projectType = type;
 
@@ -190,12 +201,12 @@ function selectProjectType(type: ProjectType) {
 
   // Reset language and base since they depend on project type
   language = '';
-  renderLanguageOptions();
-  resetBaseDropdown();
-  base = '';
   snippets = [];
   snippetsLanguage = '';
   snippetRequestId++;
+  renderLanguageOptions();
+  resetBaseDropdown();
+  updateDesktopSupport('', '');
 
   // Request languages for this project type
   vscode.postMessage({
@@ -539,6 +550,7 @@ function setupEventListeners() {
   baseSelect.addEventListener('change', () => {
     base = baseSelect.value;
     updateBaseSelection();
+    updateDesktopSupport(language, base);
   });
 
   document.getElementById('show-examples')!.addEventListener('click', () => {
@@ -649,5 +661,6 @@ window.addEventListener('message', (event) => {
 window.addEventListener('load', (_: Event) => {
   setupEventListeners();
   setExampleContent(exampleContent);
+  updateDesktopSupport(language, base);
   navigateToStep(1); // Start at first step
 });
