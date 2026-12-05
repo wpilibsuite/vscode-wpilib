@@ -348,6 +348,7 @@ function createExampleButton(option: IBaseOption, isSnippet: boolean): HTMLButto
     const select = document.getElementById('base-select') as HTMLSelectElement;
     select.value = base;
     updateBaseSelection();
+    updateDesktopSupport(language, base);
     renderExampleCatalog();
   });
   return button;
@@ -452,10 +453,15 @@ function renderExampleCatalog() {
 function setExampleContent(content: 'examples' | 'snippets') {
   if (exampleContent !== content) {
     selectedTags.clear();
-    if (base.endsWith(' (Snippet)')) {
+    const isSwitchingToSnippets = content === 'snippets';
+    const hasIncompatibleSelection =
+      base !== '' &&
+      (isSwitchingToSnippets ? !base.endsWith(' (Snippet)') : base.endsWith(' (Snippet)'));
+    if (hasIncompatibleSelection) {
       base = '';
       (document.getElementById('base-select') as HTMLSelectElement).value = '';
       updateBaseSelection();
+      updateDesktopSupport(language, base);
     }
   }
   exampleContent = content;
