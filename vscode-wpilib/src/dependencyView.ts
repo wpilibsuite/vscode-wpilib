@@ -7,6 +7,7 @@ import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/ven
 import { VendorLibraries } from './vendorlibraries';
 import { isNewerVersion } from './versions';
 import { loadDistWebviewHtml } from './webviews/distWebviewHtml';
+
 export interface IJsonList {
   path: string;
   name: string;
@@ -18,7 +19,6 @@ export interface IJsonList {
 }
 
 export interface IDepInstalled {
-  uuid: string;
   name: string;
   currentVersion: string;
   versionInfo: { version: string; buttonText: string }[];
@@ -52,20 +52,6 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   private changed = 0;
   private refreshInProgress = false;
   private showingInstructions = false;
-  private viewReady = false;
-  private marketplaceDeps: IJsonList[] = [];
-  private marketplaceDepsYear: string | undefined;
-  private marketplaceLastSuccessAt = 0;
-  private marketplaceLastAttemptAt = 0;
-  private readonly marketplaceCacheTTLms = 5 * 60 * 1000;
-  private readonly marketplaceRetryBackoffMs = 30 * 1000;
-  private pendingDependenciesUpdate:
-    | {
-        type: 'updateDependencies';
-        installed: IDepInstalled[];
-        available: IJsonList[];
-      }
-    | undefined;
 
   private _view?: vscode.WebviewView;
 
@@ -86,8 +72,6 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     _token: vscode.CancellationToken
   ) {
     this._view = webviewView;
-    this.viewReady = false;
-    this.pendingDependenciesUpdate = undefined;
 
     webviewView.webview.options = {
       // Allow scripts in the webview
@@ -121,8 +105,6 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       if (this.wp) {
         // If the webview becomes visible refresh it, invisible then check for changes
         if (webviewView.visible) {
-          // Show cached data immediately while refresh runs.
-          this.updateDependencies();
           await this._refresh(this.wp);
         } else {
           if (this.showingInstructions) {
@@ -140,26 +122,10 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     );
 
     webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'ready');
-    // Populate the webview quickly with any cached data while the refresh runs.
-    this.updateDependencies();
-
-    const disposeListener = webviewView.onDidDispose(() => {
-      this.viewReady = false;
-      this.pendingDependenciesUpdate = undefined;
-    });
-    this.disposables.push(disposeListener);
 
     webviewView.webview.onDidReceiveMessage(async (data) => {
       if (this.isJSMessage(data)) {
         switch (data.type) {
-          case 'loaded': {
-            this.viewReady = true;
-            if (this.pendingDependenciesUpdate) {
-              void this._view?.webview.postMessage(this.pendingDependenciesUpdate);
-              this.pendingDependenciesUpdate = undefined;
-            }
-            break;
-          }
           case 'install': {
             await this.install(data.index);
             break;
@@ -471,18 +437,11 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   }
 
   public async updateDependencies() {
-    const message = {
-      type: 'updateDependencies' as const,
+    await this._view?.webview.postMessage({
+      type: 'updateDependencies',
       installed: this.installedList,
       available: this.availableDepsList,
-    };
-
-    if (!this.viewReady) {
-      this.pendingDependenciesUpdate = message;
-      return;
-    }
-
-    await this._view?.webview.postMessage(message);
+    });
   }
 
   public dispose() {
@@ -500,57 +459,65 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     this.refreshInProgress = true;
 
     try {
-      const installedDeps = await this.vendorLibraries.getCurrentlyInstalledLibraries(workspace);
-      const availableDeps = await this.getAvailableDependencies();
+      this.installedDeps = await this.vendorLibraries.getCurrentlyInstalledLibraries(workspace);
+      this.installedList = [];
+      this.availableDepsList = [];
 
-      const installedList: IDepInstalled[] = [];
-      const availableDepsList: IJsonList[] = [];
-
-      for (const id of installedDeps) {
-        let versionList = [{ version: id.version, buttonText: i18n('ui', 'To Latest') }];
-        for (const ad of availableDeps) {
-          if (id.uuid === ad.uuid) {
-            if (id.version !== ad.version) {
-              versionList.push({
-                version: ad.version,
-                buttonText: isNewerVersion(ad.version, id.version)
-                  ? i18n('ui', 'Update')
-                  : i18n('ui', 'Downgrade'),
-              });
+      this.availableDeps = await this.getAvailableDependencies();
+      if (this.availableDeps.length !== 0) {
+        // Check Github for the VendorDep list
+        for (const id of this.installedDeps) {
+          let versionList = [{ version: id.version, buttonText: i18n('ui', 'To Latest') }];
+          for (const ad of this.availableDeps) {
+            if (id.uuid === ad.uuid) {
+              // Populate version array with version and button text
+              if (id.version !== ad.version) {
+                if (isNewerVersion(ad.version, id.version)) {
+                  versionList.push({
+                    version: ad.version,
+                    buttonText: i18n('ui', 'Update'),
+                  });
+                } else {
+                  versionList.push({
+                    version: ad.version,
+                    buttonText: i18n('ui', 'Downgrade'),
+                  });
+                }
+              }
             }
           }
+          // Now we need to sort the version list newest to oldest
+          versionList = this.sortVersions(versionList);
+
+          this.installedList.push({
+            name: id.name,
+            currentVersion: id.version,
+            versionInfo: versionList,
+          });
         }
-        versionList = this.sortVersions(versionList);
 
-        installedList.push({
-          uuid: id.uuid,
-          name: id.name,
-          currentVersion: id.version,
-          versionInfo: versionList,
-        });
-      }
-
-      availableDeps.forEach((dep) => {
-        const installedDep = installedDeps.findIndex((depend) => depend.uuid === dep.uuid);
-        if (installedDep < 0) {
-          const foundDep = availableDepsList.findIndex((depend) => depend.uuid === dep.uuid);
-          if (foundDep < 0) {
-            availableDepsList.push(dep);
-          } else if (isNewerVersion(dep.version, availableDepsList[foundDep].version)) {
-            availableDepsList[foundDep] = dep;
+        // We need to group the available deps and filter out the installed ones
+        this.availableDeps.forEach((dep) => {
+          // See if the dep is one of the installed deps if so don't add it
+          const installedDep = this.installedDeps.findIndex((depend) => depend.uuid === dep.uuid);
+          if (installedDep < 0) {
+            // Check to see if it is already in the available list
+            const foundDep = this.availableDepsList.findIndex((depend) => depend.uuid === dep.uuid);
+            if (foundDep < 0) {
+              // Not in the list so just add it
+              this.availableDepsList.push(dep);
+            } else if (isNewerVersion(dep.version, this.availableDepsList[foundDep].version)) {
+              // It was in the list but this version is newer so lets use that
+              this.availableDepsList[foundDep] = dep;
+            }
           }
-        }
-      });
+        });
 
-      this.installedDeps = installedDeps;
-      this.availableDeps = availableDeps;
-      this.installedList = installedList;
-      this.availableDepsList = availableDepsList;
+        this.sortInstalled();
+        this.sortAvailable();
 
-      this.sortInstalled();
-      this.sortAvailable();
-
-      await this.updateDependencies();
+        await this.updateDependencies();
+      }
     } finally {
       this.refreshInProgress = false;
     }
@@ -599,37 +566,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
         .getPreferences(this.wp)
         .getProjectYear();
       const manifestURL = this.vendordepMarketplaceURL + `${projectYear}.json`;
-
-      const now = Date.now();
-      const cacheValid =
-        this.marketplaceDepsYear === projectYear &&
-        this.marketplaceDeps.length > 0 &&
-        now - this.marketplaceLastSuccessAt < this.marketplaceCacheTTLms;
-
-      const shouldAttemptFetch =
-        !cacheValid && now - this.marketplaceLastAttemptAt >= this.marketplaceRetryBackoffMs;
-
-      if (shouldAttemptFetch) {
-        this.marketplaceLastAttemptAt = now;
-        try {
-          this.marketplaceDeps = await this.loadFileFromUrl(manifestURL);
-          this.marketplaceDepsYear = projectYear;
-          this.marketplaceLastSuccessAt = now;
-        } catch (err) {
-          logger.log('Error fetching vendordep marketplace manifest', manifestURL, err);
-          // Avoid mixing years; if year changed and we couldn't fetch, fall back to empty marketplace list.
-          if (this.marketplaceDepsYear !== projectYear) {
-            this.marketplaceDeps = [];
-            this.marketplaceDepsYear = projectYear;
-          }
-        }
-      } else if (this.marketplaceDepsYear !== projectYear) {
-        // Year changed but we are within backoff; don't use stale year data.
-        this.marketplaceDeps = [];
-        this.marketplaceDepsYear = projectYear;
+      try {
+        this.onlineDeps = await this.loadFileFromUrl(manifestURL);
+      } catch (err) {
+        logger.log('Error fetching vendordep marketplace manifest', manifestURL, err);
+        this.onlineDeps = [];
       }
-
-      this.onlineDeps = [...this.marketplaceDeps];
     }
     this.homeDeps = await getHomeDirDeps();
     this.homeDeps.forEach((homedep) => {
