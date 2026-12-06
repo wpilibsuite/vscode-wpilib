@@ -183,7 +183,7 @@ export class Gradle2025Import extends WebViewBase {
     // Detect C++ or Java project
     const wpilibJsonFile = path.join(oldProjectPath, '.wpilib', 'wpilib_preferences.json');
 
-    let cpp = true;
+    let cpp: boolean;
     try {
       const wpilibJsonFileContents = await readFile(wpilibJsonFile, 'utf8');
       const wpilibJsonFileParsed = JSON.parse(wpilibJsonFileContents) as IPreferencesJson;
@@ -231,20 +231,20 @@ export class Gradle2025Import extends WebViewBase {
       } catch {
         // File doesn't exist
       }
-    }
 
-    if (javaRobotPackage === '') {
-      const res = await vscode.window.showInformationMessage(
-        i18n('message', 'Failed to determine robot class. Enter it manually?'),
-        {
-          modal: true,
-        },
-        { title: 'Yes' },
-        { title: 'No', isCloseAffordance: true }
-      );
-      if (res?.title !== 'Yes') {
-        await vscode.window.showErrorMessage('Project Import Failed');
-        return;
+      if (javaRobotPackage === '') {
+        const res = await vscode.window.showInformationMessage(
+          i18n('message', 'Failed to determine robot class. Enter it manually?'),
+          {
+            modal: true,
+          },
+          { title: 'Yes' },
+          { title: 'No', isCloseAffordance: true }
+        );
+        if (res?.title !== 'Yes') {
+          await vscode.window.showErrorMessage('Project Import Failed');
+          return;
+        }
       }
     }
 
@@ -282,7 +282,7 @@ export class Gradle2025Import extends WebViewBase {
       vendordeps.push('commandsv2');
     }
 
-    let success = false;
+    let success: boolean;
     if (cpp) {
       const gradlePath = path.join(
         gradleBasePath,

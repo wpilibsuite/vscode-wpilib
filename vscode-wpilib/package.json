@@ -8,7 +8,7 @@
     "license": "BSD-3-Clause",
     "icon": "resources/wpilib-icon-128.png",
     "engines": {
-        "vscode": "^1.105.0"
+        "vscode": "^1.125.0"
     },
     "categories": [
         "Other"
@@ -146,13 +146,6 @@
                 "enablement": "isWorkspaceTrusted"
             },
             {
-                "command": "wpilibcore.startTool",
-                "title": "%wpilibcore.startTool.title%",
-                "category": "WPILib",
-                "icon": "resources/wpilib-icon.svg",
-                "enablement": "isWorkspaceTrusted"
-            },
-            {
                 "command": "wpilibcore.buildCode",
                 "title": "%wpilibcore.buildCode.title%",
                 "category": "WPILib",
@@ -268,12 +261,6 @@
                 "enablement": "isWorkspaceTrusted"
             },
             {
-                "command": "wpilibcore.installGradleTools",
-                "title": "%wpilibcore.installGradleTools.title%",
-                "category": "WPILib",
-                "enablement": "isWorkspaceTrusted"
-            },
-            {
                 "command": "wpilibcore.showLogFolder",
                 "title": "%wpilibcore.showLogFolder.title%",
                 "category": "WPILib"
@@ -384,10 +371,6 @@
                     "when": "isWPILibProject",
                     "command": "wpilibcore.simulateHwCode",
                     "group": "wpilib@5"
-                },
-                {
-                    "command": "wpilibcore.startTool",
-                    "group": "wpilib@6"
                 }
             ],
             "explorer/context": [
@@ -442,21 +425,21 @@
         "vscePackage": "vsce package --no-dependencies"
     },
     "devDependencies": {
-        "@eslint/js": "^9.29.0",
+        "@eslint/js": "^10.0.1",
         "@rollup/plugin-typescript": "^12.3.0",
-        "@types/micromatch": "^4.0.9",
+        "@types/micromatch": "^4.0.10",
         "@types/mocha": "^10.0.10",
-        "@types/node": "^22.19.0",
-        "@types/vscode": "1.105.0",
+        "@types/node": "^24.15.0",
+        "@types/vscode": "1.125.0",
         "@types/xml2js": "^0.4.14",
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.1.0",
-        "@vscode/vsce": "^3.5.0",
-        "eslint": "^9.34.0",
+        "@vscode/vsce": "^4.1.0",
+        "eslint": "^10.14.0",
         "gulp": "^5.0.1",
-        "gulp-filter": "^9.0.1",
+        "gulp-filter": "^10.0.0",
         "gulp-yaml": "^2.0.4",
-        "mocha": "^11.5.0",
+        "mocha": "^11.8.0",
         "prettier": "^3.5.3",
         "prettier-plugin-svelte": "^4.1.1",
         "rolldown": "^1.2.6",
@@ -465,18 +448,17 @@
         "svelte-check": "^4.7.6",
         "svelte-preprocess": "^6.0.0",
         "ts-node": "^10.9.2",
-        "typescript": "^5.9.2",
-        "typescript-eslint": "^8.43.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.72.1",
         "vscode-nls-dev": "^4.0.4"
     },
     "dependencies": {
         "extract-zip": "^2.0.1",
-        "glob": "^11.0.2",
         "jsonc-parser": "^3.3.1",
         "micromatch": "^4.0.8",
-        "vscode-cpptools": "^6.3.0",
+        "vscode-cpptools": "^7.1.1",
         "vscode-nls": "^5.2.0",
-        "winston": "^3.17.0",
+        "winston": "^3.19.0",
         "winston-transport": "^4.9.0",
         "xml2js": "^0.6.2"
     }

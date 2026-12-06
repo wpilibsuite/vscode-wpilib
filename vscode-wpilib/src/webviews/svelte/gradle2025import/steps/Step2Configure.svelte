@@ -163,7 +163,7 @@
       checked={hardware === 'none'}
       onchange={() => onHardwareChange('none')}
     />
-    <label for="noneCB">SystemCore</label>
+    <label for="noneCB">Systemcore</label>
   </div>
   <div class="radio-option">
     <input
