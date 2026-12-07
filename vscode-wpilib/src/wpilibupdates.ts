@@ -11,7 +11,8 @@ import { PersistentFolderState } from './persistentState';
 import { getWPILibHomeDir, getWPILibYear } from './shared/utilitiesapi';
 import { isNewerVersion } from './versions';
 
-const gradleRioRegex = /^([ \t]*id\s*?["|']org\.wpilib\.GradleRIO["|'].*?version\s*?["|'])(.+?)(["|'])/m;
+const gradleRioRegex =
+  /^([ \t]*id\s*?["|']org\.wpilib\.GradleRIO["|'].*?version\s*?["|'])(.+?)(["|'])/m;
 
 interface IOnlineTuple {
   online: boolean;
