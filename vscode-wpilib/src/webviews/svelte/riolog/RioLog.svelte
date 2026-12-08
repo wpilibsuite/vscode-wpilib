@@ -11,8 +11,6 @@
 
   const vscode = acquireVsCodeApi();
 
-  type ThemeColorsMessage = { type: 'themeColors'; message: Record<string, string> };
-
   let entries = $state<RioLogEntry[]>([]);
   let nextId = 1;
 
@@ -137,12 +135,9 @@
     addMessages(message);
   };
 
-  const onHostMessage = (event: MessageEvent<IIPCSendMessage | ThemeColorsMessage>) => {
+  const onHostMessage = (event: MessageEvent<IIPCSendMessage>) => {
     const data = event.data;
     if (!data) {
-      return;
-    }
-    if (data.type === 'themeColors') {
       return;
     }
 

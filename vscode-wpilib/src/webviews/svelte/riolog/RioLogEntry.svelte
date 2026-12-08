@@ -15,7 +15,6 @@
     new Date(tsSeconds * 1000).toISOString().slice(11, -1) + ': ';
 
   const isErrorOrWarning = $derived(entry.message.messageType !== MessageType.Print);
-  const isWarning = $derived(entry.message.messageType === MessageType.Warning);
   const isExpanded = $derived(entry.expanded === true);
 
   const rowClass = $derived(
@@ -32,14 +31,7 @@
     {#if showTimestamps}
       <span class="timestamp">{formatRioLogTimestamp(entry.message.timestamp)}</span>
     {/if}
-    <span
-      class="message-content"
-      style={isErrorOrWarning
-        ? isWarning
-          ? 'color: var(--vscode-warningForeground, #ff9800)'
-          : 'color: var(--vscode-testing-iconFailed, #f44336)'
-        : ''}
-    >
+    <span class="message-content">
       <AnsiText lines={entry.lines} />
     </span>
   </div>

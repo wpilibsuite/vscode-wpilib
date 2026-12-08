@@ -24,35 +24,7 @@ export function createRioLogWindowView(resourceRoot: string, disposables: IDispo
 
   webview.webview.html = getHTML(webview.webview, resourceRoot);
   disposables.push(webview);
-
-  // Send theme colors when created
-  sendThemeColors(webview);
-
-  // Listen for theme changes and update colors
-  vscode.window.onDidChangeActiveColorTheme(
-    () => {
-      sendThemeColors(webview);
-    },
-    null,
-    disposables
-  );
   return webview;
-}
-
-function sendThemeColors(webview: vscode.WebviewPanel) {
-  // Extract key colors from the current theme
-  const colors = {
-    // These don't have direct VSCode equivalents, so we use custom colors
-    success: '#4caf50',
-    warning: '#ff9800',
-    error: '#f44336',
-    info: '#2196f3',
-  };
-
-  webview.webview.postMessage({
-    type: 'themeColors',
-    message: colors,
-  });
 }
 
 export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): Promise<boolean> {

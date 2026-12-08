@@ -107,11 +107,13 @@ body {
 }
 
 .error-log {
-  border-left: 3px solid var(--vscode-testing-iconFailed, #f44336);
+  color: var(--vscode-testing-iconFailed, #f44336);
+  border-left: 3px solid currentColor;
 }
 
 .warning-log {
-  border-left: 3px solid var(--vscode-warningForeground, #ff9800);
+  color: var(--vscode-warningForeground, #ff9800);
+  border-left: 3px solid currentColor;
 }
 
 .print-log {
@@ -168,6 +170,5 @@ body {
 .stack-trace,
 .location-info {
   margin-left: 12px;
-  color: var(--vscode-descriptionForeground);
   font-size: 12px;
 }
