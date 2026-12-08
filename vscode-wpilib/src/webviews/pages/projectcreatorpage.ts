@@ -303,7 +303,7 @@ function populateBaseSelect(options: IBaseOption[]) {
   options.forEach((baseOption) => {
     const option = document.createElement('option');
     option.value = baseOption.label;
-    option.textContent = baseOption.label;
+    option.textContent = baseOption.displayLabel ?? baseOption.label;
     select.appendChild(option);
   });
 
@@ -314,8 +314,18 @@ function populateBaseSelect(options: IBaseOption[]) {
   renderExampleCatalog();
 }
 
-function createExampleButton(option: IBaseOption, isSnippet: boolean): HTMLButtonElement {
-  const selectionBase = isSnippet ? `${option.label} (Snippet)` : option.label;
+function getOptionSelectionKey(option: IBaseOption): string {
+  return option.label;
+}
+
+function getOptionDisplayLabel(option: IBaseOption): string {
+  return option.displayLabel ?? option.label;
+}
+
+// Snippet/example kind is carried by option.kind from the extension host.
+
+function createExampleButton(option: IBaseOption): HTMLButtonElement {
+  const selectionBase = getOptionSelectionKey(option);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `example-card${base === selectionBase ? ' selected' : ''}`;
@@ -323,7 +333,7 @@ function createExampleButton(option: IBaseOption, isSnippet: boolean): HTMLButto
 
   const title = document.createElement('span');
   title.className = 'example-card-title';
-  title.textContent = option.label;
+  title.textContent = getOptionDisplayLabel(option);
   button.appendChild(title);
 
   if (option.description) {
@@ -361,7 +371,7 @@ function updateBaseSelection() {
 
 function renderExampleList(container: HTMLElement, options: IBaseOption[], isSnippet: boolean) {
   container.replaceChildren();
-  options.forEach((option) => container.appendChild(createExampleButton(option, isSnippet)));
+  options.forEach((option) => container.appendChild(createExampleButton(option)));
 
   if (options.length === 0) {
     const empty = document.createElement('p');
@@ -450,13 +460,25 @@ function renderExampleCatalog() {
   }
 }
 
+function getSelectedOptionKind(value: string): 'template' | 'example' | 'snippet' | undefined {
+  const option = [...bases, ...snippets].find((candidate) => candidate.label === value);
+  return option?.kind;
+}
+
+function isSnippetSelection(value: string): boolean {
+  const kind = getSelectedOptionKind(value);
+  if (kind) {
+    return kind === 'snippet';
+  }
+  return value.endsWith(' (Snippet)');
+}
+
 function setExampleContent(content: 'examples' | 'snippets') {
   if (exampleContent !== content) {
     selectedTags.clear();
     const isSwitchingToSnippets = content === 'snippets';
     const hasIncompatibleSelection =
-      base !== '' &&
-      (isSwitchingToSnippets ? !base.endsWith(' (Snippet)') : base.endsWith(' (Snippet)'));
+      base !== '' && (isSwitchingToSnippets ? !isSnippetSelection(base) : isSnippetSelection(base));
     if (hasIncompatibleSelection) {
       base = '';
       (document.getElementById('base-select') as HTMLSelectElement).value = '';
@@ -653,9 +675,11 @@ window.addEventListener('message', (event) => {
         break;
       }
       snippets = (data.data as ISnippetOption[]).map((snippet) => ({
-        label: snippet.name,
+        label: snippet.label ?? snippet.name ?? '',
+        displayLabel: snippet.displayLabel ?? snippet.name ?? snippet.label ?? '',
         description: snippet.description,
         tags: snippet.tags ?? [],
+        kind: snippet.kind ?? 'snippet',
       }));
       renderExampleCatalog();
       break;

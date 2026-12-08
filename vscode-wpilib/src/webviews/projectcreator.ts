@@ -1,7 +1,5 @@
 'use strict';
 
-import { readFile } from 'fs/promises';
-import * as jsonc from 'jsonc-parser';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExampleTemplateAPI } from '../api';
@@ -12,7 +10,6 @@ import {
   IProjectIPCData,
   IProjectIPCReceive,
   IProjectIPCSend,
-  ISnippetOption,
   ProjectType,
 } from './pages/projectcreatorpagetypes';
 import { WebViewBase } from './webviewbase';
@@ -148,14 +145,21 @@ export class ProjectCreator extends WebViewBase {
     // Get bases for the selected language and project type
     const bases = this.exampleTemplateApi
       .getBases(data.projectType === ProjectType.Template, data.language)
-      .filter((item) => !item.label.endsWith(' (Snippet)'));
+      .filter(
+        (item) =>
+          (item.projectKind ??
+            (data.projectType === ProjectType.Template ? 'template' : 'example')) !== 'snippet'
+      );
 
     // Return the complete base objects to the UI
     await this.postMessage({
       data: bases.map((item) => ({
         label: item.label,
+        displayLabel: item.label,
         description: item.description ?? '',
         tags: item.tags ?? [],
+        kind:
+          item.projectKind ?? (data.projectType === ProjectType.Template ? 'template' : 'example'),
       })),
       type: 'base',
     });
@@ -167,24 +171,23 @@ export class ProjectCreator extends WebViewBase {
       return;
     }
 
-    const snippetsFile = path.join(this.resourceRoot, language, 'src', 'snippets', 'snippets.json');
-    try {
-      const contents = await readFile(snippetsFile, 'utf8');
-      const snippets = jsonc.parse(contents) as ISnippetOption[];
-      await this.postMessage({
-        type: 'snippets',
-        data: Array.isArray(snippets)
-          ? snippets.map(({ name, description, tags }) => ({
-              name,
-              description,
-              tags: tags ?? [],
-            }))
-          : [],
-        requestId,
-      });
-    } catch {
-      await this.postMessage({ type: 'snippets', data: [], requestId });
-    }
+    const snippets = this.exampleTemplateApi
+      .getBases(false, language)
+      .filter((item) => (item.projectKind ?? 'example') === 'snippet');
+
+    await this.postMessage({
+      type: 'snippets',
+      data: snippets.map((item) => ({
+        label: item.label,
+        displayLabel: item.label.endsWith(' (Snippet)')
+          ? item.label.slice(0, -' (Snippet)'.length)
+          : item.label,
+        description: item.description ?? '',
+        tags: item.tags ?? [],
+        kind: 'snippet' as const,
+      })),
+      requestId,
+    });
   }
 
   private async handleNewProjectLoc(data: IProjectIPCData) {

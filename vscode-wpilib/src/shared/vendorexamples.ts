@@ -98,6 +98,9 @@ export async function addVendorExamples(
             getTags(): string[] {
               return ex.tags ?? [];
             },
+            getProjectKind() {
+              return 'example';
+            },
             async generate(folderInto: vscode.Uri): Promise<boolean> {
               try {
                 const exampleFolderPath = path.join(exampleDir, ex.foldername);

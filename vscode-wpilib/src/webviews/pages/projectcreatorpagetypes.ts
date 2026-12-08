@@ -5,16 +5,23 @@ export enum ProjectType {
   Template,
 }
 
+export type ProjectOptionKind = 'template' | 'example' | 'snippet';
+
 export interface IBaseOption {
   label: string;
+  displayLabel?: string;
   description: string;
   tags: string[];
+  kind?: ProjectOptionKind;
 }
 
 export interface ISnippetOption {
-  name: string;
+  label?: string;
+  name?: string;
+  displayLabel?: string;
   description: string;
   tags: string[];
+  kind?: ProjectOptionKind;
 }
 
 export interface IProjectIPCData {

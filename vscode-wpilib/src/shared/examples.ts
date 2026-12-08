@@ -60,6 +60,9 @@ async function registerExampleCatalog(
         getTags(): string[] {
           return entry.tags ?? [];
         },
+        getProjectKind() {
+          return catalog === 'snippets' ? 'snippet' : 'example';
+        },
         async generate(folderInto: vscode.Uri): Promise<boolean> {
           try {
             const testFolder = entry.hasunittests
