@@ -126,6 +126,10 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     webviewView.webview.onDidReceiveMessage(async (data) => {
       if (this.isJSMessage(data)) {
         switch (data.type) {
+          case 'loaded': {
+            await this.updateDependencies();
+            break;
+          }
           case 'install': {
             await this.install(data.index);
             break;
