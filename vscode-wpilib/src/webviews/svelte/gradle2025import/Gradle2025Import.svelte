@@ -2,11 +2,11 @@
   import { onMount } from 'svelte';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
   import WizardStep from '../components/shared/WizardStep.svelte';
+  import { getResourceBase } from '../lib/webview-context';
   import Step1SelectSource from './steps/Step1SelectSource.svelte';
   import Step2Configure from './steps/Step2Configure.svelte';
   import Step3Review from './steps/Step3Review.svelte';
-  import { getResourceBase } from '../lib/webview-context';
-  import type { Gradle2025Message, Gradle2025ImportData } from './types';
+  import type { Gradle2025ImportData, Gradle2025Message } from './types';
 
   const vscode = acquireVsCodeApi();
   const logoPath = `${getResourceBase()}/resources/wpilib-generic.svg`;

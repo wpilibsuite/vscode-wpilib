@@ -1,6 +1,5 @@
-import path from 'path';
-
 import typescript from '@rollup/plugin-typescript';
+import path from 'path';
 import svelte from 'rollup-plugin-svelte';
 import svelteConfig from './svelte.config.mjs';
 

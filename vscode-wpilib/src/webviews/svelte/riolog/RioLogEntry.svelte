@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { RioLogEntry } from './types';
   import { MessageType } from '../../../riolog/shared/message';
   import AnsiText from './AnsiText.svelte';
+  import type { RioLogEntry } from './types';
 
   interface Props {
     entry: RioLogEntry;

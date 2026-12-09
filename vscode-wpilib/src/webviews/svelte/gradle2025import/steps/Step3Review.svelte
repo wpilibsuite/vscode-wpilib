@@ -31,8 +31,8 @@
   <div class="import-note">
     <p>
       <strong>Note:</strong> The import process copies your project source files to a new directory and
-      completely regenerates the gradle files. If you made non-standard updates to the build.gradle,
-      you'll need to make those changes again. Vendor libraries must also be imported again.
+      completely regenerates the gradle files. If you made non-standard updates to the build.gradle, you'll
+      need to make those changes again. Vendor libraries must also be imported again.
     </p>
     <p>
       For more details, see
