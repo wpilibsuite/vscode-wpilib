@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import InstalledDependencies from './InstalledDependencies.svelte';
   import AvailableDependencies from './AvailableDependencies.svelte';
+  import InstalledDependencies from './InstalledDependencies.svelte';
   import UrlInstallSection from './UrlInstallSection.svelte';
-  import type { InstalledDependency, AvailableDependency } from './types';
+  import type { AvailableDependency, InstalledDependency } from './types';
 
   const vscode = acquireVsCodeApi();
 
