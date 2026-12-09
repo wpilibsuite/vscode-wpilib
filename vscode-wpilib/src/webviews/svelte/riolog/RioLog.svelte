@@ -71,14 +71,16 @@
     }
   };
 
-  const addMessages = (...messages: (IPrintMessage | IErrorMessage)[]) => {
-    for (const message of messages) {
-      entries.push(buildEntry(message));
-    }
+  const trimEntries = () => {
     if (entries.length > maxLogEntries) {
       entries.splice(0, entries.length - maxLogEntries);
     }
-    void scrollToLatest();
+  };
+
+  const addMessage = (message: IPrintMessage | IErrorMessage) => {
+    entries.push(buildEntry(message));
+    trimEntries();
+    scrollToLatest();
   };
 
   const addWelcomeMessageOnce = () => {
@@ -96,7 +98,7 @@
       timestamp: Date.now() / 1000,
       seqNumber: 0,
     };
-    addMessages(welcomeMessage);
+    addMessage(welcomeMessage);
   };
 
   const sendReceiveMessage = (message: unknown, type: ReceiveTypes) =>
@@ -139,7 +141,7 @@
       seqNumber: 0,
       timestamp: Date.now() / 1000,
     };
-    addMessages(message);
+    addMessage(message);
   };
 
   const onHostMessage = (event: MessageEvent<IIPCSendMessage>) => {
@@ -150,10 +152,14 @@
 
     switch (data.type) {
       case SendTypes.New:
-        addMessages(data.message as IPrintMessage | IErrorMessage);
+        addMessage(data.message as IPrintMessage | IErrorMessage);
         break;
       case SendTypes.Batch:
-        addMessages(...(data.message as (IPrintMessage | IErrorMessage)[]));
+        for (const message of data.message as (IPrintMessage | IErrorMessage)[]) {
+          entries.push(buildEntry(message));
+        }
+        trimEntries();
+        scrollToLatest();
         break;
       case SendTypes.PauseUpdate:
         pausedCount = data.message as number;
