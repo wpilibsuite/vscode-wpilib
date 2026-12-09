@@ -64,6 +64,13 @@
     };
   };
 
+  const scrollToLatest = async () => {
+    await tick();
+    if (autoScroll && logContainer) {
+      logContainer.scrollTo({ top: logContainer.scrollHeight });
+    }
+  };
+
   const addMessages = (...messages: (IPrintMessage | IErrorMessage)[]) => {
     for (const message of messages) {
       entries.push(buildEntry(message));
@@ -71,6 +78,7 @@
     if (entries.length > maxLogEntries) {
       entries.splice(0, entries.length - maxLogEntries);
     }
+    void scrollToLatest();
   };
 
   const addWelcomeMessageOnce = () => {
@@ -102,7 +110,7 @@
   const toggleAutoScroll = () => {
     autoScroll = !autoScroll;
     if (autoScroll) {
-      void tick().then(() => logContainer?.scrollTo({ top: logContainer.scrollHeight }));
+      void scrollToLatest();
     }
   };
 
@@ -145,7 +153,7 @@
         addMessages(data.message as IPrintMessage | IErrorMessage);
         break;
       case SendTypes.Batch:
-        addMessages(...data.message as (IPrintMessage | IErrorMessage)[]);
+        addMessages(...(data.message as (IPrintMessage | IErrorMessage)[]));
         break;
       case SendTypes.PauseUpdate:
         pausedCount = data.message as number;
@@ -158,7 +166,6 @@
       }
       default:
     }
-    void tick().then(() => logContainer?.scrollTo({ top: logContainer.scrollHeight }));
   };
 
   addWelcomeMessageOnce();

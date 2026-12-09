@@ -57,14 +57,14 @@
       {#if isExpanded}
         <div class="location-info">
           {#if 'location' in entry.message && entry.message.location}
-            <div>&nbsp;&nbsp; at: {entry.message.location}</div>
+            <div>&nbsp;&nbsp; from: {entry.message.location}</div>
           {/if}
         </div>
         {#if 'callStack' in entry.message && entry.message.callStack}
           <div class="stack-trace">
             {#each entry.message.callStack.split('\n') as line}
               {#if line.trim() !== ''}
-                <div>&nbsp;&nbsp; from: {line}</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp; at: {line}</div>
               {/if}
             {/each}
           </div>
