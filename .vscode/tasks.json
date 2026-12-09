@@ -17,6 +17,12 @@
       }
     },
     {
+      "label": "npm: build:test",
+      "type": "npm",
+      "script": "build:test",
+      "path": "vscode-wpilib/"
+    },
+    {
       "label": "wpilib: watch",
       "type": "npm",
       "script": "watch",
