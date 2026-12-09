@@ -23,7 +23,7 @@
     selectedVersion === dependency.currentVersion;
 </script>
 
-{#each dependencies as dependency, index (dependency.uuid)}
+{#each dependencies as dependency, index (dependency.name)}
   {@const selectedVersion = versionFor(dependency)}
   <div class="installed-dependency">
     <div class="dependency-header">
