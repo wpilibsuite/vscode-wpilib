@@ -292,6 +292,7 @@
   position: relative;
   transition: all 0.2s;
   background-color: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
 }
 
 .selection-card:hover {
@@ -300,16 +301,10 @@
   color: var(--vscode-button-foreground);
 }
 
-.selection-card:hover h3,
-.selection-card:hover p,
-.selection-card:hover .card-icon {
-  color: var(--vscode-button-foreground);
-}
-
 .selection-card.selected {
   border-color: var(--vscode-button-background);
   background-color: var(--vscode-editor-background);
-  color: inherit;
+  color: var(--vscode-editor-foreground);
 }
 
 .selection-card h3 {
