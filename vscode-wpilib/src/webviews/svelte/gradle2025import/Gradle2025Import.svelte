@@ -114,12 +114,15 @@
         break;
       case 'projectname':
         projectName = message.data;
+        showProjectNameError = true;
         break;
       case 'newproject':
         projectFolder = message.data;
+        showProjectFolderError = true;
         break;
       case 'teamnumber':
         teamNumber = message.data;
+        showTeamNumberError = true;
         break;
       default:
         break;
