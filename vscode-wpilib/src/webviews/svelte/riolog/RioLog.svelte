@@ -38,7 +38,6 @@
   );
 
   const buildEntry = (message: IPrintMessage | IErrorMessage): RioLogEntry => {
-    const kind = messageTypeToKind(message.messageType);
     const baseText =
       message.messageType === MessageType.Print
         ? (message as IPrintMessage).line
@@ -50,17 +49,17 @@
       .map((line) =>
         line.includes('\u001b[') ? parseAnsiString(line) : [{ text: line, state: {} }]
       );
-    const searchText =
-      message.messageType === MessageType.Print
-        ? (message as IPrintMessage).line.toLowerCase()
-        : `${(message as IErrorMessage).details}\n${(message as IErrorMessage).location}\n${(message as IErrorMessage).callStack}`.toLowerCase();
-
+    const searchLines = lines.map((line) => line.map((segment) => segment.text).join(''));
+    if (message.messageType !== MessageType.Print) {
+      const err = message as IErrorMessage;
+      searchLines.push(err.details, err.location, err.callStack);
+    }
     return {
       id: nextId++,
-      kind,
+      kind: messageTypeToKind(message.messageType),
       message,
       lines,
-      searchText,
+      searchText: searchLines.join('\n').toLowerCase(),
       expanded: false,
     };
   };
