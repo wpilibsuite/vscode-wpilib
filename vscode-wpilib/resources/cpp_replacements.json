@@ -1221,7 +1221,8 @@
       },
       { "from": "\\bCalculateWithVelocities\\b", "to": "Calculate" },
       { "from": "\\bGetAngularVelocityRadPerSec\\b", "to": "GetAngularVelocity" },
-      { "from": "\\bGetAngularPositionRotations\\b", "to": "GetAngularPosition" }
+      { "from": "\\bGetAngularPositionRotations\\b", "to": "GetAngularPosition" },
+      { "from": "RUNNING_FRC_TESTS", "to": "RUNNING_WPILIB_TESTS" }
     ]
   }
 ]
