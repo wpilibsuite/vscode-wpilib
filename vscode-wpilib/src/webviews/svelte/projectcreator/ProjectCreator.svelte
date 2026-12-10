@@ -1,12 +1,12 @@
 <script lang="ts">
   import WizardProgress from '../components/shared/WizardProgress.svelte';
   import WizardStep from '../components/shared/WizardStep.svelte';
+  import { createTranslator } from '../lib/i18n';
+  import { getResourceBase } from '../lib/webview-context';
   import Step1ProjectType from './steps/Step1ProjectType.svelte';
   import Step2LanguageBase from './steps/Step2LanguageBase.svelte';
   import Step3LocationConfig from './steps/Step3LocationConfig.svelte';
   import Step4Review from './steps/Step4Review.svelte';
-  import { createTranslator } from '../lib/i18n';
-  import { getResourceBase } from '../lib/webview-context';
   import { ProjectType, type BaseOption, type ProjectCreationData } from './types';
 
   const vscode = acquireVsCodeApi();
@@ -205,7 +205,7 @@
       }
       case 'projecttype': {
         if (typeof message.data === 'number') {
-          projectType = message.data as ProjectType;
+          projectType = message.data;
         }
         break;
       }

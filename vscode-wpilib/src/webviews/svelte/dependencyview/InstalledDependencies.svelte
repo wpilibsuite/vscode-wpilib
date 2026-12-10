@@ -12,7 +12,7 @@
   let selectedVersions: Record<string, string> = $state({});
 
   const versionFor = (dependency: InstalledDependency): string => {
-    const selectedVersion = selectedVersions[dependency.uuid];
+    const selectedVersion = selectedVersions[dependency.name];
     return dependency.versionInfo.some((info) => info.version === selectedVersion)
       ? selectedVersion
       : dependency.currentVersion;
@@ -38,7 +38,7 @@
         <i class="codicon codicon-chevron-right chevron-icon"></i>
         <select
           value={selectedVersion}
-          onchange={(event) => (selectedVersions[dependency.uuid] = event.currentTarget.value)}
+          onchange={(event) => (selectedVersions[dependency.name] = event.currentTarget.value)}
         >
           {#each dependency.versionInfo as versionInfo (versionInfo.version)}
             <option>{versionInfo.version}</option>

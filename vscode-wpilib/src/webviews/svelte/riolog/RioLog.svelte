@@ -5,8 +5,8 @@
   import { ReceiveTypes, SendTypes } from '../../../riolog/shared/interfaces';
   import type { IErrorMessage, IPrintMessage } from '../../../riolog/shared/message';
   import { MessageType } from '../../../riolog/shared/message';
-  import RioLogToolbar from './RioLogToolbar.svelte';
   import RioLogEntryView from './RioLogEntry.svelte';
+  import RioLogToolbar from './RioLogToolbar.svelte';
   import { messageTypeToKind, type RioLogEntry } from './types';
 
   const vscode = acquireVsCodeApi();
@@ -80,7 +80,7 @@
   const addMessage = (message: IPrintMessage | IErrorMessage) => {
     entries.push(buildEntry(message));
     trimEntries();
-    scrollToLatest();
+    void scrollToLatest();
   };
 
   const addWelcomeMessageOnce = () => {
@@ -159,7 +159,7 @@
           entries.push(buildEntry(message));
         }
         trimEntries();
-        scrollToLatest();
+        void scrollToLatest();
         break;
       case SendTypes.PauseUpdate:
         pausedCount = data.message as number;
