@@ -117,7 +117,7 @@
       { "from": "frc/Servo.h", "to": "wpi/hardware/servo/Servo.hpp" },
       { "from": "frc/IterativeRobotBase.h", "to": "wpi/framework/IterativeRobotBase.hpp" },
       { "from": "frc/RobotBase.h", "to": "wpi/framework/RobotBase.hpp" },
-      { "from": "frc/RobotState.h", "to": "wpi/framework/RobotState.hpp" },
+      { "from": "frc/RobotState.h", "to": "wpi/driverstation/RobotState.hpp" },
       { "from": "frc/TimedRobot.h", "to": "wpi/framework/TimedRobot.hpp" },
       { "from": "frc/TimesliceRobot.h", "to": "wpi/framework/TimesliceRobot.hpp" },
       { "from": "frc/DataLogManager.h", "to": "wpi/system/DataLogManager.hpp" },
@@ -261,6 +261,15 @@
       { "from": "frc/system/LinearSystemLoop.h", "to": "wpi/math/system/LinearSystemLoop.hpp" },
       { "from": "frc/([\\w\/]*)\\.h", "to": "wpi/$1.hpp" },
       { "from": "wpi/hardware/motor/", "to": "wpi/drivers/motor/" },
+      {
+        "from": "wpi/drivers/motor/MotorController.hpp",
+        "to": "wpi/hardware/motor/MotorController.hpp"
+      },
+      { "from": "wpi/drivers/motor/MotorSafety.hpp", "to": "wpi/hardware/motor/MotorSafety.hpp" },
+      {
+        "from": "wpi/drivers/motor/PWMMotorController.hpp",
+        "to": "wpi/hardware/motor/PWMMotorController.hpp"
+      },
       {
         "from": "(\"|\\<)frc/smartdashboard/SmartDashboard.h(\"|\\>)",
         "to": "\"wpi/telemetry/Telemetry.hpp\"\n#include \"wpi/tunables/Tunable.hpp\"\n#include \"wpi/tunables/Selectable.hpp\""
