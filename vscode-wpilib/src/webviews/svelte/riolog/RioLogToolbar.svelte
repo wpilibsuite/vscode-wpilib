@@ -43,7 +43,7 @@
   let paused = $state(false);
   let teamNumber = $state('');
 
-  const applyTeam = async () => {
+  const applyTeam = () => {
     const num = Number.parseInt(teamNumber, 10);
     if (!Number.isFinite(num) || num < 0 || num > 99999) {
       inputError = true;
@@ -121,7 +121,7 @@
       type="text"
       placeholder="Search logs..."
       value={filterText}
-      oninput={(e) => onFilterInput((e.currentTarget as HTMLInputElement).value)}
+      oninput={(e) => onFilterInput(e.currentTarget.value)}
     />
   </div>
 

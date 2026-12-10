@@ -62,6 +62,7 @@
         </div>
         {#if 'callStack' in entry.message && entry.message.callStack}
           <div class="stack-trace">
+            <!-- eslint-disable-next-line svelte/require-each-key -->
             {#each entry.message.callStack.split('\n') as line}
               {#if line.trim() !== ''}
                 <div>&nbsp;&nbsp;&nbsp;&nbsp; at: {line}</div>

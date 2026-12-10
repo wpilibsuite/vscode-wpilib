@@ -1,9 +1,10 @@
+import path from 'path';
 import { sveltePreprocess } from 'svelte-preprocess';
 
 export default {
   preprocess: sveltePreprocess({
     typescript: {
-      tsconfigFile: './src/webviews/svelte/tsconfig.json',
+      tsconfigFile: path.join(import.meta.dirname, 'src', 'webviews', 'svelte', 'tsconfig.json'),
       compilerOptions: {
         verbatimModuleSyntax: true,
       },
