@@ -126,10 +126,15 @@
     }
   };
 
+  const showDesktop = $derived(selectedLanguage === 'cpp' && !/romi|xrp/i.test(selectedBase));
+
   const handleLanguageChange = (language: string) => {
     selectedLanguage = language;
     selectedBase = '';
     bases = [];
+    if (!showDesktop) {
+      desktop = false;
+    }
     if (projectType !== null) {
       requestBaseList(projectType, language);
     }
@@ -164,7 +169,7 @@
     }
     const payload: ProjectCreationData = {
       base: selectedBase,
-      desktop,
+      desktop: desktop && showDesktop,
       language: selectedLanguage,
       newFolder,
       projectName,
@@ -260,6 +265,7 @@
       {teamNumber}
       bind:newFolder
       bind:desktop
+      {showDesktop}
       {projectFolderError}
       {projectNameError}
       {teamNumberError}

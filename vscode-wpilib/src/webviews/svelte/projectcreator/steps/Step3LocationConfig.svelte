@@ -11,6 +11,7 @@
     teamNumberError: string | null;
     newFolder: boolean;
     desktop: boolean;
+    showDesktop: boolean;
     showProjectFolderError: boolean;
     showProjectNameError: boolean;
     showTeamNumberError: boolean;
@@ -29,6 +30,7 @@
     teamNumberError,
     newFolder = $bindable(),
     desktop = $bindable(),
+    showDesktop,
     showProjectFolderError,
     showProjectNameError = $bindable(),
     showTeamNumberError = $bindable(),
@@ -119,18 +121,20 @@
   </div>
 </div>
 
-<div class="project-row">
-  <div class="vscode-checkbox">
-    <input id="desktopCB" type="checkbox" bind:checked={desktop} />
-    <label for="desktopCB">
-      <span class="icon">
-        <i class="codicon codicon-check icon-checked"></i>
-      </span>
-      <span class="text">{t('Enable Desktop Support')}</span>
-    </label>
-    <span class="checkbox-help">{t('This enables unit testing and simulation support')}</span>
+{#if showDesktop}
+  <div class="project-row">
+    <div class="vscode-checkbox">
+      <input id="desktopCB" type="checkbox" bind:checked={desktop} />
+      <label for="desktopCB">
+        <span class="icon">
+          <i class="codicon codicon-check icon-checked"></i>
+        </span>
+        <span class="text">{t('Enable Desktop Support')}</span>
+      </label>
+      <span class="checkbox-help">{t('This enables unit testing and simulation support')}</span>
+    </div>
   </div>
-</div>
+{/if}
 
 <div class="wizard-navigation">
   <button id="back-to-step-2" type="button" class="vscode-button secondary" onclick={onBack}>
