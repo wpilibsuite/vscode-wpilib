@@ -97,15 +97,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 4px 10px;
-  min-height: 26px;
+  flex-shrink: 0;
   box-sizing: border-box;
-}
-
-.dependency-controls .vscode-button span,
-.available-dependency .vscode-button span,
-.url-install-section .vscode-button span {
-  line-height: 1.2;
 }
 
 .dependency-controls .uninstall-button {
@@ -379,7 +372,6 @@
 
 /* Add basic styling for form elements to ensure they appear regardless of project-* classes */
 button {
-  font-size: 13px;
   padding: 4px 8px;
   margin: 0;
   cursor: pointer;

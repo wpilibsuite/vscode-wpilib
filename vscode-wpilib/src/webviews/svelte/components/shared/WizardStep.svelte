@@ -6,7 +6,7 @@
     step?: number | string;
     element?: 'section' | 'div';
     ariaLabelledBy?: string;
-    children?: Snippet;
+    children: Snippet;
   }
 
   let {
@@ -24,7 +24,7 @@
     data-step={step}
     aria-labelledby={ariaLabelledBy}
   >
-    {@render children?.()}
+    {@render children()}
   </section>
 {:else}
   <div

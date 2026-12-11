@@ -7,11 +7,11 @@
 
 <script lang="ts">
   interface Props {
-    steps?: WizardProgressStep[];
-    currentStep?: number;
+    steps: WizardProgressStep[];
+    currentStep: number;
   }
 
-  let { steps = [], currentStep = 1 }: Props = $props();
+  let { steps, currentStep }: Props = $props();
 </script>
 
 <div class="wizard-progress" role="list" aria-label="Wizard progress">
