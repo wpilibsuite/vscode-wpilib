@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
-    "outDir": "../../out",
-    "rootDir": "."
+    "outDir": "../../out"
   },
   "include": ["./*.ts"],
   "exclude": [],
