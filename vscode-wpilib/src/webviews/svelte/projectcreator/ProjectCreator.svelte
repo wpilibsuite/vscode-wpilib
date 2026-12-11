@@ -43,8 +43,11 @@
   let showProjectNameError = $state(false);
   let showTeamNumberError = $state(false);
 
-  const goToStep = (step: ProjectWizardStep) => {
-    currentStep = step;
+  const goToStep = (step: ProjectWizardStep) => (currentStep = step);
+
+  const handleTeamNumberChange = (value: string) => {
+    teamNumber = value;
+    showTeamNumberError = true;
   };
 
   const requestLanguageList = (type: ProjectType) => {
@@ -132,25 +135,6 @@
     }
   };
 
-  const handleBaseChange = (base: string) => {
-    selectedBase = base;
-  };
-
-  const handleProjectNameChange = (name: string) => {
-    projectName = name;
-    showProjectNameError = true;
-  };
-
-  const handleTeamNumberChange = (value: string) => {
-    teamNumber = value;
-    showTeamNumberError = true;
-  };
-
-  const handleProjectFolderUpdate = (folder: string) => {
-    projectFolder = folder;
-    showProjectFolderError = true;
-  };
-
   const selectProjectFolder = () => {
     const payload: ProjectCreationData = {
       base: selectedBase,
@@ -199,7 +183,8 @@
     switch (message.type) {
       case 'newproject': {
         if (typeof message.data === 'string') {
-          handleProjectFolderUpdate(message.data);
+          projectFolder = message.data;
+          showProjectFolderError = true;
         }
         break;
       }
@@ -261,9 +246,8 @@
       {languages}
       {bases}
       {selectedLanguage}
-      {selectedBase}
+      bind:selectedBase
       onLanguageChange={handleLanguageChange}
-      onBaseChange={handleBaseChange}
       onNext={() => goToStep(3)}
       onBack={() => goToStep(1)}
     />
@@ -272,21 +256,18 @@
   <WizardStep active={currentStep === 3} step={3}>
     <Step3LocationConfig
       {projectFolder}
-      {projectName}
+      bind:projectName
       {teamNumber}
-      {newFolder}
-      {desktop}
+      bind:newFolder
+      bind:desktop
       {projectFolderError}
       {projectNameError}
       {teamNumberError}
       {showProjectFolderError}
-      {showProjectNameError}
-      {showTeamNumberError}
-      onSelectFolder={selectProjectFolder}
-      onProjectNameChange={handleProjectNameChange}
+      bind:showProjectNameError
+      bind:showTeamNumberError
       onTeamNumberChange={handleTeamNumberChange}
-      onNewFolderChange={(value) => (newFolder = value)}
-      onDesktopChange={(value) => (desktop = value)}
+      onSelectFolder={selectProjectFolder}
       onBack={() => goToStep(2)}
       onNext={handleStep3Next}
     />

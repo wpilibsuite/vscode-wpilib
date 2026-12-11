@@ -152,28 +152,22 @@
   <WizardStep active={currentStep === 2} step={2}>
     <Step2Configure
       {projectFolder}
-      {projectName}
+      bind:projectName
       {teamNumber}
-      {newFolder}
-      {desktop}
+      bind:newFolder
+      bind:desktop
       {projectFolderError}
       {projectNameError}
       {teamNumberError}
       {hardware}
       {showProjectFolderError}
-      {showProjectNameError}
+      bind:showProjectNameError
       {showTeamNumberError}
       onSelectFolder={selectDestinationFolder}
-      onProjectNameChange={(value) => {
-        projectName = value;
-        showProjectNameError = true;
-      }}
       onTeamNumberChange={(value) => {
         teamNumber = value;
         showTeamNumberError = true;
       }}
-      onNewFolderChange={(value) => (newFolder = value)}
-      onDesktopChange={(value) => (desktop = value)}
       onHardwareChange={(value) => (hardware = value)}
       onBack={() => goToStep(1)}
       onNext={() => {
