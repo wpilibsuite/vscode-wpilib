@@ -15,7 +15,6 @@
 
   let installedDependencies: InstalledDependency[] = $state([]);
   let availableDependencies: AvailableDependency[] = $state([]);
-  let urlInput = $state('');
 
   const onHostMessage = (event: MessageEvent<DependencyMessage>) => {
     const message = event.data;
@@ -50,10 +49,7 @@
     <i class="codicon codicon-chevron-right icon-arrow"></i>
     <h2 class="title">Install from URL</h2>
   </summary>
-  <UrlInstallSection
-    bind:url={urlInput}
-    onInstall={(url) => vscode.postMessage({ type: 'installFromUrl', url })}
-  />
+  <UrlInstallSection onInstall={(url) => vscode.postMessage({ type: 'installFromUrl', url })} />
 </details>
 
 <details class="vscode-collapsible always-show-actions" open>

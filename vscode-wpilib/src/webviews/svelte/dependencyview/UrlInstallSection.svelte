@@ -1,11 +1,11 @@
 <script lang="ts">
   interface Props {
-    url: string;
     onInstall: (url: string) => void;
   }
 
-  let { url = $bindable(''), onInstall }: Props = $props();
+  let { onInstall }: Props = $props();
 
+  let url = $state('');
   const install = () => {
     if (url.trim().length === 0) {
       return;
