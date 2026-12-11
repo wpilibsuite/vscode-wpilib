@@ -188,7 +188,7 @@
 
   <RioLogToolbar
     {connected}
-    {pausedCount}
+    bind:pausedCount
     {autoScroll}
     {showPrints}
     {showWarnings}
