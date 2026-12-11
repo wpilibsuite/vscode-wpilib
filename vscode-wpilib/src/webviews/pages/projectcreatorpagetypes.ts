@@ -1,15 +1,27 @@
 'use strict';
 
-import { ICreatorQuickPick } from '../../api';
-
 export enum ProjectType {
   Example,
   Template,
 }
 
+export type ProjectOptionKind = 'template' | 'example' | 'snippet';
+
 export interface IBaseOption {
   label: string;
+  displayLabel?: string;
   description: string;
+  tags: string[];
+  kind?: ProjectOptionKind;
+}
+
+export interface ISnippetOption {
+  label?: string;
+  name?: string;
+  displayLabel?: string;
+  description: string;
+  tags: string[];
+  kind?: ProjectOptionKind;
 }
 
 export interface IProjectIPCData {
@@ -26,9 +38,11 @@ export interface IProjectIPCData {
 export interface IProjectIPCReceive {
   type: string;
   data?: IProjectIPCData;
+  requestId?: number;
 }
 
 export interface IProjectIPCSend {
   type: string;
-  data: string | boolean | ProjectType | string[] | IBaseOption[] | ICreatorQuickPick[];
+  data: string | boolean | ProjectType | string[] | IBaseOption[] | ISnippetOption[];
+  requestId?: number;
 }

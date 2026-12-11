@@ -58,6 +58,11 @@ export class ProjectCreator extends WebViewBase {
                     await this.handleBase(data.data);
                   }
                   break;
+                case 'snippets':
+                  if (data.data) {
+                    await this.handleSnippets(data.data.language, data.requestId);
+                  }
+                  break;
                 case 'createproject':
                   if (data.data) {
                     await this.createProject(data.data);
@@ -138,15 +143,50 @@ export class ProjectCreator extends WebViewBase {
 
   private async handleBase(data: IProjectIPCData) {
     // Get bases for the selected language and project type
-    const bases = this.exampleTemplateApi.getBases(
-      data.projectType === ProjectType.Template,
-      data.language
-    );
+    const bases = this.exampleTemplateApi
+      .getBases(data.projectType === ProjectType.Template, data.language)
+      .filter(
+        (item) =>
+          (item.projectKind ??
+            (data.projectType === ProjectType.Template ? 'template' : 'example')) !== 'snippet'
+      );
 
     // Return the complete base objects to the UI
     await this.postMessage({
-      data: bases,
+      data: bases.map((item) => ({
+        label: item.label,
+        displayLabel: item.label,
+        description: item.description ?? '',
+        tags: item.tags ?? [],
+        kind:
+          item.projectKind ?? (data.projectType === ProjectType.Template ? 'template' : 'example'),
+      })),
       type: 'base',
+    });
+  }
+
+  private async handleSnippets(language: string, requestId?: number) {
+    if (language !== 'java' && language !== 'cpp') {
+      await this.postMessage({ type: 'snippets', data: [], requestId });
+      return;
+    }
+
+    const snippets = this.exampleTemplateApi
+      .getBases(false, language)
+      .filter((item) => (item.projectKind ?? 'example') === 'snippet');
+
+    await this.postMessage({
+      type: 'snippets',
+      data: snippets.map((item) => ({
+        label: item.label,
+        displayLabel: item.label.endsWith(' (Snippet)')
+          ? item.label.slice(0, -' (Snippet)'.length)
+          : item.label,
+        description: item.description ?? '',
+        tags: item.tags ?? [],
+        kind: 'snippet' as const,
+      })),
+      requestId,
     });
   }
 
