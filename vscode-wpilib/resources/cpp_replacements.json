@@ -277,7 +277,8 @@
       {
         "from": "(\"|\\<)wpi/smartdashboard/SmartDashboard.hpp(\"|\\>)",
         "to": "\"wpi/telemetry/Telemetry.hpp\"\n#include \"wpi/tunables/Tunable.hpp\"\n#include \"wpi/tunables/Selectable.hpp\""
-      }
+      },
+      { "from": "wpi/simulation/RoboRioSim.hpp", "to": "wpi/simulation/SystemcoreSim.hpp" }
     ]
   },
   {
@@ -1128,6 +1129,7 @@
       { "from": "TeleopExit\\(\\)", "to": "TeleopEnd()" },
       { "from": "UtilityInit\\(\\)", "to": "UtilityStart()" },
       { "from": "UtilityExit\\(\\)", "to": "UtilityEnd()" },
+      { "from": "SimulationInit\\(\\)", "to": "SimulationStart()" },
       { "from": "SmartDashboard::PutNumber", "to": "telemetry::Log" },
       { "from": "SmartDashboard::PutString", "to": "telemetry::Log" },
       { "from": "SmartDashboard::PutBoolean", "to": "telemetry::Log" },
@@ -1231,7 +1233,8 @@
       { "from": "\\bCalculateWithVelocities\\b", "to": "Calculate" },
       { "from": "\\bGetAngularVelocityRadPerSec\\b", "to": "GetAngularVelocity" },
       { "from": "\\bGetAngularPositionRotations\\b", "to": "GetAngularPosition" },
-      { "from": "RUNNING_FRC_TESTS", "to": "RUNNING_WPILIB_TESTS" }
+      { "from": "RUNNING_FRC_TESTS", "to": "RUNNING_WPILIB_TESTS" },
+      { "from": "wpi::sim::RoboRioSim", "to": "wpi::sim::SystemcoreSim" }
     ]
   }
 ]
