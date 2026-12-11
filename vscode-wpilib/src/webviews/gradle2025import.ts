@@ -352,8 +352,7 @@ export class Gradle2025Import extends WebViewBase {
 
   private async asyncInitialize() {
     await this.loadWebpage(
-      path.join(extensionContext.extensionPath, 'resources', 'dist', 'gradle2025import.html'),
-      ['gradle2025import']
+      path.join(extensionContext.extensionPath, 'resources', 'dist', 'gradle2025import.html')
     );
   }
 }
