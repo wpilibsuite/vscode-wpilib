@@ -17,10 +17,7 @@
     showProjectNameError: boolean;
     showTeamNumberError: boolean;
     onSelectFolder: () => void;
-    onProjectNameChange: (value: string) => void;
     onTeamNumberChange: (value: string) => void;
-    onNewFolderChange: (value: boolean) => void;
-    onDesktopChange: (value: boolean) => void;
     onHardwareChange: (value: HardwareOption) => void;
     onBack: () => void;
     onNext: () => void;
@@ -29,21 +26,18 @@
   let {
     projectFolder,
     projectFolderError,
-    projectName,
+    projectName = $bindable(),
     projectNameError,
     teamNumber,
     teamNumberError,
-    newFolder,
-    desktop,
+    newFolder = $bindable(),
+    desktop = $bindable(),
     hardware,
     showProjectFolderError,
-    showProjectNameError,
+    showProjectNameError = $bindable(),
     showTeamNumberError,
     onSelectFolder,
-    onProjectNameChange,
     onTeamNumberChange,
-    onNewFolderChange,
-    onDesktopChange,
     onHardwareChange,
     onBack,
     onNext,
@@ -86,8 +80,13 @@
       id="projectName"
       class="vscode-textfield"
       type="text"
-      value={projectName}
-      oninput={(event) => onProjectNameChange(event.currentTarget?.value ?? projectName)}
+      bind:value={
+        () => projectName,
+        (name) => {
+          projectName = name;
+          showProjectNameError = true;
+        }
+      }
     />
     <ValidationError
       id="projectNameError"
@@ -117,12 +116,7 @@
 
 <div class="project-row">
   <div class="vscode-checkbox">
-    <input
-      id="newFolderCB"
-      type="checkbox"
-      checked={newFolder}
-      onchange={(event) => onNewFolderChange(event.currentTarget?.checked ?? newFolder)}
-    />
+    <input id="newFolderCB" type="checkbox" bind:checked={newFolder} />
     <label for="newFolderCB">
       <span class="icon">
         <i class="codicon codicon-check icon-checked"></i>
@@ -135,12 +129,7 @@
 
 <div class="project-row">
   <div class="vscode-checkbox">
-    <input
-      id="desktopCB"
-      type="checkbox"
-      checked={desktop}
-      onchange={(event) => onDesktopChange(event.currentTarget?.checked ?? desktop)}
-    />
+    <input id="desktopCB" type="checkbox" bind:checked={desktop} />
     <label for="desktopCB">
       <span class="icon">
         <i class="codicon codicon-check icon-checked"></i>

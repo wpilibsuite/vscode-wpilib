@@ -8,7 +8,6 @@
     bases: BaseOption[];
     selectedBase: string;
     onLanguageChange: (language: string) => void;
-    onBaseChange: (base: string) => void;
     onNext: () => void;
     onBack: () => void;
   }
@@ -17,9 +16,8 @@
     languages,
     selectedLanguage,
     bases,
-    selectedBase,
+    selectedBase = $bindable(),
     onLanguageChange,
-    onBaseChange,
     onNext,
     onBack,
   }: Props = $props();
@@ -59,8 +57,7 @@
     <select
       id="base-select"
       class="project-select"
-      value={selectedBase}
-      onchange={(event) => onBaseChange(event.currentTarget.value)}
+      bind:value={selectedBase}
       disabled={bases.length === 0}
     >
       <option value="" disabled>{t('Select a project base')}</option>
