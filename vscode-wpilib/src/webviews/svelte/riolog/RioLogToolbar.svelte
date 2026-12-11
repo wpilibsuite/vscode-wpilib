@@ -20,7 +20,7 @@
 
   let {
     connected,
-    pausedCount,
+    pausedCount = $bindable(),
     autoScroll,
     showPrints,
     showWarnings,
@@ -66,7 +66,8 @@
 
   const togglePause = () => {
     paused = !paused;
-    if (paused) {
+    // Reset count to zero on unpause, not pause since the count will be updated from the extension
+    if (!paused) {
       pausedCount = 0;
     }
     sendReceiveMessage(paused, ReceiveTypes.Pause);
