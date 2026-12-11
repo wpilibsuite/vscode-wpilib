@@ -45,6 +45,9 @@ export class RioLogWindow {
         this.rioConsole = undefined;
         this.webview = undefined;
         this.running = false;
+        this.paused = false;
+        this.hiddenArray = [];
+        this.pausedArray = [];
       },
       null,
       this.disposables
