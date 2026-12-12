@@ -465,6 +465,7 @@
       { "from": "teleopExit\\(\\)", "to": "teleopEnd()" },
       { "from": "utilityInit\\(\\)", "to": "utilityStart()" },
       { "from": "utilityExit\\(\\)", "to": "utilityEnd()" },
+      { "from": "simulationInit\\(\\)", "to": "simulationStart()" },
       { "from": "org.wpilib.hardware.motor.", "to": "org.wpilib.drivers.motor." },
       {
         "from": "org.wpilib.drivers.motor.MotorController",
@@ -759,7 +760,9 @@
       },
       { "from": "Models.flywheelFromSysId", "to": "Models.angularVelocityFromSysId" },
       { "from": "Models.singleJointedArmFromSysId", "to": "Models.angularPositionFromSysId" },
-      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" }
+      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" },
+      { "from": "org.wpilib.simulation.RoboRioSim", "to": "org.wpilib.simulation.SystemcoreSim" },
+      { "from": "RoboRioSim", "to": "SystemcoreSim" }
     ]
   }
 ]
