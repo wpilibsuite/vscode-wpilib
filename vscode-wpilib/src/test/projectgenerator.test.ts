@@ -9,6 +9,7 @@ import { getWPILibApi, IExternalAPI } from '../api';
 import { generateCopyJava } from '../shared/generator';
 import { IPreferencesJson } from '../shared/preferencesjson';
 import { ReplacementPatterns } from '../shared/projectGeneratorUtils';
+import { stripProjectVersionNonBreaking } from '../versions';
 
 async function ensureJavaFilesGeneratedCorrectly(tmp: string, api: IExternalAPI) {
   const robotJavaContent = await readFile(
@@ -23,7 +24,10 @@ async function ensureJavaFilesGeneratedCorrectly(tmp: string, api: IExternalAPI)
   assert.ok(preferences.currentLanguage === 'java');
   assert.ok(preferences.teamNumber === 9999);
   assert.ok(preferences.enableCppIntellisense === false);
-  assert.ok(preferences.projectYear === api.getUtilitiesAPI().getWPILibYear());
+  assert.ok(
+    preferences.projectVersion ===
+      stripProjectVersionNonBreaking(api.getUtilitiesAPI().getProjectVersion())
+  );
 }
 
 async function ensureCppFilesGeneratedCorrectly(tmp: string, api: IExternalAPI) {
@@ -36,7 +40,10 @@ async function ensureCppFilesGeneratedCorrectly(tmp: string, api: IExternalAPI) 
   assert.ok(preferences.currentLanguage === 'cpp');
   assert.ok(preferences.teamNumber === 9999);
   assert.ok(preferences.enableCppIntellisense === true);
-  assert.ok(preferences.projectYear === api.getUtilitiesAPI().getWPILibYear());
+  assert.ok(
+    preferences.projectVersion ===
+      stripProjectVersionNonBreaking(api.getUtilitiesAPI().getProjectVersion())
+  );
 }
 
 async function ensureBaseFilesGeneratedCorrectly(tmp: string) {
