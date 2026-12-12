@@ -2,14 +2,11 @@ import org.gradle.internal.os.OperatingSystem
 
 pluginManagement {
     repositories {
-        String wpilibYear = '2027_beta1'
+        String wpilibYear = '2027'
         File wpilibHome
         def os = OperatingSystem.current()
         if (os.isWindows()) {
-            String publicFolder = System.getenv('PUBLIC')
-            if (publicFolder == null) {
-                publicFolder = "C:\\Users\\Public"
-            }
+            String publicFolder = "C:\\Users\\Public"
             def homeRoot = new File(publicFolder, "wpilib")
             wpilibHome = new File(homeRoot, wpilibYear)
         } else if (os.isLinux()) {
