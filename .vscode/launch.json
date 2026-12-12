@@ -12,19 +12,17 @@
       "runtimeExecutable": "${execPath}",
       "args": ["--extensionDevelopmentPath=${workspaceFolder}/vscode-wpilib"],
       "outFiles": ["${workspaceFolder}/vscode-wpilib/out/**/*.js"],
-      "preLaunchTask": "vscode-web-watch"
+      "preLaunchTask": "npm: build:dev"
     },
     {
       "name": "Extension Tests",
       "type": "extensionHost",
       "request": "launch",
       "runtimeExecutable": "${execPath}",
-      "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}/vscode-wpilib",
-        "--extensionTestsPath=${workspaceFolder}/vscode-wpilib/out/test"
-      ],
+      "testConfiguration": "${workspaceFolder}/vscode-wpilib/.vscode-test.mjs",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/vscode-wpilib"],
       "outFiles": ["${workspaceFolder}/vscode-wpilib/out/test/**/*.js"],
-      "preLaunchTask": "vscode-web-watch"
+      "preLaunchTask": "npm: build:test"
     }
   ]
 }

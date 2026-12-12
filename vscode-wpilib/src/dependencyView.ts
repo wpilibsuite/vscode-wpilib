@@ -6,6 +6,7 @@ import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
 import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
 import { VendorLibraries } from './vendorlibraries';
 import { isNewerVersion } from './versions';
+import { loadDistWebviewHtml } from './webviews/distWebviewHtml';
 
 export interface IJsonList {
   path: string;
@@ -77,39 +78,21 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       enableScripts: true,
 
       localResourceRoots: [
-        this._extensionUri,
         vscode.Uri.joinPath(this._extensionUri, 'resources', 'media'),
+        vscode.Uri.joinPath(this._extensionUri, 'resources', 'dist'),
       ],
     };
 
     this.wp = await this.externalApi.getPreferencesAPI().getFirstOrSelectedWorkspace();
     if (!this.wp) {
       logger.warn('no workspace');
+      webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'no-workspace');
       return;
     }
 
     const prefs = this.externalApi.getPreferencesAPI().getPreferences(this.wp);
     if (prefs.getProjectYear() === 'none' || !prefs.getIsWPILibProject()) {
-      webviewView.webview.html = `
-        <html>
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>WPILib Vendor Dependencies</title>
-            <link rel="stylesheet" href="${webviewView.webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'main.css'))}">
-            <link rel="stylesheet" href="${webviewView.webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'))}" id="vscode-codicon-stylesheet">
-          </head>
-          <body>
-            <div class="error-content" style="max-width: 500px; margin: 48px auto; text-align: center;">
-              <span class="codicon codicon-warning" style="font-size: 32px; display: block; margin-bottom: 16px;"></span>
-              <b>This is not a WPILib project.</b><br/>
-              Vendor dependency management is only available for WPILib projects.<br/>
-              <br/>
-              To use vendor dependencies, open a WPILib project or create a new one from the WPILib extension.
-            </div>
-          </body>
-        </html>
-      `;
+      webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'not-wpilib');
       return;
     }
 
@@ -138,11 +121,15 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       console.log(item.name.concat(' / ', item.version))
     );
 
-    webviewView.webview.html = this._getHtmlForWebview(webviewView.webview);
+    webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'ready');
 
     webviewView.webview.onDidReceiveMessage(async (data) => {
       if (this.isJSMessage(data)) {
         switch (data.type) {
+          case 'loaded': {
+            await this.updateDependencies();
+            break;
+          }
           case 'install': {
             await this.install(data.index);
             break;
@@ -639,88 +626,75 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     );
   }
 
-  private _getHtmlForWebview(webview: vscode.Webview): string {
-    // Get the local path to main script run in the webview, then convert it to a uri we can use in the webview.
-    const createUri = (fp: string) => {
-      return webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, ...fp.split('/')));
-    };
+  private _getHtmlForWebview(webview: vscode.Webview, viewMode: string): string {
+    if (viewMode === 'no-workspace') {
+      return this._getUnavailableHtml(
+        webview,
+        'No workspace is open.',
+        'Vendor dependency management is only available inside a workspace folder.',
+        'Open a folder containing a WPILib project.'
+      );
+    }
 
-    const scriptUri = createUri(`resources/media/main.js`);
-    const styleUri = createUri(`resources/media/main.css`);
-    const vscodeElementsUri = createUri(`resources/media/vscode-elements.css`);
-    const codiconUri = createUri(`resources/media/icons.css`);
+    if (viewMode === 'not-wpilib') {
+      return this._getUnavailableHtml(
+        webview,
+        'This is not a WPILib project.',
+        'Vendor dependency management is only available for WPILib projects.',
+        'To use vendor dependencies, open a WPILib project or create a new one from the WPILib extension.'
+      );
+    }
 
-    // Return the complete HTML
-    return `
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>WPILib Vendor Dependencies</title>
-        <link rel="preload" href="${vscodeElementsUri}" as="style">
-        <link rel="preload" href="${styleUri}" as="style">
-        <link rel="preload" href="${codiconUri}" as="style">
-        <link rel="preload" href="${scriptUri}" as="script">
+    return loadDistWebviewHtml(
+      {
+        webview,
+        extensionRoot: this._extensionUri,
+        extraCss: [
+          vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'vscode-elements.css'),
+          vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'main.css'),
+          vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'),
+        ],
+      },
+      'dependencyview.html'
+    );
+  }
 
-        <link rel="stylesheet" href="${vscodeElementsUri}">
-        <link rel="stylesheet" href="${styleUri}">
-        <link rel="stylesheet" href="${codiconUri}" id="vscode-codicon-stylesheet">
-      </head>
-      <body>
-        <div class="top-line">
-          <button id="updateall-action" class="vscode-button block">
-            <i class="codicon codicon-sync"></i>
-            Update All Dependencies
-          </button>
-        </div>
+  private _getUnavailableHtml(
+    webview: vscode.Webview,
+    title: string,
+    description: string,
+    action: string
+  ): string {
+    const iconsCss = webview
+      .asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'))
+      .toString();
+    const vscodeElementsCss = webview
+      .asWebviewUri(
+        vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'vscode-elements.css')
+      )
+      .toString();
+    const mainCss = webview
+      .asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'main.css'))
+      .toString();
 
-        <details class="vscode-collapsible">
-          <summary>
-            <i class="codicon codicon-chevron-right icon-arrow"></i>
-            <h2 class="title">
-              Install from URL
-            </h2>
-          </summary>
-          <div class="url-install-section">
-            <div class="url-input-container">
-              <input type="text" id="url-input" class="vscode-textfield" placeholder="Enter vendordep URL..." />
-              <button id="install-url-action" class="vscode-button">
-                <i class="codicon codicon-cloud-download"></i>
-                Install
-              </button>
-            </div>
-            <div class="url-help-text">
-              Enter a vendor dependency JSON URL to install a library not listed in the available dependencies.
-            </div>
-          </div>
-        </details>
-
-        <details class="vscode-collapsible always-show-actions" open>
-          <summary>
-            <i class="codicon codicon-chevron-right icon-arrow"></i>
-            <h2 class="title">
-              Installed Dependencies
-            </h2>
-            <div class="actions" id="installed-actions"></div>
-          </summary>
-          <div id="installed-dependencies"></div>
-        </details>
-
-        <details class="vscode-collapsible always-show-actions" open>
-          <summary>
-            <i class="codicon codicon-chevron-right icon-arrow"></i>
-            <h2 class="title">
-              Available Dependencies
-            </h2>
-            <div class="actions" id="available-actions"></div>
-          </summary>
-          <div id="available-dependencies"></div>
-        </details>
-
-        <script src="${scriptUri}"></script>
-      </body>
-    </html>
-  `;
+    return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="${iconsCss}">
+  <link rel="stylesheet" href="${vscodeElementsCss}">
+  <link rel="stylesheet" href="${mainCss}">
+</head>
+<body>
+  <div class="error-content" style="max-width: 500px; margin: 48px auto; text-align: center;">
+    <span class="codicon codicon-warning" style="font-size: 32px; display: block; margin-bottom: 16px;"></span>
+    <b>${title}</b><br>
+    ${description}<br>
+    <br>
+    ${action}
+  </div>
+</body>
+</html>`;
   }
 }

@@ -27,8 +27,8 @@ jobs:
         working-directory: vscode-wpilib
       - run: |
           npm run lint
+          npm run svelte-check
           npm run gulp
-          npm run webpack
           npm run vscePackage
         working-directory: vscode-wpilib
         name: Build VSIX
@@ -78,6 +78,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "24.x"
+      - name: Install dependencies
+        run: npm ci
+        working-directory: vscode-wpilib
       - name: Run Prettier
         run: npx prettier -w .
         working-directory: vscode-wpilib

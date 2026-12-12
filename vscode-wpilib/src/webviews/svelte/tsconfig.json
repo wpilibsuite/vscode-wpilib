@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "outDir": "../../../resources/dist"
+  },
+  "include": ["./**/*.ts", "./**/*.svelte"],
+  "exclude": [],
+  "extends": "../../../tsconfig.json",
+  "references": [
+    {
+      "path": "../../../tsconfig.json"
+    }
+  ]
+}
