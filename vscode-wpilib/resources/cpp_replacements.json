@@ -1117,6 +1117,10 @@
       { "from": "DriverStation::IsTeleopEnabled\\(\\)", "to": "RobotState::IsTeleopEnabled()" },
       { "from": "DriverStation::IsTestEnabled\\(\\)", "to": "RobotState::IsUtilityEnabled()" },
       { "from": "DriverStation::IsFMSAttached\\(\\)", "to": "RobotState::IsFMSAttached()" },
+      {
+        "from": "RobotController::GetInputVoltage\\(\\)",
+        "to": "RobotController::GetBatteryVoltage().value()"
+      },
       { "from": "DriverStation::IsDSAttached\\(\\)", "to": "RobotState::IsDSAttached()" },
       { "from": "TestInit\\(\\)", "to": "UtilityStart()" },
       { "from": "TestPeriodic\\(\\)", "to": "UtilityPeriodic()" },

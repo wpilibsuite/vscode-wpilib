@@ -653,6 +653,14 @@
         "from": "Timer.getFPGATimestamp\\(\\)",
         "to": "Timer.getMonotonicTimestamp()"
       },
+      {
+        "from": "RobotController.getMeasureInputVoltage\\(\\)",
+        "to": "RobotController.getMeasureBatteryVoltage()"
+      },
+      {
+        "from": "RobotController.getInputVoltage\\(\\)",
+        "to": "RobotController.getBatteryVoltage()"
+      },
       { "from": "org.wpilib.driverstation.Alert", "to": "org.wpilib.util.Alert" },
       { "from": "org.wpilib.driverstation.Alert.Level", "to": "org.wpilib.util.Alert.Level" },
       { "from": "SmartDashboard.putNumber", "to": "Telemetry.log" },
