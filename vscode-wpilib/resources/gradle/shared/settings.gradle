@@ -6,7 +6,10 @@ pluginManagement {
         File wpilibHome
         def os = OperatingSystem.current()
         if (os.isWindows()) {
-            String publicFolder = "C:\\Users\\Public"
+            String publicFolder = System.getenv('PUBLIC')
+            if (publicFolder == null) {
+                publicFolder = "C:\\Users\\Public"
+            }
             def homeRoot = new File(publicFolder, "wpilib")
             wpilibHome = new File(homeRoot, wpilibYear)
         } else if (os.isLinux()) {
