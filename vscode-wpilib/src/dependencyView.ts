@@ -653,14 +653,6 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     const iconsCss = webview
       .asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'))
       .toString();
-    const vscodeElementsCss = webview
-      .asWebviewUri(
-        vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'vscode-elements.css')
-      )
-      .toString();
-    const mainCss = webview
-      .asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'main.css'))
-      .toString();
 
     return `<!doctype html>
 <html lang="en">
@@ -668,11 +660,9 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="${iconsCss}">
-  <link rel="stylesheet" href="${vscodeElementsCss}">
-  <link rel="stylesheet" href="${mainCss}">
 </head>
 <body>
-  <div class="error-content" style="max-width: 500px; margin: 48px auto; text-align: center;">
+  <div style="max-width: 500px; margin: 48px auto; text-align: center;">
     <span class="codicon codicon-warning" style="font-size: 32px; display: block; margin-bottom: 16px;"></span>
     <b>${title}</b><br>
     ${description}<br>
