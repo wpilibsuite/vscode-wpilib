@@ -26,13 +26,13 @@ class CodeBuilder implements ICodeBuilder {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    const command = 'build ' + args.join(' ');
+    const COMMAND = 'build ' + args.join(' ');
     const prefs = this.preferences.getPreferences(workspace);
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'Java Build',
+      vscode.l10n.t('Java Build'),
       this.executeApi,
       prefs
     );
@@ -49,7 +49,7 @@ class CodeBuilder implements ICodeBuilder {
   }
 
   public getDescription(): string {
-    return 'Java Build';
+    return vscode.l10n.t('Java Build');
   }
 }
 
@@ -73,13 +73,13 @@ class CodeTester implements ICodeBuilder {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    const command = 'test ' + args.join(' ');
+    const COMMAND = 'test ' + args.join(' ');
     const prefs = this.preferences.getPreferences(workspace);
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'Java Test',
+      vscode.l10n.t('Java Test'),
       this.executeApi,
       prefs
     );
@@ -96,7 +96,7 @@ class CodeTester implements ICodeBuilder {
   }
 
   public getDescription(): string {
-    return 'Java Test';
+    return vscode.l10n.t('Java Test');
   }
 }
 

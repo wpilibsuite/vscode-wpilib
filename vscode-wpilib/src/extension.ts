@@ -1,11 +1,5 @@
 'use strict';
 
-// // These must be in the files to translate
-// // This cannot be placed in a library.
-// import * as nls from 'vscode-nls';
-// const config = JSON.parse(process.env.VSCODE_NLS_CONFIG as string);
-// const localize = nls.config(config as nls.Options)();
-
 import { access, mkdir } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
@@ -19,7 +13,6 @@ import { DeployDebugAPI } from './deploydebugapi';
 import { ExecuteAPI } from './executor';
 import { activateJava } from './java/java';
 import { findJdkPath } from './jdkdetector';
-import { localize as i18n } from './locale';
 import { closeLogger, getMainLogFile, logger, setLoggerDirectory } from './logger';
 import { PersistentFolderState } from './persistentState';
 import { Preferences } from './preferences';
@@ -113,7 +106,7 @@ async function handleAfterTrusted(
     setJavaHome(jdkLoc);
   } else {
     vscode.window.showErrorMessage(
-      i18n('message', 'Java 25 required, but not found. Might have compilation errors.')
+      vscode.l10n.t('Java 25 required, but not found. Might have compilation errors.')
     );
   }
 
@@ -232,22 +225,21 @@ async function handleAfterTrusted(
           );
           if (!importPersistentState.Value) {
             const upgradeResult = await vscode.window.showInformationMessage(
-              i18n(
-                'message',
+              vscode.l10n.t(
                 'This project is not compatible with this version of the extension. Would you like to import this project into 2027_beta1?'
               ),
               {
                 modal: true,
               },
-              { title: 'Yes' },
-              { title: 'No', isCloseAffordance: true },
-              { title: "No, Don't ask again" }
+              { title: vscode.l10n.t('Yes') },
+              { title: vscode.l10n.t('No'), isCloseAffordance: true },
+              { title: vscode.l10n.t("No, Don't ask again") }
             );
-            if (upgradeResult?.title === 'Yes') {
+            if (upgradeResult?.title === vscode.l10n.t('Yes')) {
               if (gradle2025import) {
                 await gradle2025import.startWithProject(w.uri);
               }
-            } else if (upgradeResult?.title === "No, Don't ask again") {
+            } else if (upgradeResult?.title === vscode.l10n.t("No, Don't ask again")) {
               importPersistentState.Value = true;
             }
           }
@@ -269,18 +261,16 @@ async function handleAfterTrusted(
 
           if (didUpdate) {
             const result = await vscode.window.showInformationMessage(
-              i18n(
-                'message',
-                'It is recommended to run a "Build" after a WPILib update to ensure dependencies are installed correctly. ' +
-                  'Would you like to do this now?'
+              vscode.l10n.t(
+                'It is recommended to run a "Build" after a WPILib update to ensure dependencies are installed correctly. Would you like to do this now?'
               ),
               {
                 modal: true,
               },
-              { title: i18n('ui', 'Yes') },
-              { title: i18n('ui', 'No'), isCloseAffordance: true }
+              { title: vscode.l10n.t('Yes') },
+              { title: vscode.l10n.t('No'), isCloseAffordance: true }
             );
-            if (result?.title !== i18n('ui', 'Yes')) {
+            if (result?.title !== vscode.l10n.t('Yes')) {
               runBuild = false;
             }
           }
@@ -336,39 +326,36 @@ async function handleAfterTrusted(
           if (wpilibFiles.length === 1) {
             // Only 1 subfolder found, likely it
             const openResult = await vscode.window.showInformationMessage(
-              i18n(
-                'message',
-                'Incorrect folder opened for WPILib project. ' +
-                  'The correct folder was found in a subfolder, ' +
-                  'Would you like to open it? Selecting no will cause many tasks to not work.'
+              vscode.l10n.t(
+                'Incorrect folder opened for WPILib project. The correct folder was found in a subfolder, Would you like to open it? Selecting no will cause many tasks to not work.'
               ),
               {
                 modal: true,
               },
-              { title: i18n('ui', 'Yes') },
-              { title: i18n('ui', 'No'), isCloseAffordance: true },
-              { title: i18n('ui', "No, Don't ask again for this folder") }
+              { title: vscode.l10n.t('Yes') },
+              { title: vscode.l10n.t('No'), isCloseAffordance: true },
+              { title: vscode.l10n.t("No, Don't ask again for this folder") }
             );
-            if (openResult?.title === i18n('ui', 'Yes')) {
+            if (openResult?.title === vscode.l10n.t('Yes')) {
               const wpRoot = vscode.Uri.file(path.dirname(path.dirname(wpilibFiles[0].fsPath)));
               await vscode.commands.executeCommand('vscode.openFolder', wpRoot, false);
-            } else if (openResult?.title === i18n('ui', "No, Don't ask again for this folder")) {
+            } else if (openResult?.title === vscode.l10n.t("No, Don't ask again for this folder")) {
               persistentState.Value = true;
             }
           } else if (wpilibFiles.length > 1) {
             // Multiple subfolders found
             const openResult = await vscode.window.showInformationMessage(
-              'Incorrect folder opened for WPILib project. ' +
-                'Multiple possible subfolders found, ' +
-                'Would you like to open one? Selecting no will cause many tasks to not work.',
+              vscode.l10n.t(
+                'Incorrect folder opened for WPILib project. Multiple possible subfolders found, Would you like to open one? Selecting no will cause many tasks to not work.'
+              ),
               {
                 modal: true,
               },
-              { title: i18n('ui', 'Yes') },
-              { title: i18n('ui', 'No'), isCloseAffordance: true },
-              { title: i18n('ui', "No, Don't ask again for this folder") }
+              { title: vscode.l10n.t('Yes') },
+              { title: vscode.l10n.t('No'), isCloseAffordance: true },
+              { title: vscode.l10n.t("No, Don't ask again for this folder") }
             );
-            if (openResult?.title === i18n('ui', 'Yes')) {
+            if (openResult?.title === vscode.l10n.t('Yes')) {
               const list = wpilibFiles.map((value) => {
                 const fullRoot = path.dirname(path.dirname(value.fsPath));
                 const baseFolder = path.basename(fullRoot);
@@ -383,7 +370,7 @@ async function handleAfterTrusted(
               if (picked) {
                 await vscode.commands.executeCommand('vscode.openFolder', picked.fullFolder, false);
               }
-            } else if (openResult?.title === i18n('ui', "No, Don't ask again for this folder")) {
+            } else if (openResult?.title === vscode.l10n.t("No, Don't ask again for this folder")) {
               persistentState.Value = true;
             }
           }
@@ -393,7 +380,9 @@ async function handleAfterTrusted(
   }
 
   if (creationError) {
-    vscode.window.showErrorMessage('A portion of WPILib failed to initialize. See log for details');
+    vscode.window.showErrorMessage(
+      vscode.l10n.t('A portion of WPILib failed to initialize. See log for details')
+    );
   }
 
   // Log our extension is active
@@ -486,7 +475,7 @@ export async function activate(context: vscode.ExtensionContext) {
   if (!vscode.workspace.isTrusted) {
     if (creationError) {
       vscode.window.showErrorMessage(
-        'A portion of WPILib failed to initialize. See log for details'
+        vscode.l10n.t('A portion of WPILib failed to initialize. See log for details')
       );
     }
 

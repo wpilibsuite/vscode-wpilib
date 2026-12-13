@@ -1,12 +1,17 @@
 'use strict';
 
-// import { logger } from '../../logger';
+import * as l10n from '@vscode/l10n';
 
+// The extension host injects the active localization bundle (vscode.l10n.bundle)
+// as window.__wpilibL10nBundle before this script runs; config() picks it up so
+// l10n.t() below resolves translations the same way vscode.l10n.t() does in the host.
 declare global {
   interface Window {
-    i18nTrans: (domain: string, message: string, ...args: unknown[]) => string;
+    __wpilibL10nBundle?: l10n.l10nJsonFormat;
   }
 }
+
+l10n.config({ contents: window.__wpilibL10nBundle ?? {} });
 
 export function validateProject(): boolean {
   const projectName = document.getElementById('projectName') as HTMLInputElement;
@@ -33,8 +38,8 @@ export function validateProjectFolder(): boolean {
     if (error) {
       error.style.display = 'block';
       error.innerText = folderPath.includes('OneDrive')
-        ? window.i18nTrans('ui', "Invalid Base Folder - Folder can't be in OneDrive")
-        : window.i18nTrans('ui', 'Invalid Base Folder');
+        ? l10n.t("Invalid Base Folder - Folder can't be in OneDrive")
+        : l10n.t('Invalid Base Folder');
     }
     return false;
   } else {

@@ -3,7 +3,6 @@
 import { readFile } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { loadLocaleFile } from '../locale';
 import { extensionContext } from '../utilities';
 import { logger } from '../logger';
 
@@ -22,11 +21,7 @@ export abstract class WebViewBase {
     this.resourceRoot = resourceRoot;
   }
 
-  public async loadWebpage(
-    htmlPath: string,
-    scriptPath?: string,
-    localeDomains?: string[]
-  ): Promise<void> {
+  public async loadWebpage(htmlPath: string, scriptPath?: string): Promise<void> {
     try {
       this.html = await readFile(htmlPath, 'utf8');
     } catch (err) {
@@ -45,20 +40,6 @@ export abstract class WebViewBase {
       <link rel="stylesheet" href="replaceresource/resources/media/main.css" /></head>
       `
     );
-
-    if (localeDomains) {
-      localeDomains.push('ui');
-    } else {
-      localeDomains = ['ui'];
-    }
-    const defaultDomain = localeDomains[0];
-
-    localeDomains.forEach((domain) => {
-      this.html +=
-        `\r\n<script data-locale data-domain="${domain}"${defaultDomain === domain ? ' data-default-domain' : ''} type="application/json">` +
-        JSON.stringify(loadLocaleFile(domain)) +
-        '</script>\r\n';
-    });
   }
 
   private replaceResources(webview: vscode.Webview) {
@@ -84,16 +65,16 @@ export abstract class WebViewBase {
     );
     this.html = this.html.replace('replaceresource/media/icons.css', iconsCssUri.toString());
 
+    // Inject the active localization bundle so webview scripts can configure
+    // @vscode/l10n with it (vscode.l10n.t itself is only available in the host).
+    // Escape '<' so bundle contents cannot break out of the script tag.
+    const l10nBundle = JSON.stringify(vscode.l10n.bundle ?? {}).replace(/</g, '\\u003c');
+    this.html += `\r\n<script>window.__wpilibL10nBundle = ${l10nBundle};</script>\r\n`;
+
     // Add script path if provided
     if (this.scriptPath) {
       this.html += this.getScriptTag(this.scriptPath, webview);
     }
-
-    // Add locale loader script
-    this.html += this.getScriptTag(
-      path.join(extensionContext.extensionPath, 'resources', 'dist', 'localeloader.js'),
-      webview
-    );
 
     // Replace resource paths
     const onDiskPath = vscode.Uri.file(extensionContext.extensionPath);

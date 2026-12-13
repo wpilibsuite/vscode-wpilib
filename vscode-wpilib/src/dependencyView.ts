@@ -1,6 +1,5 @@
 import * as vscode from 'vscode';
 import { IExternalAPI } from './api';
-import { localize as i18n } from './locale';
 import { logger } from './logger';
 import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
 import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
@@ -280,7 +279,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
                 await vscode.commands.executeCommand('simpleBrowser.show', avail.instructions);
               } catch (e) {
                 vscode.window.showErrorMessage(
-                  `Could not display website! Invalid URL: "${avail.instructions}"`
+                  vscode.l10n.t('Could not display website! Invalid URL: "{0}"', avail.instructions)
                 );
               }
             }
@@ -305,7 +304,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
             }
           }
         } else {
-          vscode.window.showErrorMessage(i18n('message', '{0}', conflictdep.errorMessage), {
+          vscode.window.showErrorMessage(conflictdep.errorMessage, {
             modal: true,
           });
         }
@@ -347,7 +346,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
 
     // Validate URL format
     if (!url.trim()) {
-      vscode.window.showErrorMessage(i18n('message', 'Please enter a valid URL'));
+      vscode.window.showErrorMessage(vscode.l10n.t('Please enter a valid URL'));
       return;
     }
 
@@ -356,7 +355,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       const file = await this.vendorLibraries.getJsonDepURL(url.trim());
 
       if (!file) {
-        vscode.window.showErrorMessage(i18n('message', 'Failed to load vendor file from URL.'));
+        vscode.window.showErrorMessage(vscode.l10n.t('Failed to load vendor file from URL.'));
         return;
       }
 
@@ -368,23 +367,22 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
         if (dep.uuid === file.uuid) {
           if (dep.version === file.version) {
             vscode.window.showInformationMessage(
-              i18n('message', '{0} version {1} is already installed.', file.name, file.version)
+              vscode.l10n.t('{0} version {1} is already installed.', file.name, file.version)
             );
             return;
           } else {
             const res = await vscode.window.showWarningMessage(
-              i18n(
-                'message',
+              vscode.l10n.t(
                 '{0} version {1} is already installed. Would you like to update to {2}?',
                 file.name,
                 dep.version,
                 file.version
               ),
               { modal: true },
-              i18n('ui', 'Yes'),
-              i18n('ui', 'No')
+              vscode.l10n.t('Yes'),
+              vscode.l10n.t('No')
             );
-            if (res !== i18n('ui', 'Yes')) {
+            if (res !== vscode.l10n.t('Yes')) {
               return;
             }
           }
@@ -426,11 +424,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
                 );
               } catch (err) {
                 vscode.window.showWarningMessage(
-                  i18n(
-                    'message',
-                    'Failed to install required dependency: {0}',
-                    required.errorMessage
-                  )
+                  vscode.l10n.t('Failed to install required dependency: {0}', required.errorMessage)
                 );
               }
             }
@@ -439,17 +433,17 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
           // Refresh the view to show the newly installed dependency
           await this._refresh(this.wp);
         } else {
-          vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', file.name));
+          vscode.window.showErrorMessage(vscode.l10n.t('Failed to install {0}', file.name));
         }
       } else {
         // Show conflict error
-        vscode.window.showErrorMessage(i18n('message', '{0}', conflictDep.errorMessage), {
+        vscode.window.showErrorMessage(conflictDep.errorMessage, {
           modal: true,
         });
       }
     } catch (err) {
       // Error handling matches the command palette version
-      vscode.window.showErrorMessage(i18n('message', 'Failed to load vendor file from URL.'));
+      vscode.window.showErrorMessage(vscode.l10n.t('Failed to load vendor file from URL.'));
     }
   }
 
@@ -484,7 +478,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       if (this.availableDeps.length !== 0) {
         // Check Github for the VendorDep list
         for (const id of this.installedDeps) {
-          let versionList = [{ version: id.version, buttonText: i18n('ui', 'To Latest') }];
+          let versionList = [{ version: id.version, buttonText: vscode.l10n.t('To Latest') }];
           for (const ad of this.availableDeps) {
             if (id.uuid === ad.uuid) {
               // Populate version array with version and button text
@@ -492,12 +486,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
                 if (isNewerVersion(ad.version, id.version)) {
                   versionList.push({
                     version: ad.version,
-                    buttonText: i18n('ui', 'Update'),
+                    buttonText: vscode.l10n.t('Update'),
                   });
                 } else {
                   versionList.push({
                     version: ad.version,
-                    buttonText: i18n('ui', 'Downgrade'),
+                    buttonText: vscode.l10n.t('Downgrade'),
                   });
                 }
               }
@@ -593,12 +587,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     this.homeDeps = await getHomeDirDeps();
     this.homeDeps.forEach((homedep) => {
       const depList: IJsonList = {
-        path: i18n('ui', homedep.jsonUrl),
-        name: i18n('ui', homedep.name),
-        version: i18n('ui', homedep.version),
-        uuid: i18n('ui', homedep.uuid),
-        description: i18n('ui', 'Loaded from Local Copy'),
-        website: i18n('ui', 'Loaded from Local Copy'),
+        path: homedep.jsonUrl,
+        name: homedep.name,
+        version: homedep.version,
+        uuid: homedep.uuid,
+        description: vscode.l10n.t('Loaded from Local Copy'),
+        website: vscode.l10n.t('Loaded from Local Copy'),
       };
       const found = this.onlineDeps.find(
         (onlinedep) => onlinedep.uuid === depList.uuid && onlinedep.version === depList.version

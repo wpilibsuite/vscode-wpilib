@@ -43,7 +43,7 @@ export class PersistentWorkspaceState<T> extends PersistentStateBase<T> {
 
 export class PersistentFolderState<T> extends PersistentWorkspaceState<T> {
   constructor(key: string, defaultValue: T, folder: string) {
-    const newKey: string = key + (folder ? `-${path.basename(folder)}` : '-untitled');
-    super(newKey, defaultValue);
+    const NEW_KEY: string = key + (folder ? `-${path.basename(folder)}` : '-untitled');
+    super(NEW_KEY, defaultValue);
   }
 }

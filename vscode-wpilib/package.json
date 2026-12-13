@@ -18,6 +18,7 @@
         "workspaceContains:build/vscodeconfig.json"
     ],
     "main": "./out/extension",
+    "l10n": "./l10n",
     "contributes": {
         "viewsContainers": {
             "activitybar": [
@@ -412,14 +413,13 @@
     "repository": "https://github.com/wpilibsuite/vscode-wpilib",
     "homepage": "https://github.com/wpilibsuite/vscode-wpilib",
     "scripts": {
-        "vscode:prepublish": "gulp build && eslint . && webpack --config-node-env production",
-        "clean": "gulp clean",
+        "vscode:prepublish": "npm run l10n-extract && eslint . && webpack --config-node-env production",
+        "clean": "node -e \"require('fs').rmSync('out', { recursive: true, force: true }); require('fs').readdirSync('.').filter((f) => f.endsWith('.vsix')).forEach((f) => require('fs').rmSync(f, { force: true }))\"",
         "lint": "eslint .",
         "webpack": "webpack --config-node-env production",
         "webpack-watch": "webpack --config-node-env development --watch",
-        "test": "gulp clean && tsc -p . && vscode-test",
-        "gulp": "gulp",
-        "updateActivation": "gulp update-activation",
+        "l10n-extract": "vscode-l10n-dev export --outDir ./l10n ./src",
+        "test": "npm run clean && tsc -p . && vscode-test",
         "vscePackage": "vsce package --no-dependencies"
     },
     "devDependencies": {
@@ -429,13 +429,12 @@
         "@types/node": "^24.15.0",
         "@types/vscode": "1.125.0",
         "@types/xml2js": "^0.4.14",
+        "@vscode/l10n-dev": "^0.0.35",
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.1.0",
         "@vscode/vsce": "^4.1.0",
         "eslint": "^10.14.0",
-        "gulp": "^5.0.1",
-        "gulp-filter": "^10.0.0",
-        "gulp-yaml": "^2.0.4",
+        "eslint-plugin-i18next": "^6.1.5",
         "mocha": "^11.8.0",
         "prettier": "3.5.3",
         "terser-webpack-plugin": "^5.6.1",
@@ -443,17 +442,16 @@
         "ts-node": "^10.9.2",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.72.1",
-        "vscode-nls-dev": "^4.0.4",
         "webpack": "^5.112.2",
         "webpack-cli": "^7.3.1",
         "webpack-node-externals": "^3.0.0"
     },
     "dependencies": {
+        "@vscode/l10n": "^0.0.18",
         "extract-zip": "^2.0.1",
         "jsonc-parser": "^3.3.1",
         "micromatch": "^4.0.8",
         "vscode-cpptools": "^7.1.1",
-        "vscode-nls": "^5.2.0",
         "winston": "^3.19.0",
         "winston-transport": "^4.9.0",
         "xml2js": "^0.6.2"

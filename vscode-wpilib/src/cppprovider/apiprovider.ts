@@ -181,7 +181,7 @@ export class ApiProvider implements CustomConfigurationProvider {
 
     this.statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 2);
     this.statusBar.text = this.selectedName.Value;
-    this.statusBar.tooltip = 'Click to change toolchain';
+    this.statusBar.tooltip = vscode.l10n.t('Click to change toolchain');
     this.statusBar.command = 'wpilibcore.selectCppToolchain';
 
     this.disposables.push(this.statusBar);
@@ -190,8 +190,8 @@ export class ApiProvider implements CustomConfigurationProvider {
       vscode.StatusBarAlignment.Right,
       3
     );
-    this.binaryTypeStatusBar.text = 'Binary Types';
-    this.binaryTypeStatusBar.tooltip = 'Click to change enabled binary types';
+    this.binaryTypeStatusBar.text = vscode.l10n.t('Binary Types');
+    this.binaryTypeStatusBar.tooltip = vscode.l10n.t('Click to change enabled binary types');
     this.binaryTypeStatusBar.command = 'wpilibcore.selectCppBinaryTypes';
 
     this.disposables.push(this.binaryTypeStatusBar);
@@ -384,24 +384,24 @@ export class ApiProvider implements CustomConfigurationProvider {
     const currentTypes = this.enabledBinaryTypes.Value;
     const items = [
       {
-        label: 'Executables',
+        label: vscode.l10n.t('Executables'),
         picked: currentTypes.executables,
         type: 'exe',
       },
       {
-        label: 'Shared Libraries',
+        label: vscode.l10n.t('Shared Libraries'),
         picked: currentTypes.sharedLibraries,
         type: 'shared',
       },
       {
-        label: 'Static Libraries',
+        label: vscode.l10n.t('Static Libraries'),
         picked: currentTypes.staticLibraries,
         type: 'static',
       },
     ];
     const selectedItems = await vscode.window.showQuickPick(items, {
       canPickMany: true,
-      placeHolder: 'Enable intellisense for the following types of binaries',
+      placeHolder: vscode.l10n.t('Enable intellisense for the following types of binaries'),
     });
 
     if (!selectedItems) {
@@ -436,20 +436,20 @@ export class ApiProvider implements CustomConfigurationProvider {
     }
     if (selections.length === 0) {
       const configResult = await vscode.window.showInformationMessage(
-        'No intellisense configured. Would you like to enable intellisense?',
+        vscode.l10n.t('No intellisense configured. Would you like to enable intellisense?'),
         {
           modal: true,
         },
-        { title: 'Yes' },
-        { title: 'No', isCloseAffordance: true }
+        { title: vscode.l10n.t('Yes') },
+        { title: vscode.l10n.t('No'), isCloseAffordance: true }
       );
-      if (configResult?.title === 'Yes') {
+      if (configResult?.title === vscode.l10n.t('Yes')) {
         await this.runGradleRefresh();
       }
       return;
     }
     const result = await vscode.window.showQuickPick(selections, {
-      placeHolder: 'Pick a configuration',
+      placeHolder: vscode.l10n.t('Pick a configuration'),
     });
     if (result !== undefined) {
       if (result !== this.selectedName.Value) {
@@ -510,7 +510,7 @@ export class ApiProvider implements CustomConfigurationProvider {
   }
 
   private onDelete() {
-    this.statusBar.text = 'none';
+    this.statusBar.text = vscode.l10n.t('none');
     this.foundFiles = [];
     this.toolchains = [];
   }
@@ -520,11 +520,11 @@ export class ApiProvider implements CustomConfigurationProvider {
       return;
     }
     const result = await vscode.window.showInformationMessage(
-      'Intellisense configurations might have been updated. Refresh them now?',
-      { title: 'Yes' },
-      { title: 'No', isCloseAffordance: true }
+      vscode.l10n.t('Intellisense configurations might have been updated. Refresh them now?'),
+      { title: vscode.l10n.t('Yes') },
+      { title: vscode.l10n.t('No'), isCloseAffordance: true }
     );
-    if (result && result.title === 'Yes') {
+    if (result && result.title === vscode.l10n.t('Yes')) {
       await this.runGradleRefresh();
     }
   }

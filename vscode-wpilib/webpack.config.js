@@ -5,7 +5,6 @@ const isDevelopment = process.env.NODE_ENV !== 'production';
 module.exports = [
   {
     entry: {
-      localeloader: './src/webviews/localeloader.ts',
       gradle2025importpage: './src/webviews/pages/gradle2025importpage.ts',
       projectcreatorpage: './src/webviews/pages/projectcreatorpage.ts',
       riologpage: ['./src/riolog/shared/sharedscript.ts', './src/riolog/script/implscript.ts'],

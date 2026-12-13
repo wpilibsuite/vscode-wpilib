@@ -1,7 +1,6 @@
 'use strict';
 import * as vscode from 'vscode';
 import { ICommandAPI, ICommandCreator } from './api';
-import { localize as i18n } from './locale';
 
 interface ICreatorQuickPick extends vscode.QuickPickItem {
   creator: ICommandCreator;
@@ -28,7 +27,7 @@ export class CommandAPI implements ICommandAPI {
       // Not found
       lp = {
         creators: [],
-        description: i18n('ui', 'Pick a language'),
+        description: vscode.l10n.t('Pick a language'),
         label: provider.getLanguage(),
       };
       this.creators.push(lp);
@@ -45,7 +44,7 @@ export class CommandAPI implements ICommandAPI {
     folder: vscode.Uri
   ): Promise<boolean> {
     if (this.creators.length === 0) {
-      vscode.window.showInformationMessage(i18n('message', 'No command providers found'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No command providers found'));
       return false;
     }
 
@@ -67,7 +66,7 @@ export class CommandAPI implements ICommandAPI {
           // Not found
           lp = {
             creators: [],
-            description: i18n('ui', 'Pick a language'),
+            description: vscode.l10n.t('Pick a language'),
             label: language,
           };
           validLanguages.push(lp);
@@ -80,26 +79,26 @@ export class CommandAPI implements ICommandAPI {
     let langSelection: ILanguageQuickPick;
 
     if (validLanguages.length <= 0) {
-      vscode.window.showInformationMessage(i18n('message', 'No available command creators'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No available command creators'));
       return false;
     } else if (validLanguages.length === 1) {
       langSelection = validLanguages[0];
     } else {
       const lSelect = await vscode.window.showQuickPick(validLanguages, {
-        placeHolder: i18n('ui', 'Pick a language'),
+        placeHolder: vscode.l10n.t('Pick a language'),
       });
       if (!lSelect) {
-        vscode.window.showInformationMessage(i18n('message', 'Selection exited. Cancelling'));
+        vscode.window.showInformationMessage(vscode.l10n.t('Selection exited. Cancelling'));
         return false;
       }
       langSelection = lSelect;
     }
 
     const selection = await vscode.window.showQuickPick(langSelection.creators, {
-      placeHolder: i18n('ui', 'Pick a command'),
+      placeHolder: vscode.l10n.t('Pick a command'),
     });
     if (!selection) {
-      vscode.window.showInformationMessage(i18n('message', 'Invalid selection'));
+      vscode.window.showInformationMessage(vscode.l10n.t('Invalid selection'));
       return false;
     }
 

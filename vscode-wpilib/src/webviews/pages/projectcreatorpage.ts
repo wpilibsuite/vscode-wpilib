@@ -1,6 +1,8 @@
 'use strict';
 
+import * as l10n from '@vscode/l10n';
 import { IProjectIPCReceive, IProjectIPCSend, ProjectType } from './projectcreatorpagetypes';
+// sharedpages configures @vscode/l10n with the host-injected bundle on load.
 import { validateProject, validateTeamNumber, validateProjectFolder } from './sharedpages';
 
 interface IVsCodeApi {
@@ -90,7 +92,7 @@ function updateSummary() {
 
   if (teamEl) {
     const teamNumber = (document.getElementById('teamNumber') as HTMLInputElement).value;
-    teamEl.textContent = teamNumber ? teamNumber : 'Not specified';
+    teamEl.textContent = teamNumber ? teamNumber : l10n.t('Not specified');
   }
 }
 

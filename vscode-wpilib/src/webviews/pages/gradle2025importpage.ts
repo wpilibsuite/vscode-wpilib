@@ -1,6 +1,8 @@
 'use strict';
 
+import * as l10n from '@vscode/l10n';
 import { IGradle2025IPCReceive, IGradle2025IPCSend } from './gradle2025importpagetypes';
+// sharedpages configures @vscode/l10n with the host-injected bundle on load.
 import {
   validateProject,
   validateTeamNumber,
@@ -92,7 +94,7 @@ function updateSummary() {
 
   if (summarySource) {
     const gradle2025Input = document.getElementById('gradle2025Input') as HTMLInputElement;
-    summarySource.textContent = gradle2025Input.value || 'Not selected';
+    summarySource.textContent = gradle2025Input.value || l10n.t('Not selected');
   }
 
   if (summaryDestination) {
@@ -100,7 +102,7 @@ function updateSummary() {
     const projectName = document.getElementById('projectName') as HTMLInputElement;
     const newFolder = document.getElementById('newFolderCB') as HTMLInputElement;
 
-    let destination = projectFolder.value || 'Not selected';
+    let destination = projectFolder.value || l10n.t('Not selected');
     if (newFolder.checked && projectName.value) {
       destination += `/${projectName.value}`;
     }
@@ -109,7 +111,7 @@ function updateSummary() {
 
   if (summaryTeam) {
     const teamNumber = document.getElementById('teamNumber') as HTMLInputElement;
-    summaryTeam.textContent = teamNumber.value || 'Not specified';
+    summaryTeam.textContent = teamNumber.value || l10n.t('Not specified');
   }
 }
 
