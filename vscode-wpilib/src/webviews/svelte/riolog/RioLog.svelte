@@ -155,10 +155,15 @@
         addMessage(data.message);
         break;
       case SendTypes.Batch:
-        for (const message of data.message) {
-          entries.push(buildEntry(message));
+        if (data.message.length > maxLogEntries) {
+          data.message.splice(0, data.message.length - maxLogEntries);
+          entries = data.message.map((msg) => buildEntry(msg));
+        } else {
+          for (const message of data.message) {
+            entries.push(buildEntry(message));
+          }
+          trimEntries();
         }
-        trimEntries();
         void scrollToLatest();
         break;
       case SendTypes.PauseUpdate:
