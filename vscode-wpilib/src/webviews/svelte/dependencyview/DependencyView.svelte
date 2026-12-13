@@ -1,17 +1,17 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import type { AvailableDependency, InstalledDependency } from '../../types/dependencyview';
   import AvailableDependencies from './AvailableDependencies.svelte';
   import InstalledDependencies from './InstalledDependencies.svelte';
   import UrlInstallSection from './UrlInstallSection.svelte';
-  import type { AvailableDependency, InstalledDependency } from './types';
 
   const vscode = acquireVsCodeApi();
 
-  interface DependencyMessage {
+  type DependencyMessage = {
     type: string;
-    installed?: InstalledDependency[];
-    available?: AvailableDependency[];
-  }
+    installed: InstalledDependency[];
+    available: AvailableDependency[];
+  };
 
   let installedDependencies: InstalledDependency[] = $state([]);
   let availableDependencies: AvailableDependency[] = $state([]);
@@ -22,8 +22,8 @@
       return;
     }
     if (message.type === 'updateDependencies') {
-      installedDependencies = message.installed ?? [];
-      availableDependencies = message.available ?? [];
+      installedDependencies = message.installed;
+      availableDependencies = message.available;
     }
   };
 

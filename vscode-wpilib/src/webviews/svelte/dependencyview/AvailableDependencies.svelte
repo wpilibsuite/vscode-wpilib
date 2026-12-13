@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { AvailableDependency } from './types';
+  import type { AvailableDependency } from '../../types/dependencyview';
 
-  interface Props {
+  type Props = {
     dependencies: AvailableDependency[];
     onInstall: (index: number) => void;
-  }
+  };
 
   let { dependencies, onInstall }: Props = $props();
 </script>
 
-{#each dependencies as dependency, index (`${dependency.name}@${dependency.version}`)}
+{#each dependencies as dependency, index (`${dependency.uuid}@${dependency.version}`)}
   <div class="available-dependency">
     <div class="dependency-header">
       <span class="dependency-name">{dependency.name}</span>

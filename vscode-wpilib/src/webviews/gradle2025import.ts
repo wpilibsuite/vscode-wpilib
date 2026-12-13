@@ -9,14 +9,14 @@ import { localize as i18n } from '../locale';
 import { generateCopyCpp, generateCopyJava, setDesktopEnabled } from '../shared/generator';
 import { ImportUpdate } from '../shared/importupdater';
 import { IPreferencesJson } from '../shared/preferencesjson';
+import { VendorDepFiles } from '../shared/projectGeneratorUtils';
 import { extensionContext, promptForProjectOpen } from '../utilities';
 import {
-  IGradle2025IPCData,
-  IGradle2025IPCReceive,
-  IGradle2025IPCSend,
-} from './pages/gradle2025importpagetypes';
+  Gradle2025ImportData,
+  Gradle2025Request,
+  Gradle2025Response,
+} from './types/gradle2025import';
 import { WebViewBase } from './webviewbase';
-import { VendorDepFiles } from '../shared/projectGeneratorUtils';
 
 export class Gradle2025Import extends WebViewBase {
   public static async Create(resourceRoot: string): Promise<Gradle2025Import> {
@@ -50,7 +50,7 @@ export class Gradle2025Import extends WebViewBase {
     });
     if (this.webview) {
       this.webview.webview.onDidReceiveMessage(
-        async (data: IGradle2025IPCReceive) => {
+        async (data: Gradle2025Request) => {
           switch (data.type) {
             case 'loaded':
               const copy = this.onLoad;
@@ -80,7 +80,7 @@ export class Gradle2025Import extends WebViewBase {
     }
   }
 
-  private async postMessage(data: IGradle2025IPCSend): Promise<boolean> {
+  private async postMessage(data: Gradle2025Response): Promise<boolean> {
     if (this.webview) {
       return this.webview.webview.postMessage(data);
     } else {
@@ -173,7 +173,7 @@ export class Gradle2025Import extends WebViewBase {
     }
   }
 
-  private async handleImport(data: IGradle2025IPCData) {
+  private async handleImport(data: Gradle2025ImportData) {
     if (!path.isAbsolute(data.toFolder)) {
       vscode.window.showErrorMessage('Can only extract to absolute path');
       return;

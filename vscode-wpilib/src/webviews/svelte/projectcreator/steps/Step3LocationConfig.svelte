@@ -2,7 +2,7 @@
   import ValidationError from '../../components/shared/ValidationError.svelte';
   import { createTranslator } from '../../lib/i18n';
 
-  interface Props {
+  type Props = {
     projectFolder: string;
     projectFolderError: string | null;
     projectName: string;
@@ -19,7 +19,7 @@
     onSelectFolder: () => void;
     onBack: () => void;
     onNext: () => void;
-  }
+  };
 
   let {
     projectFolder,

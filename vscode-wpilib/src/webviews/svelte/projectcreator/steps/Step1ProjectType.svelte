@@ -1,12 +1,12 @@
 <script lang="ts">
+  import { ProjectType } from '../../../types/projectcreator';
   import { createTranslator } from '../../lib/i18n';
-  import { ProjectType } from '../types';
 
-  interface Props {
+  type Props = {
     selected: ProjectType | null;
     onSelect: (type: ProjectType) => void;
     onNext: () => void;
-  }
+  };
 
   let { selected, onSelect, onNext }: Props = $props();
   const t = createTranslator('projectcreator');

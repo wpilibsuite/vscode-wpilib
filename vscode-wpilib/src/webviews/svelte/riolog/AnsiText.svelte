@@ -2,9 +2,9 @@
   import type { AnsiSegment } from '../../../riolog/ansi/ansiparser';
   import { ansiStateToStyle } from './ansi';
 
-  interface Props {
+  type Props = {
     lines: AnsiSegment[][];
-  }
+  };
 
   let { lines }: Props = $props();
 </script>

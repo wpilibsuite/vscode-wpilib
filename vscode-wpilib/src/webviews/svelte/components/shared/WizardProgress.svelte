@@ -1,15 +1,15 @@
 <script lang="ts" module>
-  export interface WizardProgressStep {
+  export type WizardProgressStep = {
     step: number;
     label: string;
-  }
+  };
 </script>
 
 <script lang="ts">
-  interface Props {
+  type Props = {
     steps: WizardProgressStep[];
     currentStep: number;
-  }
+  };
 
   let { steps, currentStep }: Props = $props();
 </script>

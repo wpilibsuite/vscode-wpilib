@@ -172,10 +172,10 @@ export class RioLogWindow {
       return;
     }
     if (data.type === ReceiveTypes.Discard) {
-      this.rioConsole.discard = data.message as boolean;
+      this.rioConsole.discard = data.message;
     } else if (data.type === ReceiveTypes.Pause) {
       const old = this.paused;
-      this.paused = data.message as boolean;
+      this.paused = data.message;
       if (old && !this.paused) {
         await this.sendPaused();
       }
@@ -184,19 +184,19 @@ export class RioLogWindow {
         return;
       }
       const deserializedLogs: (IPrintMessage | IErrorMessage)[] = [];
-      for (const d of data.message as string[]) {
+      for (const d of data.message) {
         const parsed = JSON.parse(d);
         deserializedLogs.push(parsed as IPrintMessage | IErrorMessage);
       }
       await handleSave(deserializedLogs);
     } else if (data.type === ReceiveTypes.Reconnect) {
-      const newValue = data.message as boolean;
+      const newValue = data.message;
       this.rioConsole.setAutoReconnect(newValue);
       if (!newValue) {
         this.rioConsole.disconnect();
       }
     } else if (data.type === ReceiveTypes.ChangeNumber) {
-      const number = data.message as number;
+      const number = data.message;
       console.log('setting team number');
       this.rioConsole.setTeamNumber(number);
     }

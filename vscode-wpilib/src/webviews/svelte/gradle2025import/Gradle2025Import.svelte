@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import type { Gradle2025ImportData, Gradle2025Response } from '../../types/gradle2025import';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
   import WizardStep from '../components/shared/WizardStep.svelte';
   import { getResourceBase } from '../lib/webview-context';
   import Step1SelectSource from './steps/Step1SelectSource.svelte';
   import Step2Configure from './steps/Step2Configure.svelte';
   import Step3Review from './steps/Step3Review.svelte';
-  import type { Gradle2025ImportData, Gradle2025Message } from './types';
 
   const vscode = acquireVsCodeApi();
   const logoPath = `${getResourceBase()}/resources/wpilib-generic.svg`;
@@ -103,7 +103,7 @@
   const projectNameError = $derived(validateProjectName(projectName));
   const teamNumberError = $derived(validateTeamNumber(teamNumber));
 
-  const onHostMessage = (event: MessageEvent<Gradle2025Message>) => {
+  const onHostMessage = (event: MessageEvent<Gradle2025Response>) => {
     const message = event.data;
     if (!message || typeof message !== 'object') {
       return;

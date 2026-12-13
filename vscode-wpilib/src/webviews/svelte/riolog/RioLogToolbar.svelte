@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ReceiveTypes } from '../../../riolog/shared/interfaces';
-  interface Props {
+  type Props = {
     connected: boolean;
     pausedCount: number;
     autoScroll: boolean;
@@ -16,7 +16,7 @@
     onToggleTimestamps: () => void;
     onSave: () => void;
     onFilterInput: (value: string) => void;
-  }
+  };
 
   let {
     connected,

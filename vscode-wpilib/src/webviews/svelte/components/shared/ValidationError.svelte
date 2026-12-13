@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  interface Props {
+  type Props = {
     message?: string;
     visible?: boolean;
     id?: string;
     className?: string;
     children?: Snippet;
-  }
+  };
 
   let {
     message = undefined,

@@ -1,4 +1,13 @@
 <script lang="ts">
+  import {
+    BaseProjectsRequest,
+    CreateProjectRequest,
+    NewProjectFolderRequest,
+    ProjectBaseOption,
+    ProjectCreatorResponse,
+    ProjectLanguagesRequest,
+    ProjectType,
+  } from '../../types/projectcreator';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
   import WizardStep from '../components/shared/WizardStep.svelte';
   import { createTranslator } from '../lib/i18n';
@@ -7,16 +16,15 @@
   import Step2LanguageBase from './steps/Step2LanguageBase.svelte';
   import Step3LocationConfig from './steps/Step3LocationConfig.svelte';
   import Step4Review from './steps/Step4Review.svelte';
-  import { ProjectType, type BaseOption, type ProjectCreationData } from './types';
 
   const vscode = acquireVsCodeApi();
   const t = createTranslator('projectcreator');
   const logoPath = `${getResourceBase()}/resources/wpilib-generic.svg`;
 
-  interface WizardStepConfig {
+  type WizardStepConfig = {
     step: number;
     label: string;
-  }
+  };
 
   type ProjectWizardStep = 1 | 2 | 3 | 4;
 
@@ -31,7 +39,7 @@
   let projectType: ProjectType | null = $state(null);
   let languages: string[] = $state([]);
   let selectedLanguage = $state('');
-  let bases: BaseOption[] = $state([]);
+  let bases: ProjectBaseOption[] = $state([]);
   let selectedBase = $state('');
   let projectFolder = $state('');
   let projectName = $state('');
@@ -51,31 +59,22 @@
   };
 
   const requestLanguageList = (type: ProjectType) => {
-    const payload: ProjectCreationData = {
-      base: '',
-      desktop: false,
-      language: '',
-      newFolder: false,
-      projectName: '',
+    const payload: ProjectLanguagesRequest = {
+      type: 'language',
       projectType: type,
-      teamNumber: '',
-      toFolder: '',
     };
-    vscode.postMessage({ type: 'language', data: payload });
+    vscode.postMessage(payload);
   };
 
   const requestBaseList = (type: ProjectType, language: string) => {
-    const payload: ProjectCreationData = {
-      base: '',
-      desktop: false,
-      language,
-      newFolder: false,
-      projectName: '',
-      projectType: type,
-      teamNumber: '',
-      toFolder: '',
+    const payload: BaseProjectsRequest = {
+      type: 'base',
+      data: {
+        language,
+        projectType: type,
+      },
     };
-    vscode.postMessage({ type: 'base', data: payload });
+    vscode.postMessage(payload);
   };
 
   const validateProjectName = (value: string): string | null => {
@@ -141,17 +140,11 @@
   };
 
   const selectProjectFolder = () => {
-    const payload: ProjectCreationData = {
-      base: selectedBase,
-      desktop,
-      language: selectedLanguage,
-      newFolder,
-      projectName,
-      projectType: projectType ?? ProjectType.Template,
-      teamNumber,
+    const payload: NewProjectFolderRequest = {
+      type: 'newproject',
       toFolder: projectFolder,
     };
-    vscode.postMessage({ type: 'newproject', data: payload });
+    vscode.postMessage(payload);
   };
 
   const handleStep3Next = () => {
@@ -167,54 +160,38 @@
     if (projectType === null) {
       return;
     }
-    const payload: ProjectCreationData = {
-      base: selectedBase,
-      desktop: desktop && showDesktop,
-      language: selectedLanguage,
-      newFolder,
-      projectName,
-      projectType,
-      teamNumber,
-      toFolder: projectFolder,
+    const payload: CreateProjectRequest = {
+      type: 'createproject',
+      data: {
+        base: selectedBase,
+        desktop: desktop && showDesktop,
+        language: selectedLanguage,
+        newFolder,
+        projectName,
+        projectType,
+        teamNumber,
+        toFolder: projectFolder,
+      },
     };
-    vscode.postMessage({ type: 'createproject', data: payload });
+    vscode.postMessage(payload);
   };
 
-  const onHostMessage = (event: MessageEvent<{ type?: string; data?: unknown }>) => {
+  const onHostMessage = (event: MessageEvent<ProjectCreatorResponse>) => {
     const message = event.data;
     if (!message || typeof message !== 'object') {
       return;
     }
     switch (message.type) {
-      case 'newproject': {
-        if (typeof message.data === 'string') {
-          projectFolder = message.data;
-          showProjectFolderError = true;
-        }
+      case 'newproject':
+        projectFolder = message.destination;
+        showProjectFolderError = true;
         break;
-      }
-      case 'projecttype': {
-        if (typeof message.data === 'number') {
-          projectType = message.data;
-        }
+      case 'language':
+        languages = message.languages;
         break;
-      }
-      case 'language': {
-        if (Array.isArray(message.data)) {
-          languages = message.data as string[];
-        } else if (typeof message.data === 'string') {
-          selectedLanguage = message.data;
-        }
+      case 'base':
+        bases = message.baseOptions;
         break;
-      }
-      case 'base': {
-        if (Array.isArray(message.data)) {
-          bases = message.data as BaseOption[];
-        } else if (typeof message.data === 'string') {
-          selectedBase = message.data;
-        }
-        break;
-      }
       default:
         break;
     }

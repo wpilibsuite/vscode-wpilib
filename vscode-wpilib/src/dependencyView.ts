@@ -7,22 +7,7 @@ import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/ven
 import { VendorLibraries } from './vendorlibraries';
 import { isNewerVersion } from './versions';
 import { loadDistWebviewHtml } from './webviews/distWebviewHtml';
-
-export interface IJsonList {
-  path: string;
-  name: string;
-  version: string;
-  uuid: string;
-  description: string;
-  website: string;
-  instructions?: string;
-}
-
-export interface IDepInstalled {
-  name: string;
-  currentVersion: string;
-  versionInfo: { version: string; buttonText: string }[];
-}
+import { AvailableDependency, InstalledDependency } from './webviews/types/dependencyview';
 
 export interface IJSMessage {
   type: string;
@@ -41,10 +26,10 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   private viewInfo?: IProjectInfo;
   private disposables: vscode.Disposable[] = [];
   private installedDeps: IJsonDependency[] = []; // The actual dep information that is installed
-  private availableDeps: IJsonList[] = []; // All available deps
-  private availableDepsList: IJsonList[] = []; // Only the deps that are not installed and the latest version
-  private onlineDeps: IJsonList[] = []; // The deps from the <year>.json file in the vendor-json-repo
-  private installedList: IDepInstalled[] = []; // To display deps in the installed list
+  private availableDeps: AvailableDependency[] = []; // All available deps
+  private availableDepsList: AvailableDependency[] = []; // Only the deps that are not installed and the latest version
+  private onlineDeps: AvailableDependency[] = []; // The deps from the <year>.json file in the vendor-json-repo
+  private installedList: InstalledDependency[] = []; // To display deps in the installed list
   private homeDeps: IJsonDependency[] = []; // These are the offline deps in the home directory
   private externalApi: IExternalAPI;
   private vendordepMarketplaceURL = `https://frcmaven.wpi.edu/artifactory/vendordeps/vendordep-marketplace/`;
@@ -235,7 +220,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async getURLInstallDep(avail: IJsonList | undefined) {
+  private async getURLInstallDep(avail: AvailableDependency | undefined) {
     if (avail && this.wp) {
       const dep = await this.listToDependency(avail);
 
@@ -300,7 +285,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async listToDependency(avail: IJsonList | undefined) {
+  private async listToDependency(avail: AvailableDependency | undefined) {
     let dependency = undefined;
     if (avail && this.wp) {
       // Check to see if it is already a URL
@@ -560,7 +545,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     this.availableDepsList.sort(sort);
   }
 
-  public async getAvailableDependencies(): Promise<IJsonList[]> {
+  public async getAvailableDependencies(): Promise<AvailableDependency[]> {
     this.homeDeps = [];
     if (!this.wp) {
       this.onlineDeps = [];
@@ -579,7 +564,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
     this.homeDeps = await getHomeDirDeps();
     this.homeDeps.forEach((homedep) => {
-      const depList: IJsonList = {
+      const depList: AvailableDependency = {
         path: i18n('ui', homedep.jsonUrl),
         name: i18n('ui', homedep.name),
         version: i18n('ui', homedep.version),
@@ -598,12 +583,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     return this.onlineDeps;
   }
 
-  protected async loadFileFromUrl(url: string): Promise<IJsonList[]> {
+  protected async loadFileFromUrl(url: string): Promise<AvailableDependency[]> {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(5000),
     });
     if (response.ok) {
-      const json = (await response.json()) as IJsonList[];
+      const json = (await response.json()) as AvailableDependency[];
       if (this.isJsonList(json)) {
         return json;
       } else {
@@ -614,7 +599,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private isJsonList(jsonDepList: IJsonList[]): jsonDepList is IJsonList[] {
+  private isJsonList(jsonDepList: AvailableDependency[]): jsonDepList is AvailableDependency[] {
     return jsonDepList.every(
       (jsonDep) =>
         jsonDep.path !== undefined &&

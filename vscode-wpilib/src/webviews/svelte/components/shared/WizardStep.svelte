@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  interface Props {
+  type Props = {
     active?: boolean;
     step?: number | string;
     element?: 'section' | 'div';
     ariaLabelledBy?: string;
     children: Snippet;
-  }
+  };
 
   let {
     active = false,

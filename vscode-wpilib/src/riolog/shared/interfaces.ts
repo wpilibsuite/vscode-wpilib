@@ -10,10 +10,31 @@ export enum SendTypes {
   New,
 }
 
-export interface IIPCSendMessage {
-  type: SendTypes;
-  message: IPrintMessage | IErrorMessage | (IPrintMessage | IErrorMessage)[] | boolean | number;
-}
+export type BatchMessage = {
+  type: SendTypes.Batch;
+  message: (IPrintMessage | IErrorMessage)[];
+};
+
+export type ConnectionChangedMessage = {
+  type: SendTypes.ConnectionChanged;
+  message: boolean;
+};
+
+export type PauseCountMessage = {
+  type: SendTypes.PauseUpdate;
+  message: number;
+};
+
+export type NewMessage = {
+  type: SendTypes.New;
+  message: IPrintMessage | IErrorMessage;
+};
+
+export type IIPCSendMessage =
+  | BatchMessage
+  | ConnectionChangedMessage
+  | PauseCountMessage
+  | NewMessage;
 
 export enum ReceiveTypes {
   Discard,
@@ -23,10 +44,23 @@ export enum ReceiveTypes {
   ChangeNumber,
 }
 
-export interface IIPCReceiveMessage {
-  type: ReceiveTypes;
-  message: boolean | string[] | number;
-}
+export type SaveRequest = {
+  type: ReceiveTypes.Save;
+  message: string[];
+};
+
+export type ChangeTeamNumberRequest = {
+  type: ReceiveTypes.ChangeNumber;
+  message: number;
+};
+
+export type IIPCReceiveMessage =
+  | {
+      type: ReceiveTypes.Pause | ReceiveTypes.Reconnect | ReceiveTypes.Discard;
+      message: boolean;
+    }
+  | SaveRequest
+  | ChangeTeamNumberRequest;
 
 export interface IDisposable {
   dispose(): unknown;

@@ -1,18 +1,18 @@
 <script lang="ts" module>
-  export interface SummaryItem {
+  export type SummaryItem = {
     label: string;
     value?: string | number | null;
-  }
+  };
 </script>
 
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  interface Props {
+  type Props = {
     title?: string;
     items?: SummaryItem[];
     children?: Snippet;
-  }
+  };
 
   let { title = undefined, items = [], children }: Props = $props();
 </script>

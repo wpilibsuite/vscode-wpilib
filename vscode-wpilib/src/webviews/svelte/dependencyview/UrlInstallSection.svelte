@@ -1,7 +1,7 @@
 <script lang="ts">
-  interface Props {
+  type Props = {
     onInstall: (url: string) => void;
-  }
+  };
 
   let { onInstall }: Props = $props();
 

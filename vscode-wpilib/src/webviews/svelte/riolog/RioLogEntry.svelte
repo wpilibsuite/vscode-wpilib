@@ -3,11 +3,11 @@
   import AnsiText from './AnsiText.svelte';
   import type { RioLogEntry } from './types';
 
-  interface Props {
+  type Props = {
     entry: RioLogEntry;
     showTimestamps: boolean;
     onToggleExpanded: (id: number) => void;
-  }
+  };
 
   let { entry, showTimestamps, onToggleExpanded }: Props = $props();
 

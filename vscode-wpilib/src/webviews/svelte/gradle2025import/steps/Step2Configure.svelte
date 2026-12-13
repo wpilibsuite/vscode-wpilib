@@ -3,7 +3,7 @@
 
   type HardwareOption = 'none' | 'romi' | 'xrp';
 
-  interface Props {
+  type Props = {
     projectFolder: string;
     projectFolderError: string | null;
     projectName: string;
@@ -21,7 +21,7 @@
     onHardwareChange: (value: HardwareOption) => void;
     onBack: () => void;
     onNext: () => void;
-  }
+  };
 
   let {
     projectFolder,

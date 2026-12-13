@@ -1,16 +1,16 @@
 <script lang="ts">
+  import { ProjectBaseOption } from '../../../types/projectcreator';
   import { createTranslator } from '../../lib/i18n';
-  import type { BaseOption } from '../types';
 
-  interface Props {
+  type Props = {
     languages: string[];
     selectedLanguage: string;
-    bases: BaseOption[];
+    bases: ProjectBaseOption[];
     selectedBase: string;
     onLanguageChange: (language: string) => void;
     onNext: () => void;
     onBack: () => void;
-  }
+  };
 
   let {
     languages,

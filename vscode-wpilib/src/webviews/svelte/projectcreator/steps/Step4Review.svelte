@@ -1,9 +1,9 @@
 <script lang="ts">
+  import { ProjectType } from '../../../types/projectcreator';
   import SummaryBox from '../../components/shared/SummaryBox.svelte';
   import { createTranslator } from '../../lib/i18n';
-  import { ProjectType } from '../types';
 
-  interface Props {
+  type Props = {
     projectType: ProjectType;
     language: string;
     base: string;
@@ -11,7 +11,7 @@
     teamNumber: string;
     onBack: () => void;
     onCreate: () => void;
-  }
+  };
 
   let { projectType, language, base, location, teamNumber, onBack, onCreate }: Props = $props();
   const t = createTranslator('projectcreator');

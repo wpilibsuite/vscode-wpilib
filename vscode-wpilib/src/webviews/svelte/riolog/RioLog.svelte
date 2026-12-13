@@ -152,20 +152,20 @@
 
     switch (data.type) {
       case SendTypes.New:
-        addMessage(data.message as IPrintMessage | IErrorMessage);
+        addMessage(data.message);
         break;
       case SendTypes.Batch:
-        for (const message of data.message as (IPrintMessage | IErrorMessage)[]) {
+        for (const message of data.message) {
           entries.push(buildEntry(message));
         }
         trimEntries();
         void scrollToLatest();
         break;
       case SendTypes.PauseUpdate:
-        pausedCount = data.message as number;
+        pausedCount = data.message;
         break;
       case SendTypes.ConnectionChanged: {
-        const nextState = data.message as boolean;
+        const nextState = data.message;
         connected = nextState;
         addConnectionMessage(nextState);
         break;

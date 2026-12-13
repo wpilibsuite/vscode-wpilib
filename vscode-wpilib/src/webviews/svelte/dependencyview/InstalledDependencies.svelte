@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { InstalledDependency } from './types';
+  import type { InstalledDependency } from '../../types/dependencyview';
 
-  interface Props {
+  type Props = {
     dependencies: InstalledDependency[];
     onUpdate: (index: number, version: string) => void;
     onUninstall: (index: number) => void;
-  }
+  };
 
   let { dependencies, onUpdate, onUninstall }: Props = $props();
 

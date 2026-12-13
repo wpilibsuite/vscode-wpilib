@@ -1,9 +1,9 @@
 <script lang="ts">
-  interface Props {
+  type Props = {
     sourcePath: string;
     onSelectSource: () => void;
     onNext: () => void;
-  }
+  };
 
   let { sourcePath, onSelectSource, onNext }: Props = $props();
 
