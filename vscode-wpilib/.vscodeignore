@@ -3,6 +3,7 @@
 node_modules
 .gitignore
 webpack.config.js
+gulpfile.mjs
 src/**
 tsconfig.json
 vsc-extension-quickstart.md

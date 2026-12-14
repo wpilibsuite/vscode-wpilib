@@ -413,13 +413,14 @@
     "repository": "https://github.com/wpilibsuite/vscode-wpilib",
     "homepage": "https://github.com/wpilibsuite/vscode-wpilib",
     "scripts": {
-        "vscode:prepublish": "npm run l10n-extract && eslint . && webpack --config-node-env production",
-        "clean": "node -e \"require('fs').rmSync('out', { recursive: true, force: true }); require('fs').readdirSync('.').filter((f) => f.endsWith('.vsix')).forEach((f) => require('fs').rmSync(f, { force: true }))\"",
+        "vscode:prepublish": "gulp build && eslint . && webpack --config-node-env production",
+        "clean": "gulp clean",
         "lint": "eslint .",
         "webpack": "webpack --config-node-env production",
         "webpack-watch": "webpack --config-node-env development --watch",
-        "l10n-extract": "vscode-l10n-dev export --outDir ./l10n ./src",
-        "test": "npm run clean && tsc -p . && vscode-test",
+        "test": "gulp clean && tsc -p . && vscode-test",
+        "gulp": "gulp",
+        "l10n-extract": "gulp l10n-extract",
         "vscePackage": "vsce package --no-dependencies"
     },
     "devDependencies": {
@@ -435,6 +436,7 @@
         "@vscode/vsce": "^4.1.0",
         "eslint": "^10.14.0",
         "eslint-plugin-i18next": "^6.1.5",
+        "gulp": "^5.0.1",
         "mocha": "^11.8.0",
         "prettier": "3.5.3",
         "terser-webpack-plugin": "^5.6.1",

@@ -10,6 +10,7 @@ export default defineConfig([
     'resources/',
     'eslint.config.mjs',
     'webpack.config.js',
+    'gulpfile.mjs',
     'dist',
     'node_modules/',
     '.vscode-test/',
