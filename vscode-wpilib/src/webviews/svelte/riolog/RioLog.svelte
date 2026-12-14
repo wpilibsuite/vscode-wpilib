@@ -104,11 +104,7 @@
   const sendReceiveMessage = (message: unknown, type: ReceiveTypes) =>
     vscode.postMessage({ type, message });
 
-  const clearLog = () => {
-    entries.length = 0;
-    pausedCount = 0;
-  };
-
+  const clearLog = () => (entries.length = 0);
   const toggleAutoScroll = () => {
     autoScroll = !autoScroll;
     if (autoScroll) {
