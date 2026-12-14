@@ -4,7 +4,6 @@ import { readdir, unlink } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExternalAPI } from './api';
-import { localize as i18n } from './locale';
 import { logger } from './logger';
 import {
   getDependencies,
@@ -35,7 +34,7 @@ class LibraryQuickPick implements vscode.QuickPickItem {
     this.label = dep.name;
     this.description = dep.version;
     if (oldVersion) {
-      this.description += ` (${i18n('ui', 'Old Version: {0}', oldVersion)})`;
+      this.description += ` (${vscode.l10n.t('Old Version: {0}', oldVersion)})`;
     }
     this.dep = dep;
   }
@@ -77,7 +76,7 @@ export class VendorLibraries {
       workspace = await prefsApi.getFirstOrSelectedWorkspace();
       if (!workspace || !prefsApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot install vendor libraries since this is not a WPILib project')
+          vscode.l10n.t('Cannot install vendor libraries since this is not a WPILib project')
         );
         return;
       }
@@ -86,33 +85,33 @@ export class VendorLibraries {
     const qpArr: OptionQuickPick[] = [];
 
     qpArr.push(
-      new OptionQuickPick(i18n('message', 'Manage current libraries'), async (wp) => {
+      new OptionQuickPick(vscode.l10n.t('Manage current libraries'), async (wp) => {
         await this.manageCurrentLibraries(wp);
       })
     );
     qpArr.push(
-      new OptionQuickPick(i18n('message', 'Check for updates (offline)'), async (wp) => {
+      new OptionQuickPick(vscode.l10n.t('Check for updates (offline)'), async (wp) => {
         await this.offlineUpdates(wp);
       })
     );
     qpArr.push(
-      new OptionQuickPick(i18n('message', 'Check for updates (online)'), async (wp) => {
+      new OptionQuickPick(vscode.l10n.t('Check for updates (online)'), async (wp) => {
         await this.onlineUpdates(wp);
       })
     );
     qpArr.push(
-      new OptionQuickPick(i18n('message', 'Install new libraries (offline)'), async (wp) => {
+      new OptionQuickPick(vscode.l10n.t('Install new libraries (offline)'), async (wp) => {
         await this.offlineNew(wp);
       })
     );
     qpArr.push(
-      new OptionQuickPick(i18n('message', 'Install new libraries (online)'), async (wp) => {
+      new OptionQuickPick(vscode.l10n.t('Install new libraries (online)'), async (wp) => {
         await this.onlineNew(wp);
       })
     );
 
     const result = await vscode.window.showQuickPick(qpArr, {
-      placeHolder: i18n('ui', 'Select an option'),
+      placeHolder: vscode.l10n.t('Select an option'),
     });
 
     if (result) {
@@ -140,7 +139,7 @@ export class VendorLibraries {
       });
       const toRemove = await vscode.window.showQuickPick(arr, {
         canPickMany: true,
-        placeHolder: i18n('message', 'Check to uninstall libraries'),
+        placeHolder: vscode.l10n.t('Check to uninstall libraries'),
       });
 
       if (toRemove) {
@@ -151,7 +150,7 @@ export class VendorLibraries {
 
       void this.uninstallVendorLibraries(deps, workspace);
     } else {
-      vscode.window.showInformationMessage(i18n('message', 'No dependencies installed'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No dependencies installed'));
     }
   }
 
@@ -208,7 +207,7 @@ export class VendorLibraries {
       if (updatableDeps.length !== 0) {
         const toUpdate = await vscode.window.showQuickPick(updatableDeps, {
           canPickMany: true,
-          placeHolder: i18n('message', 'Check to update libraries'),
+          placeHolder: vscode.l10n.t('Check to update libraries'),
         });
 
         if (toUpdate) {
@@ -220,7 +219,7 @@ export class VendorLibraries {
               true
             );
             if (!success) {
-              vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', ti.dep.name));
+              vscode.window.showErrorMessage(vscode.l10n.t('Failed to install {0}', ti.dep.name));
             } else {
               anySucceeded = true;
             }
@@ -230,10 +229,10 @@ export class VendorLibraries {
           }
         }
       } else {
-        vscode.window.showInformationMessage(i18n('message', 'No updates available'));
+        vscode.window.showInformationMessage(vscode.l10n.t('No updates available'));
       }
     } else {
-      vscode.window.showInformationMessage(i18n('message', 'No dependencies installed'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No dependencies installed'));
     }
   }
 
@@ -268,7 +267,7 @@ export class VendorLibraries {
       if (updatable.length !== 0) {
         const toUpdate = await vscode.window.showQuickPick(updatable, {
           canPickMany: true,
-          placeHolder: i18n('message', 'Check to update libraries'),
+          placeHolder: vscode.l10n.t('Check to update libraries'),
         });
 
         if (toUpdate) {
@@ -280,7 +279,7 @@ export class VendorLibraries {
               true
             );
             if (!success) {
-              vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', ti.dep.name));
+              vscode.window.showErrorMessage(vscode.l10n.t('Failed to install {0}', ti.dep.name));
             } else {
               anySucceeded = true;
             }
@@ -290,10 +289,10 @@ export class VendorLibraries {
           }
         }
       } else {
-        vscode.window.showInformationMessage(i18n('message', 'No updates available'));
+        vscode.window.showInformationMessage(vscode.l10n.t('No updates available'));
       }
     } else {
-      vscode.window.showInformationMessage(i18n('message', 'No dependencies installed'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No dependencies installed'));
     }
   }
 
@@ -317,7 +316,7 @@ export class VendorLibraries {
     if (updatableDeps.length !== 0) {
       const toInstall = await vscode.window.showQuickPick(updatableDeps, {
         canPickMany: true,
-        placeHolder: i18n('message', 'Check to install libraries'),
+        placeHolder: vscode.l10n.t('Check to install libraries'),
       });
 
       if (toInstall) {
@@ -325,7 +324,7 @@ export class VendorLibraries {
         for (const ti of toInstall) {
           const success = await installDependency(ti.dep, this.getWpVendorFolder(workspace), true);
           if (!success) {
-            vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', ti.dep.name));
+            vscode.window.showErrorMessage(vscode.l10n.t('Failed to install {0}', ti.dep.name));
           } else {
             anySucceeded = true;
           }
@@ -335,15 +334,15 @@ export class VendorLibraries {
         }
       }
     } else {
-      vscode.window.showInformationMessage(i18n('message', 'No new dependencies available'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No new dependencies available'));
     }
   }
 
   private async onlineNew(workspace: vscode.WorkspaceFolder): Promise<void> {
     const result = await vscode.window.showInputBox({
       ignoreFocusOut: true,
-      placeHolder: i18n('message', 'Enter a vendor file URL (get from vendor)'),
-      prompt: i18n('message', 'Enter a vendor file URL (get from vendor)'),
+      placeHolder: vscode.l10n.t('Enter a vendor file URL (get from vendor)'),
+      prompt: vscode.l10n.t('Enter a vendor file URL (get from vendor)'),
     });
 
     if (result) {
@@ -353,7 +352,7 @@ export class VendorLibraries {
 
       for (const dep of existing) {
         if (dep.uuid === file.uuid) {
-          vscode.window.showWarningMessage(i18n('message', 'Library already installed'));
+          vscode.window.showWarningMessage(vscode.l10n.t('Library already installed'));
           return;
         }
       }
@@ -362,7 +361,7 @@ export class VendorLibraries {
       if (success) {
         await this.offerBuild(workspace, true);
       } else {
-        vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', file.name));
+        vscode.window.showErrorMessage(vscode.l10n.t('Failed to install {0}', file.name));
       }
     }
   }
@@ -377,18 +376,16 @@ export class VendorLibraries {
 
   public async offerBuild(workspace: vscode.WorkspaceFolder, modal = false): Promise<boolean> {
     const buildRes = await vscode.window.showInformationMessage(
-      i18n(
-        'message',
-        'It is recommended to run a "Build" after a vendor update. ' +
-          'Would you like to do this now?'
+      vscode.l10n.t(
+        'It is recommended to run a "Build" after a vendor update. Would you like to do this now?'
       ),
       {
         modal: modal,
       },
-      { title: i18n('ui', 'Yes') },
-      { title: i18n('ui', 'No'), isCloseAffordance: true }
+      { title: vscode.l10n.t('Yes') },
+      { title: vscode.l10n.t('No'), isCloseAffordance: true }
     );
-    if (buildRes?.title === i18n('ui', 'Yes')) {
+    if (buildRes?.title === vscode.l10n.t('Yes')) {
       await this.externalApi.getBuildTestAPI().buildCode(workspace, undefined);
       this.lastBuildTime = Date.now();
       return true;

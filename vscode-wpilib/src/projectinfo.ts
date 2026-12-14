@@ -48,7 +48,7 @@ const builtInRepositories = new Set([
 function extensionVersion(id: string): string {
   const extension = vscode.extensions.getExtension(id);
   if (!extension) {
-    return 'Not Installed';
+    return vscode.l10n.t('Not Installed');
   }
   return extension.packageJSON.version;
 }
@@ -64,8 +64,8 @@ export class ProjectInfoGatherer {
     this.externalApi = externalApi;
 
     this.statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 0);
-    this.statusBar.text = 'WPILib';
-    this.statusBar.tooltip = 'Open WPILib Project Information';
+    this.statusBar.text = vscode.l10n.t('WPILib');
+    this.statusBar.tooltip = vscode.l10n.t('Open WPILib Project Information');
     this.statusBar.command = 'wpilibcore.getProjectInformation';
     this.disposables.push(this.statusBar);
 
@@ -101,7 +101,7 @@ export class ProjectInfoGatherer {
     }
     const projectInfo = await this.getProjectInfo(wp);
     const jdkLoc = await findJdkPath(this.externalApi);
-    const jdkVer = !jdkLoc ? 'unknown' : (await getJavaVersion(jdkLoc)).full;
+    const jdkVer = !jdkLoc ? vscode.l10n.t('unknown') : (await getJavaVersion(jdkLoc)).full;
     const debugExt = extensionVersion(wpilibExtensionIds.javaDebug);
     const depViewer = extensionVersion(wpilibExtensionIds.javaDependencies);
     const javaExt = extensionVersion(wpilibExtensionIds.java);
@@ -118,46 +118,49 @@ export class ProjectInfoGatherer {
       extensionList += `    ${extension.id} (${extension.version})\n`;
     }
 
-    const infoString = `WPILib Information:
-Project Version: ${projectInfo.wpilibProjectVersion}
-VS Code Version: ${vscode.version}
-WPILib Extension Version: ${projectInfo.wpilibExtensionVersion}
-Project Year: ${projectInfo.wpilibProjectYear}
-Language: ${projectInfo.wpilibLanguage}
-C++ Extension Version: ${cppExt}
-Java Extension Version: ${javaExt}
-Java Debug Extension Version: ${debugExt}
-Java Dependencies Extension Version: ${depViewer}
-Java Version: ${jdkVer}
-Java Location: ${jdkLoc}
-Vendor Libraries: ${vendorLibs}
-VS Code Extensions: ${extensionList}
-`;
+    const infoString = vscode.l10n.t(
+      'WPILib Information:\nProject Version: {0}\nVS Code Version: {1}\nWPILib Extension Version: {2}\nProject Year: {3}\nLanguage: {4}\nC++ Extension Version: {5}\nJava Extension Version: {6}\nJava Debug Extension Version: {7}\nJava Dependencies Extension Version: {8}\nJava Version: {9}\nJava Location: {10}\nVendor Libraries: {11}\nVS Code Extensions: {12}\n',
+      projectInfo.wpilibProjectVersion,
+      vscode.version,
+      projectInfo.wpilibExtensionVersion,
+      projectInfo.wpilibProjectYear,
+      projectInfo.wpilibLanguage,
+      cppExt,
+      javaExt,
+      debugExt,
+      depViewer,
+      jdkVer,
+      String(jdkLoc),
+      vendorLibs,
+      extensionList
+    );
 
     const action = await vscode.window.showInformationMessage(
       infoString,
       {
         modal: true,
       },
-      'Show Dependency URLs',
-      'Copy'
+      vscode.l10n.t('Show Dependency URLs'),
+      vscode.l10n.t('Copy')
     );
 
-    if (action === 'Copy') {
+    if (action === vscode.l10n.t('Copy')) {
       await vscode.env.clipboard.writeText(infoString);
-    } else if (action === 'Show Dependency URLs') {
+    } else if (action === vscode.l10n.t('Show Dependency URLs')) {
       const repositories = Array.from(
         new Set([...builtInRepositories, ...projectInfo.mavenRepositories])
       ).join('\n');
       const repositoryAction = await vscode.window.showInformationMessage(
-        `Dependency URLs used by project:\n${repositories}\n
-Note: URLs are based on standard WPILib build.gradle and vendordeps used in the project. Non-standard changes to build.gradle files will not be reflected in this list.`,
+        vscode.l10n.t(
+          'Dependency URLs used by project:\n{0}\n\nNote: URLs are based on standard WPILib build.gradle and vendordeps used in the project. Non-standard changes to build.gradle files will not be reflected in this list.',
+          repositories
+        ),
         {
           modal: true,
         },
-        'Copy'
+        vscode.l10n.t('Copy')
       );
-      if (repositoryAction === 'Copy') {
+      if (repositoryAction === vscode.l10n.t('Copy')) {
         await vscode.env.clipboard.writeText(repositories);
       }
     }
@@ -178,7 +181,7 @@ Note: URLs are based on standard WPILib build.gradle and vendordeps used in the 
     let currentGradleVersion = await getGradleRIOVersion(workspace);
 
     if (!currentGradleVersion) {
-      currentGradleVersion = 'unknown';
+      currentGradleVersion = vscode.l10n.t('unknown');
     }
 
     const extensionPackageJson = path.join(extensionContext.extensionPath, 'package.json');

@@ -12,7 +12,7 @@ export interface IDebugCommands {
 export async function startDebugging(commands: IDebugCommands): Promise<void> {
   const config: vscode.DebugConfiguration = {
     hostName: commands.serverAddress,
-    name: 'WPILib Java Debug',
+    name: vscode.l10n.t('WPILib Java Debug'),
     port: commands.serverPort,
     projectName: commands.project,
     request: 'attach',

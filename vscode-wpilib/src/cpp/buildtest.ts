@@ -25,13 +25,13 @@ class CodeBuilder implements ICodeBuilder {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    const command = 'build generateVsCodeConfig ' + args.join(' ');
+    const COMMAND = 'build generateVsCodeConfig ' + args.join(' ');
     const prefs = this.preferences.getPreferences(workspace);
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'C++ Build',
+      vscode.l10n.t('C++ Build'),
       this.executeApi,
       prefs
     );
@@ -44,7 +44,7 @@ class CodeBuilder implements ICodeBuilder {
   }
 
   public getDescription(): string {
-    return 'C++ Build';
+    return vscode.l10n.t('C++ Build');
   }
 }
 
@@ -68,13 +68,13 @@ class CodeTester implements ICodeBuilder {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    const command = 'check ' + args.join(' ');
+    const COMMAND = 'check ' + args.join(' ');
     const prefs = this.preferences.getPreferences(workspace);
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'C++ Test',
+      vscode.l10n.t('C++ Test'),
       this.executeApi,
       prefs
     );
@@ -88,7 +88,7 @@ class CodeTester implements ICodeBuilder {
   }
 
   public getDescription(): string {
-    return 'C++ Test';
+    return vscode.l10n.t('C++ Test');
   }
 }
 

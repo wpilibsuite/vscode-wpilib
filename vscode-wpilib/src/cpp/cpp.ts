@@ -5,7 +5,6 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExternalAPI } from '../api';
 import { activateCppProvider } from '../cppprovider/cppprovider';
-import { localize as i18n } from '../locale';
 import { registerExamples } from '../shared/examples';
 import { registerProjectTemplates } from '../shared/templates';
 import { registerCodeBuilderAndTester } from './buildtest';
@@ -15,8 +14,7 @@ import { registerCodeDeployerAndDebugger } from './deploydebug';
 export function warnIfMissingCppExtension() {
   if (!vscode.extensions.getExtension('ms-vscode.cpptools')) {
     vscode.window.showWarningMessage(
-      i18n(
-        'message',
+      vscode.l10n.t(
         'Could not find cpptools C++ extension. Intellisense and Debugging will not work.'
       )
     );

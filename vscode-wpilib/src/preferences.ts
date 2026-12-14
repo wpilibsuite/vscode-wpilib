@@ -5,7 +5,6 @@ import * as jsonc from 'jsonc-parser';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { IPreferences } from './api';
-import { localize as i18n } from './locale';
 import { IPreferencesJson } from './shared/preferencesjson';
 import { logger } from './logger';
 
@@ -18,11 +17,11 @@ const defaultPreferences: IPreferencesJson = {
 
 export async function requestTeamNumber(): Promise<number> {
   const teamNumber = await vscode.window.showInputBox({
-    prompt: i18n('ui', 'Enter a team number'),
+    prompt: vscode.l10n.t('Enter a team number'),
     validateInput: (v) => {
       const match = v.match(/^\d{1,5}$/gm);
       if (match === null || match.length === 0) {
-        return i18n('ui', 'Invalid team number');
+        return vscode.l10n.t('Invalid team number');
       }
       return undefined;
     },
@@ -240,18 +239,18 @@ export class Preferences implements IPreferences {
   private async noTeamNumberLogic(): Promise<number> {
     // Ask if user wants to set team number.
     const teamRequest = await vscode.window.showInformationMessage(
-      i18n('message', 'No team number, would you like to save one?'),
+      vscode.l10n.t('No team number, would you like to save one?'),
       {
         modal: true,
       },
-      i18n('ui', 'Yes'),
-      i18n('ui', 'No')
+      vscode.l10n.t('Yes'),
+      vscode.l10n.t('No')
     );
     if (teamRequest === undefined) {
       return -1;
     }
     const teamNumber = await requestTeamNumber();
-    if (teamRequest === i18n('ui', 'No')) {
+    if (teamRequest === vscode.l10n.t('No')) {
       return teamNumber;
     } else if (teamNumber >= 0) {
       await this.setTeamNumber(teamNumber);

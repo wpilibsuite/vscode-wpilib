@@ -1,8 +1,20 @@
 'use strict';
 
+import * as l10n from '@vscode/l10n';
 import { IErrorMessage, IPrintMessage, MessageType } from './message';
 import { IIPCSendMessage, ReceiveTypes, SendTypes } from './interfaces';
 import { AnsiSegment, applyAnsiStyling, parseAnsiString } from '../ansi/ansiparser';
+
+// The extension host injects the active localization bundle (vscode.l10n.bundle)
+// as window.__wpilibL10nBundle before this script runs; config() picks it up so
+// l10n.t() below resolves translations the same way vscode.l10n.t() does in the host.
+declare global {
+  interface Window {
+    __wpilibL10nBundle?: l10n.l10nJsonFormat;
+  }
+}
+
+l10n.config({ contents: window.__wpilibL10nBundle ?? {} });
 
 // Define these functions here, they'll be implemented in implscript.ts
 let checkResize: () => void;
@@ -50,10 +62,10 @@ export function onPause() {
   }
 
   if (paused) {
-    pauseElement.innerHTML = 'Paused: 0';
+    pauseElement.innerHTML = l10n.t('Paused: 0');
     pauseElement.classList.add('active');
   } else {
-    pauseElement.innerHTML = 'Pause';
+    pauseElement.innerHTML = l10n.t('Pause');
     pauseElement.classList.remove('active');
   }
 
@@ -71,10 +83,10 @@ export function onDiscard() {
   }
 
   if (discard) {
-    dButton.innerHTML = 'Resume Capture';
+    dButton.innerHTML = l10n.t('Resume Capture');
     dButton.classList.add('active');
   } else {
-    dButton.innerHTML = 'Discard';
+    dButton.innerHTML = l10n.t('Discard');
     dButton.classList.remove('active');
   }
 
@@ -100,11 +112,11 @@ export function onAutoScrollToggle() {
   }
 
   if (autoScroll) {
-    scrollButton.innerHTML = 'Auto-Scroll: On';
+    scrollButton.innerHTML = l10n.t('Auto-Scroll: On');
     scrollButton.classList.remove('active');
     scrollImpl();
   } else {
-    scrollButton.innerHTML = 'Auto-Scroll: Off';
+    scrollButton.innerHTML = l10n.t('Auto-Scroll: Off');
     scrollButton.classList.add('active');
   }
 }
@@ -117,10 +129,10 @@ export function onShowWarnings() {
   }
 
   if (showWarnings) {
-    warningsButton.innerHTML = 'Hide Warnings';
+    warningsButton.innerHTML = l10n.t('Hide Warnings');
     warningsButton.classList.remove('active');
   } else {
-    warningsButton.innerHTML = 'Show Warnings';
+    warningsButton.innerHTML = l10n.t('Show Warnings');
     warningsButton.classList.add('active');
   }
 
@@ -150,10 +162,10 @@ export function onShowPrints() {
   }
 
   if (showPrints) {
-    printButton.innerHTML = 'Hide Prints';
+    printButton.innerHTML = l10n.t('Hide Prints');
     printButton.classList.remove('active');
   } else {
-    printButton.innerHTML = 'Show Prints';
+    printButton.innerHTML = l10n.t('Show Prints');
     printButton.classList.add('active');
   }
 
@@ -190,10 +202,10 @@ export function onAutoReconnect() {
   }
 
   if (autoReconnect) {
-    arButton.innerHTML = 'Auto-Reconnect: On';
+    arButton.innerHTML = l10n.t('Auto-Reconnect: On');
     arButton.classList.remove('active');
   } else {
-    arButton.innerHTML = 'Auto-Reconnect: Off';
+    arButton.innerHTML = l10n.t('Auto-Reconnect: Off');
     arButton.classList.add('active');
 
     // Force disconnect when auto-reconnect is disabled
@@ -212,10 +224,10 @@ export function onShowTimestamps() {
   }
 
   if (showTimestamps) {
-    tsButton.innerHTML = 'Hide Timestamps';
+    tsButton.innerHTML = l10n.t('Hide Timestamps');
     tsButton.classList.remove('active');
   } else {
-    tsButton.innerHTML = 'Show Timestamps';
+    tsButton.innerHTML = l10n.t('Show Timestamps');
     tsButton.classList.add('active');
   }
 
@@ -374,7 +386,7 @@ export function onChangeTeamNumber() {
   const button = document.getElementById('team-number-button');
   if (button) {
     const originalText = button.textContent || '';
-    button.textContent = '✓ Applied';
+    button.textContent = l10n.t('✓ Applied');
     button.classList.add('success');
 
     setTimeout(() => {
@@ -458,7 +470,9 @@ function insertStackTrace(st: string, container: HTMLElement, color?: string) {
       div.appendChild(document.createElement('br'));
     }
     first = false;
-    const tNode = document.createTextNode('\u00a0\u00a0\u00a0\u00a0 at: ' + item);
+    // NBSP indentation is kept outside the translated string: extraction
+    // tooling mishandles \u00a0 escapes in message literals.
+    const tNode = document.createTextNode('\u00a0\u00a0\u00a0\u00a0' + l10n.t('at: {0}', item));
     div.appendChild(tNode);
   }
   if (color) {
@@ -481,7 +495,7 @@ function insertLocation(loc: string, container: HTMLElement, color?: string) {
       div.appendChild(document.createElement('br'));
     }
     first = false;
-    const tNode = document.createTextNode('\u00a0\u00a0 from: ' + item);
+    const tNode = document.createTextNode('\u00a0\u00a0' + l10n.t('from: {0}', item));
     div.appendChild(tNode);
   }
   if (color) {
@@ -684,7 +698,7 @@ export function handleMessage(data: IIPCSendMessage | any): void {
     case SendTypes.PauseUpdate:
       const pauseButton = document.getElementById('pause-button');
       if (pauseButton !== null) {
-        pauseButton.innerHTML = `Paused: ${data.message}`;
+        pauseButton.innerHTML = l10n.t('Paused: {0}', data.message);
       }
       break;
 
@@ -723,7 +737,7 @@ export function createToolbar(): HTMLElement {
 
   const teamNumberLabel = document.createElement('label');
   teamNumberLabel.htmlFor = 'team-number';
-  teamNumberLabel.textContent = 'Team:';
+  teamNumberLabel.textContent = l10n.t('Team:');
   teamNumberContainer.appendChild(teamNumberLabel);
 
   const teamNumberInput = document.createElement('input');
@@ -732,13 +746,13 @@ export function createToolbar(): HTMLElement {
   teamNumberInput.className = 'vscode-textfield';
   teamNumberInput.min = '1';
   teamNumberInput.max = '99999';
-  teamNumberInput.placeholder = 'Team #';
+  teamNumberInput.placeholder = l10n.t('Team #');
   teamNumberContainer.appendChild(teamNumberInput);
 
   const teamNumberButton = document.createElement('button');
   teamNumberButton.id = 'team-number-button';
   teamNumberButton.className = 'vscode-button';
-  teamNumberButton.textContent = 'Set';
+  teamNumberButton.textContent = l10n.t('Set');
   teamNumberButton.addEventListener('click', onChangeTeamNumber);
   teamNumberContainer.appendChild(teamNumberButton);
 
@@ -750,7 +764,7 @@ export function createToolbar(): HTMLElement {
   searchInput.type = 'text';
   searchInput.id = 'search-input';
   searchInput.className = 'vscode-textfield';
-  searchInput.placeholder = 'Search logs...';
+  searchInput.placeholder = l10n.t('Search logs...');
   searchInput.addEventListener('input', onSearch);
   searchContainer.appendChild(searchInput);
 
@@ -763,19 +777,29 @@ export function createToolbar(): HTMLElement {
   controlButtons.className = 'button-group';
 
   const buttons = [
-    { id: 'pause-button', text: 'Pause', handler: onPause, tooltip: 'Pause log updates' },
+    {
+      id: 'pause-button',
+      text: l10n.t('Pause'),
+      handler: onPause,
+      tooltip: l10n.t('Pause log updates'),
+    },
     {
       id: 'discard-button',
-      text: 'Discard',
+      text: l10n.t('Discard'),
       handler: onDiscard,
-      tooltip: 'Discard incoming messages',
+      tooltip: l10n.t('Discard incoming messages'),
     },
-    { id: 'clear-button', text: 'Clear', handler: onClear, tooltip: 'Clear all log entries' },
+    {
+      id: 'clear-button',
+      text: l10n.t('Clear'),
+      handler: onClear,
+      tooltip: l10n.t('Clear all log entries'),
+    },
     {
       id: 'autoscroll-button',
-      text: 'Auto-Scroll: On',
+      text: l10n.t('Auto-Scroll: On'),
       handler: onAutoScrollToggle,
-      tooltip: 'Toggle automatic scrolling',
+      tooltip: l10n.t('Toggle automatic scrolling'),
     },
   ];
 
@@ -796,30 +820,35 @@ export function createToolbar(): HTMLElement {
   const filterBtns = [
     {
       id: 'prints-button',
-      text: 'Hide Prints',
+      text: l10n.t('Hide Prints'),
       handler: onShowPrints,
-      tooltip: 'Toggle print messages',
+      tooltip: l10n.t('Toggle print messages'),
     },
     {
       id: 'warnings-button',
-      text: 'Hide Warnings',
+      text: l10n.t('Hide Warnings'),
       handler: onShowWarnings,
-      tooltip: 'Toggle warning messages',
+      tooltip: l10n.t('Toggle warning messages'),
     },
     {
       id: 'timestamps-button',
-      text: 'Show Timestamps',
+      text: l10n.t('Show Timestamps'),
       handler: onShowTimestamps,
-      tooltip: 'Toggle timestamps',
+      tooltip: l10n.t('Toggle timestamps'),
       active: true,
     },
     {
       id: 'reconnect-button',
-      text: 'Auto-Reconnect: On',
+      text: l10n.t('Auto-Reconnect: On'),
       handler: onAutoReconnect,
-      tooltip: 'Toggle auto reconnection',
+      tooltip: l10n.t('Toggle auto reconnection'),
     },
-    { id: 'save-button', text: 'Save Log', handler: onSaveLog, tooltip: 'Save log to file' },
+    {
+      id: 'save-button',
+      text: l10n.t('Save Log'),
+      handler: onSaveLog,
+      tooltip: l10n.t('Save log to file'),
+    },
   ];
 
   filterBtns.forEach((btn) => {
@@ -899,10 +928,10 @@ export function setLivePage() {
   if (warningsButton) {
     if (!showWarnings) {
       warningsButton.classList.add('active');
-      warningsButton.textContent = 'Show Warnings';
+      warningsButton.textContent = l10n.t('Show Warnings');
     } else {
       warningsButton.classList.remove('active');
-      warningsButton.textContent = 'Hide Warnings';
+      warningsButton.textContent = l10n.t('Hide Warnings');
     }
   }
 }
@@ -922,7 +951,7 @@ export function setViewerPage() {
 
     const fileLabel = document.createElement('label');
     fileLabel.htmlFor = 'log-file-input';
-    fileLabel.textContent = 'Load Log File';
+    fileLabel.textContent = l10n.t('Load Log File');
     fileLabel.className = 'vscode-button';
 
     toolbar.insertBefore(fileLabel, toolbar.firstChild);
@@ -964,7 +993,7 @@ function handleFileSelect(evt: Event) {
       // Show error message in the log
       const errorMessage: IErrorMessage = {
         callStack: '',
-        details: 'Failed to parse log file: ' + (error as Error).message,
+        details: l10n.t('Failed to parse log file: {0}', (error as Error).message),
         errorCode: 0,
         flags: 1,
         location: '',

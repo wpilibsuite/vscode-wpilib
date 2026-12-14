@@ -8,7 +8,7 @@ import { IErrorMessage, IPrintMessage } from './shared/message';
 export function createRioLogWindowView(resourceRoot: string, disposables: IDisposable[]) {
   const webview = vscode.window.createWebviewPanel(
     'wpilib:riologlive',
-    'RioLog',
+    vscode.l10n.t('RioLog'),
     vscode.ViewColumn.Three,
     {
       enableCommandUris: true,
@@ -53,8 +53,8 @@ function sendThemeColors(webview: vscode.WebviewPanel) {
 export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): Promise<boolean> {
   const uri = await vscode.window.showSaveDialog({
     defaultUri: vscode.Uri.file('riolog.json'),
-    filters: { 'JSON Files': ['json'] },
-    saveLabel: 'Save RioLog',
+    filters: { [vscode.l10n.t('JSON Files')]: ['json'] },
+    saveLabel: vscode.l10n.t('Save RioLog'),
   });
 
   if (!uri) {
@@ -64,10 +64,10 @@ export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): P
   try {
     await vscode.workspace.fs.writeFile(uri, Buffer.from(JSON.stringify(saveData, null, 2)));
 
-    vscode.window.showInformationMessage(`RioLog saved to ${uri.fsPath}`);
+    vscode.window.showInformationMessage(vscode.l10n.t('RioLog saved to {0}', uri.fsPath));
     return true;
   } catch (err) {
-    vscode.window.showErrorMessage(`Failed to save RioLog: ${err}`);
+    vscode.window.showErrorMessage(vscode.l10n.t('Failed to save RioLog: {0}', String(err)));
     return false;
   }
 }
@@ -89,6 +89,10 @@ function getHTML(webview: vscode.Webview, resourceRoot: string): string {
   const elementsCssUri = webview.asWebviewUri(elementsCssPath);
   const rioLogCssUri = webview.asWebviewUri(rioLogCssPath);
 
+  // Inject the active localization bundle for @vscode/l10n in the webview
+  // script (same as WebViewBase does for the other webviews).
+  const l10nBundle = JSON.stringify(vscode.l10n.bundle ?? {}).replace(/</g, '\\u003c');
+
   return `<!doctype html>
           <html>
             <head>
@@ -104,6 +108,7 @@ function getHTML(webview: vscode.Webview, resourceRoot: string): string {
                   console.error('Error in RioLog script:', event.error);
                 });
               </script>
+              <script>window.__wpilibL10nBundle = ${l10nBundle};</script>
               <script src="${scriptUri}"></script>
             </body>
           </html>`;

@@ -5,7 +5,7 @@ import * as vscode from 'vscode';
 import * as winston from 'winston';
 import TransportStream from 'winston-transport';
 
-const outputChannel = vscode.window.createOutputChannel('WPILib', { log: true });
+const outputChannel = vscode.window.createOutputChannel(vscode.l10n.t('WPILib'), { log: true });
 class VsCodeOutputTransport extends TransportStream {
   constructor(opts?: TransportStream.TransportStreamOptions) {
     super(opts);

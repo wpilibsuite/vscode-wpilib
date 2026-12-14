@@ -5,7 +5,6 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExternalAPI } from './api';
 import { downloadDocs } from './docsapi';
-import { localize as i18n } from './locale';
 import { logger } from './logger';
 import { requestTeamNumber } from './preferences';
 import { setDesktopEnabled } from './shared/generator';
@@ -37,7 +36,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot set team number since this is not a WPILib project')
+          vscode.l10n.t('Cannot set team number since this is not a WPILib project')
         );
         return;
       }
@@ -56,7 +55,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot deploy code since this is not a WPILib project')
+          vscode.l10n.t('Cannot deploy code since this is not a WPILib project')
         );
         return;
       }
@@ -70,7 +69,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot debug code since this is not a WPILib project')
+          vscode.l10n.t('Cannot debug code since this is not a WPILib project')
         );
         return;
       }
@@ -84,7 +83,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot simulate code since this is not a WPILib project')
+          vscode.l10n.t('Cannot simulate code since this is not a WPILib project')
         );
         return;
       }
@@ -98,7 +97,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot simulate code since this is not a WPILib project')
+          vscode.l10n.t('Cannot simulate code since this is not a WPILib project')
         );
         return;
       }
@@ -112,7 +111,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot start tests since this is not a WPILib project')
+          vscode.l10n.t('Cannot start tests since this is not a WPILib project')
         );
         return;
       }
@@ -126,7 +125,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot build robot code since this is not a WPILib project')
+          vscode.l10n.t('Cannot build robot code since this is not a WPILib project')
         );
         return;
       }
@@ -138,7 +137,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
     vscode.commands.registerCommand('wpilibcore.createCommand', async (arg?: vscode.Uri) => {
       if (!arg) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Must select a folder to create a command')
+          vscode.l10n.t('Must select a folder to create a command')
         );
         return;
       }
@@ -146,7 +145,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot create command since this is not a WPILib project')
+          vscode.l10n.t('Cannot create command since this is not a WPILib project')
         );
         return;
       }
@@ -160,7 +159,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot set language since this is not a WPILib project')
+          vscode.l10n.t('Cannot set language since this is not a WPILib project')
         );
         return;
       }
@@ -168,15 +167,14 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const deployDebugApi = externalApi.getDeployDebugAPI();
 
       if (deployDebugApi.getLanguageChoices().length <= 0) {
-        vscode.window.showInformationMessage(i18n('message', 'No languages available to set'));
+        vscode.window.showInformationMessage(vscode.l10n.t('No languages available to set'));
         return;
       }
 
       const preferences = preferencesApi.getPreferences(workspace);
 
       const result = await vscode.window.showQuickPick(deployDebugApi.getLanguageChoices(), {
-        placeHolder: i18n(
-          'ui',
+        placeHolder: vscode.l10n.t(
           'Pick a language (Currently {0})',
           preferences.getCurrentLanguage()
         ),
@@ -203,7 +201,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const javaConfig = vscode.workspace.getConfiguration('java');
       await javaConfig.update('jdt.ls.java.home', javaHome, vscode.ConfigurationTarget.Global);
       await vscode.window.showInformationMessage(
-        i18n('message', 'Successfully set java.jdt.ls.java.home')
+        vscode.l10n.t('Successfully set java.jdt.ls.java.home')
       );
     })
   );
@@ -211,8 +209,8 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
   context.subscriptions.push(
     vscode.commands.registerCommand('wpilibcore.runGradleCommand', async () => {
       const command = await vscode.window.showInputBox({
-        placeHolder: 'command',
-        prompt: i18n('message', 'Enter Gradle command to run'),
+        placeHolder: vscode.l10n.t('command'),
+        prompt: vscode.l10n.t('Enter Gradle command to run'),
       });
       if (command === undefined) {
         return;
@@ -220,7 +218,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const wp = await externalApi.getPreferencesAPI().getFirstOrSelectedWorkspace();
       if (!wp || !externalApi.getPreferencesAPI().getPreferences(wp).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot run gradle command since this is not a WPILib project')
+          vscode.l10n.t('Cannot run gradle command since this is not a WPILib project')
         );
         return;
       }
@@ -235,7 +233,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       );
       if (result !== 0) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Command ({0}) returned code: {1}', command, result)
+          vscode.l10n.t('Command ({0}) returned code: {1}', command, result)
         );
       }
     })
@@ -247,7 +245,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace || !preferencesApi.getPreferences(workspace).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot reset auto update since this is not a WPILib project')
+          vscode.l10n.t('Cannot reset auto update since this is not a WPILib project')
         );
         return;
       }
@@ -262,7 +260,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const workspace = await preferencesApi.getFirstOrSelectedWorkspace();
       if (!workspace) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot change desktop since this is not a WPILib project')
+          vscode.l10n.t('Cannot change desktop since this is not a WPILib project')
         );
         return;
       }
@@ -270,7 +268,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const preferences = preferencesApi.getPreferences(workspace);
       if (!preferences.getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot change desktop since this is not a WPILib project')
+          vscode.l10n.t('Cannot change desktop since this is not a WPILib project')
         );
         return;
       }
@@ -290,28 +288,28 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
         if (preferences.getCurrentLanguage() === 'cpp') {
           logger.log('Desktop support setting not found in C++ project: ', buildgradle);
           vscode.window.showInformationMessage(
-            i18n('message', 'Could not determine the current desktop support setting.')
+            vscode.l10n.t('Could not determine the current desktop support setting.')
           );
         } else {
           vscode.window.showInformationMessage(
-            i18n('message', 'Desktop support can only be changed for C++ projects.')
+            vscode.l10n.t('Desktop support can only be changed for C++ projects.')
           );
         }
         return;
       }
 
       const result = await vscode.window.showInformationMessage(
-        i18n('message', 'Enable Desktop Support for Project? Currently {0}', isEnabled),
+        vscode.l10n.t('Enable Desktop Support for Project? Currently {0}', isEnabled),
         { modal: true },
-        i18n('ui', 'Yes'),
-        i18n('ui', 'No')
+        vscode.l10n.t('Yes'),
+        vscode.l10n.t('No')
       );
       if (!result) {
         logger.log('Invalid selection for desktop project support');
         return;
       }
 
-      const selection = result === i18n('ui', 'Yes');
+      const selection = result === vscode.l10n.t('Yes');
 
       await setDesktopEnabled(buildgradle, selection);
     })
@@ -320,7 +318,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
   context.subscriptions.push(
     vscode.commands.registerCommand('wpilibcore.openApiDocumentation', async () => {
       const pick = await vscode.window.showQuickPick(['Java', 'C++'], {
-        placeHolder: i18n('ui', 'Pick a language'),
+        placeHolder: vscode.l10n.t('Pick a language'),
       });
       const homeDir = getWPILibHomeDir();
       if (pick === 'Java') {
@@ -376,7 +374,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       const wp = await externalApi.getPreferencesAPI().getFirstOrSelectedWorkspace();
       if (!wp || !externalApi.getPreferencesAPI().getPreferences(wp).getIsWPILibProject()) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Cannot run gradle clean since this is not a WPILib project')
+          vscode.l10n.t('Cannot run gradle clean since this is not a WPILib project')
         );
         return;
       }
@@ -391,7 +389,7 @@ export function createVsCommands(context: vscode.ExtensionContext, externalApi: 
       );
       if (result !== 0) {
         vscode.window.showInformationMessage(
-          i18n('message', 'Command ({0}) returned code: {1}', 'clean', result)
+          vscode.l10n.t('Command ({0}) returned code: {1}', 'clean', result)
         );
       }
     })

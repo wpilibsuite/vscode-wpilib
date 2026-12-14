@@ -5,7 +5,6 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import * as xml2js from 'xml2js';
 import { IExternalAPI } from './api';
-import { localize as i18n } from './locale';
 import { logger } from './logger';
 import { PersistentFolderState } from './persistentState';
 import { getWPILibHomeDir, getWPILibYear } from './shared/utilitiesapi';
@@ -34,24 +33,22 @@ export async function checkForInitialUpdate(wp: vscode.WorkspaceFolder): Promise
   const persistentState = getUpdatePersistentState(wp);
   if (newVersion && !persistentState.Value) {
     const result = await vscode.window.showInformationMessage(
-      i18n(
-        'message',
-        `This project is currently using WPILib version ({1}). Would you like to update the project ` +
-          `to WPILib version {0}?`,
+      vscode.l10n.t(
+        'This project is currently using WPILib version ({1}). Would you like to update the project to WPILib version {0}?',
         newVersion,
         grVersion
       ),
       {
         modal: true,
       },
-      i18n('ui', 'Yes'),
-      i18n('ui', 'No'),
-      i18n('ui', "No, Don't ask again")
+      vscode.l10n.t('Yes'),
+      vscode.l10n.t('No'),
+      vscode.l10n.t("No, Don't ask again")
     );
-    if (result === i18n('ui', 'Yes')) {
+    if (result === vscode.l10n.t('Yes')) {
       await setGradleRIOVersion(newVersion, wp);
       return true;
-    } else if (result === i18n('ui', "No, Don't ask again")) {
+    } else if (result === vscode.l10n.t("No, Don't ask again")) {
       persistentState.Value = true;
     }
   }
@@ -71,38 +68,34 @@ export async function checkForUpdates(externalApi: IExternalAPI): Promise<boolea
   const newVersion = await checkForGradleRIOUpdate(grVersion);
   if (!newVersion || !newVersion.newVersion) {
     logger.log('no update found');
-    vscode.window.showInformationMessage(i18n('message', 'No WPILib Update Found'));
+    vscode.window.showInformationMessage(vscode.l10n.t('No WPILib Update Found'));
     return false;
   } else {
     const result = await vscode.window.showInformationMessage(
-      i18n(
-        'message',
-        `This project is currently using WPILib version ({1}). Would you like to update the project ` +
-          `to WPILib version {0}?`,
+      vscode.l10n.t(
+        'This project is currently using WPILib version ({1}). Would you like to update the project to WPILib version {0}?',
         newVersion.newVersion,
         grVersion
       ),
       {
         modal: true,
       },
-      i18n('ui', 'Yes'),
-      i18n('ui', 'No')
+      vscode.l10n.t('Yes'),
+      vscode.l10n.t('No')
     );
-    if (result === i18n('ui', 'Yes')) {
+    if (result === vscode.l10n.t('Yes')) {
       await setGradleRIOVersion(newVersion.newVersion, wp);
       const buildRes = await vscode.window.showInformationMessage(
-        i18n(
-          'message',
-          'It is recommended to run a "Build" after a WPILib update to ensure dependencies are installed correctly. ' +
-            'Would you like to do this now?'
+        vscode.l10n.t(
+          'It is recommended to run a "Build" after a WPILib update to ensure dependencies are installed correctly. Would you like to do this now?'
         ),
         {
           modal: true,
         },
-        { title: i18n('ui', 'Yes') },
-        { title: i18n('ui', 'No'), isCloseAffordance: true }
+        { title: vscode.l10n.t('Yes') },
+        { title: vscode.l10n.t('No'), isCloseAffordance: true }
       );
-      if (buildRes?.title === i18n('ui', 'Yes')) {
+      if (buildRes?.title === vscode.l10n.t('Yes')) {
         await externalApi.getBuildTestAPI().buildCode(wp, undefined);
       }
     }
@@ -154,14 +147,14 @@ export async function setGradleRIOVersion(
 
 async function checkForGradleRIOUpdate(currentVersion: string): Promise<IOnlineTuple | undefined> {
   const qResult = await vscode.window.showInformationMessage(
-    i18n('message', 'Check offline or online?'),
+    vscode.l10n.t('Check offline or online?'),
     { modal: true },
-    i18n('ui', 'Online'),
-    i18n('ui', 'Offline')
+    vscode.l10n.t('Online'),
+    vscode.l10n.t('Offline')
   );
   if (!qResult) {
     return undefined;
-  } else if (qResult === i18n('ui', 'Online')) {
+  } else if (qResult === vscode.l10n.t('Online')) {
     return {
       newVersion: await checkForRemoteGradleRIOUpdate(currentVersion),
       online: true,
@@ -175,9 +168,9 @@ async function checkForGradleRIOUpdate(currentVersion: string): Promise<IOnlineT
 }
 
 async function checkForRemoteGradleRIOUpdate(currentVersion: string): Promise<string | undefined> {
-  const metaDataUrl = 'https://plugins.gradle.org/m2/org/wpilib/GradleRIO/maven-metadata.xml';
+  const META_DATA_URL = 'https://plugins.gradle.org/m2/org/wpilib/GradleRIO/maven-metadata.xml';
   try {
-    const response = await fetch(metaDataUrl, {
+    const response = await fetch(META_DATA_URL, {
       signal: AbortSignal.timeout(5000),
     });
     if (response.ok) {

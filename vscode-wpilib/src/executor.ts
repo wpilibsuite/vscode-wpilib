@@ -1,7 +1,6 @@
 'use strict';
 import * as vscode from 'vscode';
 import { IExecuteAPI } from './api';
-import { localize as i18n } from './locale';
 import { logger } from './logger';
 import { PromiseCondition } from './shared/promisecondition';
 import { getIsWindows } from './utilities';
@@ -90,7 +89,7 @@ export class ExecuteAPI implements IExecuteAPI {
     }
     const result = await vscode.window.showQuickPick(arr, {
       canPickMany: true,
-      placeHolder: i18n('message', 'Select tasks to cancel'),
+      placeHolder: vscode.l10n.t('Select tasks to cancel'),
     });
     if (!result) {
       return 0;
