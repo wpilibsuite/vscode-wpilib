@@ -1,190 +1,78 @@
 <script lang="ts">
-  import {
-    BaseProjectsRequest,
-    CreateProjectRequest,
-    NewProjectFolderRequest,
+  import type {
     ProjectBaseOption,
+    ProjectCreatorRequest,
     ProjectCreatorResponse,
-    ProjectLanguagesRequest,
     ProjectType,
   } from '../../types/projectcreator';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
-  import WizardStep from '../components/shared/WizardStep.svelte';
   import { createTranslator } from '../lib/i18n';
-  import { getResourceBase } from '../lib/webview-context';
+  import { ProjectInformation } from '../lib/ProjectInformation.svelte';
+  import { getResourceBase } from '../lib/webviewcontext';
   import Step1ProjectType from './steps/Step1ProjectType.svelte';
   import Step2LanguageBase from './steps/Step2LanguageBase.svelte';
   import Step3LocationConfig from './steps/Step3LocationConfig.svelte';
   import Step4Review from './steps/Step4Review.svelte';
 
-  const vscode = acquireVsCodeApi();
+  const vscode = acquireVsCodeApi<ProjectCreatorRequest>();
   const t = createTranslator('projectcreator');
-  const logoPath = `${getResourceBase()}/resources/wpilib-generic.svg`;
+  const logoPath = `${getResourceBase()}/wpilib-generic.svg`;
 
-  type WizardStepConfig = {
-    step: number;
-    label: string;
-  };
-
-  type ProjectWizardStep = 1 | 2 | 3 | 4;
-
-  const steps: WizardStepConfig[] = [
+  const steps = [
     { step: 1, label: t('Project Type') },
     { step: 2, label: t('Project Settings') },
     { step: 3, label: t('Location & Config') },
     { step: 4, label: t('Review & Create') },
   ];
 
-  let currentStep: ProjectWizardStep = $state(1);
+  let currentStep: 1 | 2 | 3 | 4 = $state(1);
   let projectType: ProjectType | null = $state(null);
   let languages: string[] = $state([]);
   let selectedLanguage = $state('');
   let bases: ProjectBaseOption[] = $state([]);
   let selectedBase = $state('');
-  let projectFolder = $state('');
-  let projectName = $state('');
-  let teamNumber = $state('');
-  let newFolder = $state(true);
-  let desktop = $state(false);
+  const form = new ProjectInformation(t);
 
-  let showProjectFolderError = $state(false);
-  let showProjectNameError = $state(false);
-  let showTeamNumberError = $state(false);
+  const showDesktop = $derived(selectedLanguage === 'cpp' && !/romi|xrp/i.test(selectedBase));
 
-  const goToStep = (step: ProjectWizardStep) => (currentStep = step);
-
-  const handleTeamNumberChange = (value: string) => {
-    teamNumber = value;
-    showTeamNumberError = true;
-  };
-
-  const requestLanguageList = (type: ProjectType) => {
-    const payload: ProjectLanguagesRequest = {
-      type: 'language',
-      projectType: type,
-    };
-    vscode.postMessage(payload);
-  };
-
-  const requestBaseList = (type: ProjectType, language: string) => {
-    const payload: BaseProjectsRequest = {
-      type: 'base',
-      data: {
-        language,
-        projectType: type,
-      },
-    };
-    vscode.postMessage(payload);
-  };
-
-  const validateProjectName = (value: string): string | null => {
-    if (value.trim() === '') {
-      return t('Project name is required');
-    }
-    return null;
-  };
-
-  const validateProjectFolder = (value: string): string | null => {
-    const trimmed = value.trim();
-    if (trimmed === '') {
-      return t('Base folder is required');
-    }
-    if (trimmed.includes('OneDrive')) {
-      return t("Invalid Base Folder - Folder can't be in OneDrive");
-    }
-    return null;
-  };
-
-  const validateTeamNumber = (value: string): string | null => {
-    const trimmed = value.trim();
-    if (trimmed === '') {
-      return null;
-    }
-    if (!/^\d+$/.test(trimmed)) {
-      return t('Invalid Team Number');
-    }
-    const numberValue = Number.parseInt(trimmed, 10);
-    if (Number.isNaN(numberValue) || numberValue < 1 || numberValue > 25599) {
-      return t('Invalid Team Number');
-    }
-    return null;
-  };
-
-  const handleProjectTypeSelection = (type: ProjectType) => {
+  const selectProjectType = (type: ProjectType) => {
     projectType = type;
     languages = [];
     selectedLanguage = '';
     bases = [];
     selectedBase = '';
-    requestLanguageList(type);
+    vscode.postMessage({ type: 'language', projectType: type });
   };
 
-  const handleStep1Next = () => {
-    if (projectType !== null) {
-      goToStep(2);
-    }
-  };
-
-  const showDesktop = $derived(selectedLanguage === 'cpp' && !/romi|xrp/i.test(selectedBase));
-
-  const handleLanguageChange = (language: string) => {
+  const selectLanguage = (type: ProjectType, language: string) => {
     selectedLanguage = language;
     selectedBase = '';
     bases = [];
     if (!showDesktop) {
-      desktop = false;
+      form.desktop = false;
     }
-    if (projectType !== null) {
-      requestBaseList(projectType, language);
-    }
+    vscode.postMessage({ type: 'base', data: { language, projectType: type } });
   };
 
-  const selectProjectFolder = () => {
-    const payload: NewProjectFolderRequest = {
-      type: 'newproject',
-      toFolder: projectFolder,
-    };
-    vscode.postMessage(payload);
-  };
-
-  const handleStep3Next = () => {
-    showProjectFolderError = true;
-    showProjectNameError = true;
-    showTeamNumberError = true;
-    if (!projectFolderError && !projectNameError && !teamNumberError) {
-      goToStep(4);
-    }
-  };
-
-  const createProject = () => {
-    if (projectType === null) {
-      return;
-    }
-    const payload: CreateProjectRequest = {
+  const createProject = (type: ProjectType) =>
+    vscode.postMessage({
       type: 'createproject',
       data: {
         base: selectedBase,
-        desktop: desktop && showDesktop,
+        desktop: form.desktop && showDesktop,
         language: selectedLanguage,
-        newFolder,
-        projectName,
-        projectType,
-        teamNumber,
-        toFolder: projectFolder,
+        newFolder: form.newFolder,
+        projectName: form.name.value,
+        projectType: type,
+        teamNumber: form.teamNumber.value,
+        toFolder: form.folder.value,
       },
-    };
-    vscode.postMessage(payload);
-  };
+    });
 
-  const onHostMessage = (event: MessageEvent<ProjectCreatorResponse>) => {
-    const message = event.data;
-    if (!message || typeof message !== 'object') {
-      return;
-    }
+  const onHostMessage = ({ data: message }: MessageEvent<ProjectCreatorResponse>) => {
     switch (message.type) {
       case 'newproject':
-        projectFolder = message.destination;
-        showProjectFolderError = true;
+        form.folder.set(message.destination);
         break;
       case 'language':
         languages = message.languages;
@@ -192,18 +80,8 @@
       case 'base':
         bases = message.baseOptions;
         break;
-      default:
-        break;
     }
   };
-
-  const projectFolderError = $derived(validateProjectFolder(projectFolder));
-  const projectNameError = $derived(validateProjectName(projectName));
-  const teamNumberError = $derived(validateTeamNumber(teamNumber));
-
-  const summaryLocation = $derived(
-    newFolder && projectName ? `${projectFolder}/${projectName}` : projectFolder
-  );
 </script>
 
 <svelte:window onmessage={onHostMessage} />
@@ -215,56 +93,41 @@
 
   <WizardProgress {steps} {currentStep} />
 
-  <WizardStep active={currentStep === 1} step={1}>
+  {#if currentStep === 1 || projectType === null}
     <Step1ProjectType
       selected={projectType}
-      onSelect={handleProjectTypeSelection}
-      onNext={handleStep1Next}
+      onSelect={selectProjectType}
+      onNext={() => (currentStep = 2)}
     />
-  </WizardStep>
-
-  <WizardStep active={currentStep === 2} step={2}>
+  {:else if currentStep === 2}
+    {@const type = projectType}
     <Step2LanguageBase
       {languages}
       {bases}
       {selectedLanguage}
       bind:selectedBase
-      onLanguageChange={handleLanguageChange}
-      onNext={() => goToStep(3)}
-      onBack={() => goToStep(1)}
+      onLanguageChange={(language: string) => selectLanguage(type, language)}
+      onNext={() => (currentStep = 3)}
+      onBack={() => (currentStep = 1)}
     />
-  </WizardStep>
-
-  <WizardStep active={currentStep === 3} step={3}>
+  {:else if currentStep === 3}
     <Step3LocationConfig
-      {projectFolder}
-      bind:projectName
-      {teamNumber}
-      bind:newFolder
-      bind:desktop
+      {form}
       {showDesktop}
-      {projectFolderError}
-      {projectNameError}
-      {teamNumberError}
-      {showProjectFolderError}
-      bind:showProjectNameError
-      bind:showTeamNumberError
-      onTeamNumberChange={handleTeamNumberChange}
-      onSelectFolder={selectProjectFolder}
-      onBack={() => goToStep(2)}
-      onNext={handleStep3Next}
+      onSelectFolder={() => vscode.postMessage({ type: 'newproject', toFolder: form.folder.value })}
+      onBack={() => (currentStep = 2)}
+      onNext={() => (currentStep = 4)}
     />
-  </WizardStep>
-
-  <WizardStep active={currentStep === 4} step={4}>
+  {:else}
+    {@const type = projectType}
     <Step4Review
-      projectType={projectType ?? ProjectType.Template}
+      {projectType}
       language={selectedLanguage}
       base={selectedBase}
-      location={summaryLocation}
-      {teamNumber}
-      onBack={() => goToStep(3)}
-      onCreate={createProject}
+      location={form.destination}
+      teamNumber={form.teamNumber.value}
+      onBack={() => (currentStep = 3)}
+      onCreate={() => createProject(type)}
     />
-  </WizardStep>
+  {/if}
 </div>

@@ -11,12 +11,10 @@ export default defineConfig([
     'resources/',
     'eslint.config.mjs',
     'rolldown.config.mjs',
-    'svelte.config.mjs',
     'gulpfile.mjs',
     'dist',
     'node_modules/',
     '.vscode-test/',
-    '.rollup.cache/',
     '.vscode-test.mjs',
   ]),
   {

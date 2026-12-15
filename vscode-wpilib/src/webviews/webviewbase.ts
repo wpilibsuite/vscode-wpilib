@@ -1,48 +1,23 @@
 'use strict';
 
-import { readFile } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { loadLocaleFile } from '../locale';
-import { extensionContext } from '../utilities';
-import { logger } from '../logger';
-import { rewriteDistWebviewHtml } from './distWebviewHtml';
+import { getWebviewHtml } from './webviewHtml';
 
-export abstract class WebViewBase {
-  protected html: string = '';
+export abstract class WebViewBase<TMessage = unknown> {
   protected webview?: vscode.WebviewPanel;
   protected disposables: vscode.Disposable[] = [];
 
   constructor(
     protected readonly viewType: string,
     protected readonly title: string,
-    protected readonly resourceRoot: string
+    protected readonly resourceRoot: string,
+    private readonly entry: string,
+    private readonly localeDomains: string[] = []
   ) {}
 
-  public async loadWebpage(htmlPath: string, localeDomains?: string[]): Promise<void> {
-    try {
-      this.html = await readFile(htmlPath, 'utf8');
-    } catch (err) {
-      logger.error('Failed to read HTML file', err);
-      return;
-    }
-
-    if (localeDomains && localeDomains.length > 0) {
-      const defaultDomain = localeDomains[0];
-      const scriptBlocks = localeDomains
-        .map((domain) => {
-          const defaultAttr = defaultDomain === domain ? ' data-default-domain' : '';
-          return `<script data-locale data-domain="${domain}"${defaultAttr} type="application/json">${JSON.stringify(loadLocaleFile(domain))}</script>`;
-        })
-        .join('\n');
-
-      if (this.html.includes('</body>')) {
-        this.html = this.html.replace('</body>', `${scriptBlocks}\n</body>`);
-      } else {
-        this.html += `\n${scriptBlocks}\n`;
-      }
-    }
-  }
+  protected abstract onMessage(message: TMessage): void | Promise<void>;
 
   public displayWebView(
     showOptions: vscode.ViewColumn | { preserveFocus: boolean; viewColumn: vscode.ViewColumn },
@@ -54,15 +29,19 @@ export abstract class WebViewBase {
         enableScripts: true,
         retainContextWhenHidden: true,
         ...(options || {}),
-        localResourceRoots: [
-          vscode.Uri.file(path.join(extensionContext.extensionPath, 'resources')),
-          vscode.Uri.file(path.join(extensionContext.extensionPath, 'resources', 'media')),
-        ],
+        localResourceRoots: [vscode.Uri.file(this.resourceRoot)],
       });
 
       this.webview.iconPath = vscode.Uri.file(path.join(this.resourceRoot, 'wpilib-icon-128.png'));
-      this.webview.webview.html = this.rewriteHtml(this.webview.webview);
+      this.webview.webview.html = getWebviewHtml(
+        this.webview.webview,
+        vscode.Uri.file(this.resourceRoot),
+        this.entry,
+        ['icons.css', 'vscode-elements.css', 'main.css'],
+        Object.fromEntries(this.localeDomains.map((domain) => [domain, loadLocaleFile(domain)]))
+      );
 
+      this.webview.webview.onDidReceiveMessage((message: TMessage) => this.onMessage(message));
       this.webview.onDidDispose(() => (this.webview = undefined));
     }
 
@@ -76,26 +55,5 @@ export abstract class WebViewBase {
     for (const d of this.disposables) {
       d.dispose();
     }
-  }
-
-  private rewriteHtml(webview: vscode.Webview): string {
-    return rewriteDistWebviewHtml(
-      {
-        webview,
-        extensionRoot: vscode.Uri.file(extensionContext.extensionPath),
-        extraCss: [
-          vscode.Uri.file(
-            path.join(extensionContext.extensionPath, 'resources', 'media', 'icons.css')
-          ),
-          vscode.Uri.file(
-            path.join(extensionContext.extensionPath, 'resources', 'media', 'vscode-elements.css')
-          ),
-          vscode.Uri.file(
-            path.join(extensionContext.extensionPath, 'resources', 'media', 'main.css')
-          ),
-        ],
-      },
-      this.html
-    );
   }
 }

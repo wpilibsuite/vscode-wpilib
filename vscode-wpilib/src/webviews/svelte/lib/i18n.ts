@@ -1,38 +1,24 @@
 import formatMessage from '../../../formatter';
 
 type MessageInput = string | [string, string];
-type LocaleDomains = Record<string, Record<string, string>>;
+type Messages = Record<string, string>;
 
-let parsedDomains: LocaleDomains | null = null;
-let defaultLocaleDomain = '';
+const domains = new Map<string, Messages>();
 
-function initializeLocales(): LocaleDomains {
-  if (parsedDomains) {
-    return parsedDomains;
+function loadDomain(domain: string): Messages {
+  let messages = domains.get(domain);
+  if (!messages) {
+    const element = document.querySelector(`script[data-locale][data-domain="${domain}"]`);
+    messages = JSON.parse(element?.textContent ?? '{}') as Messages;
+    domains.set(domain, messages);
   }
-  parsedDomains = {};
-
-  document.querySelectorAll<HTMLScriptElement>('script[data-locale]').forEach((element) => {
-    const domain = element.dataset.domain!;
-    if (element.hasAttribute('data-default-domain')) {
-      defaultLocaleDomain = domain;
-    }
-    parsedDomains![domain] = JSON.parse(element.textContent ?? '{}') as Record<string, string>;
-  });
-
-  return parsedDomains;
+  return messages;
 }
 
-export function translate(domain: string, message: MessageInput, ...args: unknown[]): string {
-  const domains = initializeLocales();
-  const [key, defaultText] = typeof message === 'string' ? [message, message] : message;
-
-  const targetDomain = domain === '' ? defaultLocaleDomain : domain;
-  const localized = domains[targetDomain]?.[key] ?? defaultText;
-
-  return formatMessage(localized, args);
-}
-
-export function createTranslator(defaultDomain: string) {
-  return (message: MessageInput, ...args: unknown[]) => translate(defaultDomain, message, ...args);
+export function createTranslator(domain: string) {
+  const messages = loadDomain(domain);
+  return (message: MessageInput, ...args: unknown[]): string => {
+    const [key, defaultText] = typeof message === 'string' ? [message, message] : message;
+    return formatMessage(messages[key] ?? defaultText, args);
+  };
 }

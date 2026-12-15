@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { getResourceBase } from '../lib/webview-context';
+  import type { HelpMessage } from '../../types/help';
+  import { getResourceBase } from '../lib/webviewcontext';
 
-  const vscode = acquireVsCodeApi();
-  const logoPath = `${getResourceBase()}/resources/wpilib-generic.svg`;
+  const vscode = acquireVsCodeApi<HelpMessage>();
+  const logoPath = `${getResourceBase()}/wpilib-generic.svg`;
 </script>
 
 <div class="project-container">

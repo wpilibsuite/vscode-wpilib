@@ -1,30 +1,23 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { AvailableDependency, InstalledDependency } from '../../types/dependencyview';
+  import type {
+    AvailableDependency,
+    DependencyViewRequest,
+    DependencyViewResponse,
+    InstalledDependency,
+  } from '../../types/dependencyview';
   import AvailableDependencies from './AvailableDependencies.svelte';
   import InstalledDependencies from './InstalledDependencies.svelte';
   import UrlInstallSection from './UrlInstallSection.svelte';
 
-  const vscode = acquireVsCodeApi();
-
-  type DependencyMessage = {
-    type: string;
-    installed: InstalledDependency[];
-    available: AvailableDependency[];
-  };
+  const vscode = acquireVsCodeApi<DependencyViewRequest>();
 
   let installedDependencies: InstalledDependency[] = $state([]);
   let availableDependencies: AvailableDependency[] = $state([]);
 
-  const onHostMessage = (event: MessageEvent<DependencyMessage>) => {
-    const message = event.data;
-    if (!message || typeof message !== 'object') {
-      return;
-    }
-    if (message.type === 'updateDependencies') {
-      installedDependencies = message.installed;
-      availableDependencies = message.available;
-    }
+  const onHostMessage = ({ data: message }: MessageEvent<DependencyViewResponse>) => {
+    installedDependencies = message.installed;
+    availableDependencies = message.available;
   };
 
   onMount(() => vscode.postMessage({ type: 'loaded' }));
@@ -66,8 +59,7 @@
   {:else}
     <InstalledDependencies
       dependencies={installedDependencies}
-      onUpdate={(index, version) =>
-        vscode.postMessage({ type: 'update', index: index.toString(), version })}
+      onUpdate={(index, version) => vscode.postMessage({ type: 'update', index, version })}
       onUninstall={(index) => vscode.postMessage({ type: 'uninstall', index })}
     />
   {/if}

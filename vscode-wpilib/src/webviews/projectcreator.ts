@@ -5,7 +5,7 @@ import * as vscode from 'vscode';
 import { IExampleTemplateAPI } from '../api';
 import { localize as i18n } from '../locale';
 import { setDesktopEnabled } from '../shared/generator';
-import { extensionContext, promptForProjectOpen } from '../utilities';
+import { promptForProjectOpen } from '../utilities';
 import {
   ProjectBaseData,
   ProjectCreationData,
@@ -15,20 +15,17 @@ import {
 } from './types/projectcreator';
 import { WebViewBase } from './webviewbase';
 
-export class ProjectCreator extends WebViewBase {
-  public static async Create(
-    exampleTemplateApi: IExampleTemplateAPI,
-    resourceRoot: string
-  ): Promise<ProjectCreator> {
-    const te = new ProjectCreator(exampleTemplateApi, resourceRoot);
-    await te.asyncInitialize();
-    return te;
-  }
-
+export class ProjectCreator extends WebViewBase<ProjectCreatorRequest> {
   private exampleTemplateApi: IExampleTemplateAPI;
 
-  private constructor(exampleTemplateApi: IExampleTemplateAPI, resourceRoot: string) {
-    super('wpilibprojectcreator', i18n('projectcreator', 'WPILib Project Creator'), resourceRoot);
+  constructor(exampleTemplateApi: IExampleTemplateAPI, resourceRoot: string) {
+    super(
+      'wpilibprojectcreator',
+      i18n('projectcreator', 'WPILib Project Creator'),
+      resourceRoot,
+      'projectcreator',
+      ['projectcreator']
+    );
     this.exampleTemplateApi = exampleTemplateApi;
 
     this.disposables.push(
@@ -37,32 +34,27 @@ export class ProjectCreator extends WebViewBase {
           enableScripts: true,
           retainContextWhenHidden: true,
         });
-        if (this.webview) {
-          this.webview.webview.onDidReceiveMessage(
-            async (data: ProjectCreatorRequest) => {
-              switch (data.type) {
-                case 'newproject':
-                  await this.handleNewProjectLoc(data.toFolder);
-                  break;
-                case 'language':
-                  await this.handleLanguage(data.projectType);
-                  break;
-                case 'base':
-                  await this.handleBase(data.data);
-                  break;
-                case 'createproject':
-                  await this.createProject(data.data);
-                  break;
-                default:
-                  break;
-              }
-            },
-            undefined,
-            this.disposables
-          );
-        }
       })
     );
+  }
+
+  protected override async onMessage(data: ProjectCreatorRequest) {
+    switch (data.type) {
+      case 'newproject':
+        await this.handleNewProjectLoc(data.toFolder);
+        break;
+      case 'language':
+        await this.handleLanguage(data.projectType);
+        break;
+      case 'base':
+        await this.handleBase(data.data);
+        break;
+      case 'createproject':
+        await this.createProject(data.data);
+        break;
+      default:
+        break;
+    }
   }
 
   private async postMessage(data: ProjectCreatorResponse): Promise<boolean> {
@@ -150,17 +142,5 @@ export class ProjectCreator extends WebViewBase {
       type: 'newproject',
       destination: result[0].fsPath,
     });
-  }
-
-  private async asyncInitialize() {
-    const htmlPath = path.join(
-      extensionContext.extensionPath,
-      'resources',
-      'dist',
-      'projectcreator.html'
-    );
-
-    // Include the 'projectcreator' domain for localization
-    await this.loadWebpage(htmlPath, ['projectcreator']);
   }
 }

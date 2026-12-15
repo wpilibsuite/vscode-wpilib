@@ -22,12 +22,6 @@ export type ProjectBaseData = {
   language: string;
 };
 
-export type ProjectCreatorRequest =
-  | CreateProjectRequest
-  | NewProjectFolderRequest
-  | ProjectLanguagesRequest
-  | BaseProjectsRequest;
-
 export type CreateProjectRequest = {
   type: 'createproject';
   data: ProjectCreationData;
@@ -48,10 +42,11 @@ export type BaseProjectsRequest = {
   data: ProjectBaseData;
 };
 
-export type ProjectCreatorResponse =
-  | NewProjectFolderResponse
-  | ProjectLanguagesResponse
-  | BaseProjectsResponse;
+export type ProjectCreatorRequest =
+  | CreateProjectRequest
+  | NewProjectFolderRequest
+  | ProjectLanguagesRequest
+  | BaseProjectsRequest;
 
 export type NewProjectFolderResponse = {
   type: 'newproject';
@@ -67,3 +62,8 @@ export type BaseProjectsResponse = {
   type: 'base';
   baseOptions: ProjectBaseOption[];
 };
+
+export type ProjectCreatorResponse =
+  | NewProjectFolderResponse
+  | ProjectLanguagesResponse
+  | BaseProjectsResponse;

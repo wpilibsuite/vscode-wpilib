@@ -2,9 +2,9 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { getWebviewHtml } from '../webviews/webviewHtml';
 import { IDisposable } from './shared/interfaces';
 import { IErrorMessage, IPrintMessage } from './shared/message';
-import { loadDistWebviewHtml } from '../webviews/distWebviewHtml';
 
 export function createRioLogWindowView(resourceRoot: string, disposables: IDisposable[]) {
   const webview = vscode.window.createWebviewPanel(
@@ -22,7 +22,10 @@ export function createRioLogWindowView(resourceRoot: string, disposables: IDispo
     }
   );
 
-  webview.webview.html = getHTML(webview.webview, resourceRoot);
+  webview.webview.html = getWebviewHtml(webview.webview, vscode.Uri.file(resourceRoot), 'riolog', [
+    'vscode-elements.css',
+    'riolog.css',
+  ]);
   disposables.push(webview);
   return webview;
 }
@@ -47,18 +50,4 @@ export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): P
     vscode.window.showErrorMessage(`Failed to save RioLog: ${err}`);
     return false;
   }
-}
-
-function getHTML(webview: vscode.Webview, resourceRoot: string): string {
-  return loadDistWebviewHtml(
-    {
-      webview,
-      extensionRoot: vscode.Uri.file(path.join(resourceRoot, '..')),
-      extraCss: [
-        vscode.Uri.file(path.join(resourceRoot, 'media', 'vscode-elements.css')),
-        vscode.Uri.file(path.join(resourceRoot, 'media', 'riolog.css')),
-      ],
-    },
-    'riolog.html'
-  );
 }

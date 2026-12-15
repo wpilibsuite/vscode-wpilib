@@ -7,7 +7,7 @@
 
   let { sourcePath, onSelectSource, onNext }: Props = $props();
 
-  let canProceed = $derived(sourcePath.trim().length > 0);
+  const canProceed = $derived(sourcePath.trim().length > 0);
 </script>
 
 <div class="step-header">

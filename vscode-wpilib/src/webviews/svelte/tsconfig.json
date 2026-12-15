@@ -2,9 +2,11 @@
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
     "outDir": "../../../resources/dist"
   },
-  "include": ["./**/*.ts", "./**/*.svelte", "../types/*.ts"],
+  "include": ["./**/*.ts", "./**/*.svelte"],
   "exclude": [],
   "extends": "../../../tsconfig.json",
   "references": [

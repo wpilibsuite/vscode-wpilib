@@ -1,47 +1,18 @@
 <script lang="ts">
   import ValidationError from '../../components/shared/ValidationError.svelte';
   import { createTranslator } from '../../lib/i18n';
+  import type { ProjectInformation } from '../../lib/ProjectInformation.svelte';
 
   type Props = {
-    projectFolder: string;
-    projectFolderError: string | null;
-    projectName: string;
-    projectNameError: string | null;
-    teamNumber: string;
-    teamNumberError: string | null;
-    newFolder: boolean;
-    desktop: boolean;
+    form: ProjectInformation;
     showDesktop: boolean;
-    showProjectFolderError: boolean;
-    showProjectNameError: boolean;
-    showTeamNumberError: boolean;
-    onTeamNumberChange: (value: string) => void;
     onSelectFolder: () => void;
     onBack: () => void;
     onNext: () => void;
   };
 
-  let {
-    projectFolder,
-    projectFolderError,
-    projectName = $bindable(),
-    projectNameError,
-    teamNumber = $bindable(),
-    teamNumberError,
-    newFolder = $bindable(),
-    desktop = $bindable(),
-    showDesktop,
-    showProjectFolderError,
-    showProjectNameError = $bindable(),
-    showTeamNumberError = $bindable(),
-    onTeamNumberChange,
-    onSelectFolder,
-    onBack,
-    onNext,
-  }: Props = $props();
+  let { form, showDesktop, onSelectFolder, onBack, onNext }: Props = $props();
   const t = createTranslator('projectcreator');
-
-  let canProceed = $derived(!projectFolderError && !projectNameError);
 </script>
 
 <div class="step-header">
@@ -52,12 +23,14 @@
 <div class="project-row">
   <div id="projectfolderdiv" class="project-label"><b>{t('Base Folder')}</b></div>
   <div class="project-field-container">
-    <input id="projectFolder" class="vscode-textfield" type="text" value={projectFolder} readonly />
-    <ValidationError
-      id="projectFolderError"
-      message={projectFolderError ?? undefined}
-      visible={showProjectFolderError && !!projectFolderError}
+    <input
+      id="projectFolder"
+      class="vscode-textfield"
+      type="text"
+      value={form.folder.value}
+      readonly
     />
+    <ValidationError id="projectFolderError" message={form.folder.shownError} />
   </div>
 </div>
 
@@ -74,19 +47,10 @@
       id="projectName"
       class="vscode-textfield"
       type="text"
-      bind:value={
-        () => projectName,
-        (name) => {
-          projectName = name;
-          showProjectNameError = true;
-        }
-      }
+      value={form.name.value}
+      oninput={(event) => form.name.set(event.currentTarget.value)}
     />
-    <ValidationError
-      id="projectNameError"
-      message={projectNameError ?? undefined}
-      visible={showProjectNameError && !!projectNameError}
-    />
+    <ValidationError id="projectNameError" message={form.name.shownError} />
   </div>
 </div>
 
@@ -97,20 +61,16 @@
       id="teamNumber"
       class="vscode-textfield"
       type="number"
-      value={teamNumber}
-      oninput={(event) => onTeamNumberChange(event.currentTarget?.value ?? teamNumber)}
+      value={form.teamNumber.value}
+      oninput={(event) => form.teamNumber.set(event.currentTarget.value)}
     />
-    <ValidationError
-      id="teamNumberError"
-      message={teamNumberError ?? undefined}
-      visible={showTeamNumberError && !!teamNumberError}
-    />
+    <ValidationError id="teamNumberError" message={form.teamNumber.shownError} />
   </div>
 </div>
 
 <div class="project-row">
   <div class="vscode-checkbox">
-    <input id="newFolderCB" type="checkbox" bind:checked={newFolder} />
+    <input id="newFolderCB" type="checkbox" bind:checked={form.newFolder} />
     <label for="newFolderCB">
       <span class="icon">
         <i class="codicon codicon-check icon-checked"></i>
@@ -124,7 +84,7 @@
 {#if showDesktop}
   <div class="project-row">
     <div class="vscode-checkbox">
-      <input id="desktopCB" type="checkbox" bind:checked={desktop} />
+      <input id="desktopCB" type="checkbox" bind:checked={form.desktop} />
       <label for="desktopCB">
         <span class="icon">
           <i class="codicon codicon-check icon-checked"></i>
@@ -144,7 +104,7 @@
     id="next-to-step-4"
     type="button"
     class="vscode-button"
-    disabled={!canProceed}
+    disabled={!form.valid}
     onclick={onNext}
   >
     {t('Next')}

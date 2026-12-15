@@ -1,35 +1,33 @@
 <script lang="ts">
-  import { MessageType } from '../../../riolog/shared/message';
+  import { type IErrorMessage, MessageType } from '../../../riolog/shared/message';
   import AnsiText from './AnsiText.svelte';
-  import type { RioLogEntry } from './types';
+  import type { LogEntry } from './LogEntry.svelte';
 
   type Props = {
-    entry: RioLogEntry;
+    entry: LogEntry;
     showTimestamps: boolean;
-    onToggleExpanded: (id: number) => void;
   };
 
-  let { entry, showTimestamps, onToggleExpanded }: Props = $props();
+  let { entry, showTimestamps }: Props = $props();
 
-  const formatRioLogTimestamp = (tsSeconds: number): string =>
+  const rowClasses = {
+    [MessageType.Error]: 'error-log',
+    [MessageType.Warning]: 'warning-log',
+    [MessageType.Print]: 'print-log',
+  };
+
+  const expansion = $derived(entry.expanded ? 'expanded' : 'collapsed');
+
+  const formatTimestamp = (tsSeconds: number): string =>
     new Date(tsSeconds * 1000).toISOString().slice(11, -1) + ': ';
 
-  const isErrorOrWarning = $derived(entry.message.messageType !== MessageType.Print);
-  const isExpanded = $derived(entry.expanded === true);
-
-  const rowClass = $derived(
-    entry.kind === 'error'
-      ? ['log-entry', 'error-log']
-      : entry.kind === 'warning'
-        ? ['log-entry', 'warning-log']
-        : ['log-entry', 'print-log']
-  );
+  const toggleExpanded = () => (entry.expanded = !entry.expanded);
 </script>
 
 {#snippet message()}
   <div class="log-message">
     {#if showTimestamps}
-      <span class="timestamp">{formatRioLogTimestamp(entry.message.timestamp)}</span>
+      <span class="timestamp">{formatTimestamp(entry.message.timestamp)}</span>
     {/if}
     <span class="message-content">
       <AnsiText lines={entry.lines} />
@@ -37,33 +35,34 @@
   </div>
 {/snippet}
 
-{#if isErrorOrWarning}
+{#if entry.message.messageType !== MessageType.Print}
+  {@const { location, callStack } = entry.message as IErrorMessage}
   <div
-    class={rowClass}
+    class={['log-entry', rowClasses[entry.message.messageType]]}
     role="button"
     tabindex="0"
-    onclick={() => onToggleExpanded(entry.id)}
+    onclick={toggleExpanded}
     onkeydown={(e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        onToggleExpanded(entry.id);
+        toggleExpanded();
       }
     }}
   >
-    <div class={['toggle-button', isExpanded ? 'expanded' : 'collapsed']}></div>
-    <div class={['error-content', isExpanded ? 'expanded' : 'collapsed']}>
+    <div class={['toggle-button', expansion]}></div>
+    <div class={['error-content', expansion]}>
       {@render message()}
 
-      {#if isExpanded}
-        <div class="location-info">
-          {#if 'location' in entry.message && entry.message.location}
-            <div>&nbsp;&nbsp; from: {entry.message.location}</div>
-          {/if}
-        </div>
-        {#if 'callStack' in entry.message && entry.message.callStack}
+      {#if entry.expanded}
+        {#if location}
+          <div class="location-info">
+            <div>&nbsp;&nbsp; from: {location}</div>
+          </div>
+        {/if}
+        {#if callStack}
           <div class="stack-trace">
             <!-- eslint-disable-next-line svelte/require-each-key -->
-            {#each entry.message.callStack.split('\n') as line}
+            {#each callStack.split('\n') as line}
               {#if line.trim() !== ''}
                 <div>&nbsp;&nbsp;&nbsp;&nbsp; at: {line}</div>
               {/if}
@@ -74,7 +73,7 @@
     </div>
   </div>
 {:else}
-  <div class={rowClass}>
+  <div class={['log-entry', rowClasses[entry.message.messageType]]}>
     {@render message()}
   </div>
 {/if}

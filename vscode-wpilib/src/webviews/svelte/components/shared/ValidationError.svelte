@@ -1,33 +1,18 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-
   type Props = {
-    message?: string;
-    visible?: boolean;
-    id?: string;
-    className?: string;
-    children?: Snippet;
+    id: string;
+    message: string | null;
   };
 
-  let {
-    message = undefined,
-    visible = false,
-    id = undefined,
-    className = 'project-error-text',
-    children,
-  }: Props = $props();
+  let { id, message }: Props = $props();
 </script>
 
 <div
   {id}
-  class={className}
+  class="project-error-text"
   aria-live="assertive"
-  aria-hidden={!visible}
-  style:display={visible ? 'block' : 'none'}
+  aria-hidden={message === null}
+  style:display={message === null ? 'none' : 'block'}
 >
-  {#if children}{@render children()}{:else}
-    {#if message}
-      {message}
-    {/if}
-  {/if}
+  {message}
 </div>

@@ -6,15 +6,13 @@ import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
 import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
 import { VendorLibraries } from './vendorlibraries';
 import { isNewerVersion } from './versions';
-import { loadDistWebviewHtml } from './webviews/distWebviewHtml';
-import { AvailableDependency, InstalledDependency } from './webviews/types/dependencyview';
-
-export interface IJSMessage {
-  type: string;
-  version: string;
-  index: string;
-  url?: string;
-}
+import {
+  AvailableDependency,
+  DependencyViewRequest,
+  DependencyViewResponse,
+  InstalledDependency,
+} from './webviews/types/dependencyview';
+import { getWebviewHtml } from './webviews/webviewHtml';
 
 const collator = Intl.Collator('en', { sensitivity: 'base' });
 const sort = (a: { name: string }, b: { name: string }) => collator.compare(a.name, b.name);
@@ -71,13 +69,23 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     this.wp = await this.externalApi.getPreferencesAPI().getFirstOrSelectedWorkspace();
     if (!this.wp) {
       logger.warn('no workspace');
-      webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'no-workspace');
+      webviewView.webview.html = this._getUnavailableHtml(
+        webviewView.webview,
+        'No workspace is open.',
+        'Vendor dependency management is only available inside a workspace folder.',
+        'Open a folder containing a WPILib project.'
+      );
       return;
     }
 
     const prefs = this.externalApi.getPreferencesAPI().getPreferences(this.wp);
     if (prefs.getProjectYear() === 'none' || !prefs.getIsWPILibProject()) {
-      webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'not-wpilib');
+      webviewView.webview.html = this._getUnavailableHtml(
+        webviewView.webview,
+        'This is not a WPILib project.',
+        'Vendor dependency management is only available for WPILib projects.',
+        'To use vendor dependencies, open a WPILib project or create a new one from the WPILib extension.'
+      );
       return;
     }
 
@@ -106,61 +114,58 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       console.log(item.name.concat(' / ', item.version))
     );
 
-    webviewView.webview.html = this._getHtmlForWebview(webviewView.webview, 'ready');
+    webviewView.webview.html = getWebviewHtml(
+      webviewView.webview,
+      vscode.Uri.joinPath(this._extensionUri, 'resources'),
+      'dependencyview',
+      ['vscode-elements.css', 'main.css', 'icons.css']
+    );
 
-    webviewView.webview.onDidReceiveMessage(async (data) => {
-      if (this.isJSMessage(data)) {
-        switch (data.type) {
-          case 'loaded': {
-            await this.updateDependencies();
-            break;
-          }
-          case 'install': {
-            await this.install(data.index);
-            break;
-          }
-          case 'uninstall': {
-            await this.uninstall(data.index);
-            break;
-          }
-          case 'update': {
-            await this.update(data.version, data.index);
-            break;
-          }
-          case 'updateall': {
-            await this.updateall();
-            break;
-          }
-          case 'installFromUrl': {
-            await this.installFromUrl(data.url);
-            break;
-          }
-          case 'blur': {
-            if (this.wp) {
-              if (this.showingInstructions) {
-                this.showingInstructions = false;
-              } else if (this.changed > this.vendorLibraries.getLastBuild()) {
-                await this.externalApi.getBuildTestAPI().buildCode(this.wp, undefined);
-                this.changed = 0;
-              }
+    webviewView.webview.onDidReceiveMessage(async (data: DependencyViewRequest) => {
+      switch (data.type) {
+        case 'loaded': {
+          await this.updateDependencies();
+          break;
+        }
+        case 'install': {
+          await this.install(data.index);
+          break;
+        }
+        case 'uninstall': {
+          await this.uninstall(data.index);
+          break;
+        }
+        case 'update': {
+          await this.update(data.version, data.index);
+          break;
+        }
+        case 'updateall': {
+          await this.updateall();
+          break;
+        }
+        case 'installFromUrl': {
+          await this.installFromUrl(data.url);
+          break;
+        }
+        case 'blur': {
+          if (this.wp) {
+            if (this.showingInstructions) {
+              this.showingInstructions = false;
+            } else if (this.changed > this.vendorLibraries.getLastBuild()) {
+              await this.externalApi.getBuildTestAPI().buildCode(this.wp, undefined);
+              this.changed = 0;
             }
-            break;
           }
-          default: {
-            break;
-          }
+          break;
+        }
+        default: {
+          break;
         }
       }
     });
   }
 
-  private isJSMessage(object: unknown): object is IJSMessage {
-    const maybeJSMessage = object as IJSMessage;
-    return maybeJSMessage && typeof maybeJSMessage.type === 'string';
-  }
-
-  private async update(version: string, indexString: string) {
-    const index = parseInt(indexString, 10);
+  private async update(version: string, index: number) {
     // Make sure we have a workspace
     if (this.wp) {
       // If the version matches the current version then we want to update to latest
@@ -200,17 +205,17 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async install(index: string) {
-    const avail = this.availableDepsList[parseInt(index, 10)];
+  private async install(index: number) {
+    const avail = this.availableDepsList[index];
     if (avail && this.wp) {
       await this.getURLInstallDep(avail);
       await this._refresh(this.wp);
     }
   }
 
-  private async uninstall(index: string) {
+  private async uninstall(index: number) {
     this.sortInstalledDeps();
-    const uninstall = [this.installedDeps[parseInt(index, 10)]];
+    const uninstall = [this.installedDeps[index]];
     if (this.wp) {
       const success = await this.vendorLibraries.uninstallVendorLibraries(uninstall, this.wp);
       if (success) {
@@ -426,11 +431,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   }
 
   public async updateDependencies() {
-    await this._view?.webview.postMessage({
+    const message: DependencyViewResponse = {
       type: 'updateDependencies',
       installed: this.installedList,
       available: this.availableDepsList,
-    });
+    };
+    await this._view?.webview.postMessage(message);
   }
 
   public dispose() {
@@ -608,39 +614,6 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
         jsonDep.version !== undefined &&
         jsonDep.description !== undefined &&
         jsonDep.website !== undefined
-    );
-  }
-
-  private _getHtmlForWebview(webview: vscode.Webview, viewMode: string): string {
-    if (viewMode === 'no-workspace') {
-      return this._getUnavailableHtml(
-        webview,
-        'No workspace is open.',
-        'Vendor dependency management is only available inside a workspace folder.',
-        'Open a folder containing a WPILib project.'
-      );
-    }
-
-    if (viewMode === 'not-wpilib') {
-      return this._getUnavailableHtml(
-        webview,
-        'This is not a WPILib project.',
-        'Vendor dependency management is only available for WPILib projects.',
-        'To use vendor dependencies, open a WPILib project or create a new one from the WPILib extension.'
-      );
-    }
-
-    return loadDistWebviewHtml(
-      {
-        webview,
-        extensionRoot: this._extensionUri,
-        extraCss: [
-          vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'vscode-elements.css'),
-          vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'main.css'),
-          vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'),
-        ],
-      },
-      'dependencyview.html'
     );
   }
 

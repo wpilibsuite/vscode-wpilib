@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ProjectBaseOption } from '../../../types/projectcreator';
+  import type { ProjectBaseOption } from '../../../types/projectcreator';
   import { createTranslator } from '../../lib/i18n';
 
   type Props = {

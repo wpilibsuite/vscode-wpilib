@@ -238,14 +238,6 @@
   color: var(--vscode-button-foreground);
 }
 
-.wizard-step {
-  display: none;
-}
-
-.wizard-step.active {
-  display: block;
-}
-
 .wizard-navigation {
   display: flex;
   justify-content: space-between;

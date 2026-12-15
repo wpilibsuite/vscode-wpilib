@@ -1,6 +1,5 @@
 .vscode/**
 .vscode-test/**
-.rollup.cache/
 node_modules
 .gitignore
 i18n/**/package.i18n.json

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { ReceiveTypes } from '../../../riolog/shared/interfaces';
+  import { type IIPCReceiveMessage, ReceiveTypes } from '../../../riolog/shared/interfaces';
+
   type Props = {
     connected: boolean;
     pausedCount: number;
@@ -8,32 +9,22 @@
     showWarnings: boolean;
     showTimestamps: boolean;
     filterText: string;
-    sendReceiveMessage: (message: unknown, type: ReceiveTypes) => void;
+    send: (message: IIPCReceiveMessage) => void;
     onClear: () => void;
-    onToggleAutoScroll: () => void;
-    onTogglePrints: () => void;
-    onToggleWarnings: () => void;
-    onToggleTimestamps: () => void;
     onSave: () => void;
-    onFilterInput: (value: string) => void;
   };
 
   let {
     connected,
     pausedCount = $bindable(),
-    autoScroll,
-    showPrints,
-    showWarnings,
-    showTimestamps,
-    filterText,
-    sendReceiveMessage,
+    autoScroll = $bindable(),
+    showPrints = $bindable(),
+    showWarnings = $bindable(),
+    showTimestamps = $bindable(),
+    filterText = $bindable(),
+    send,
     onClear,
-    onToggleAutoScroll,
-    onTogglePrints,
-    onToggleWarnings,
-    onToggleTimestamps,
     onSave,
-    onFilterInput,
   }: Props = $props();
 
   let appliedFlash = $state(false);
@@ -52,7 +43,7 @@
       }, 1000);
       return;
     }
-    sendReceiveMessage(num, ReceiveTypes.ChangeNumber);
+    send({ type: ReceiveTypes.ChangeNumber, message: num });
     appliedFlash = true;
     setTimeout(() => {
       appliedFlash = false;
@@ -61,7 +52,7 @@
 
   const toggleDiscard = () => {
     discard = !discard;
-    sendReceiveMessage(discard, ReceiveTypes.Discard);
+    send({ type: ReceiveTypes.Discard, message: discard });
   };
 
   const togglePause = () => {
@@ -70,17 +61,12 @@
     if (!paused) {
       pausedCount = 0;
     }
-    sendReceiveMessage(paused, ReceiveTypes.Pause);
+    send({ type: ReceiveTypes.Pause, message: paused });
   };
 
   const toggleReconnect = () => {
     autoReconnect = !autoReconnect;
-    sendReceiveMessage(autoReconnect, ReceiveTypes.Reconnect);
-  };
-
-  const onTeamInput = (event: Event) => {
-    teamNumber = (event.currentTarget as HTMLInputElement).value;
-    inputError = false;
+    send({ type: ReceiveTypes.Reconnect, message: autoReconnect });
   };
 </script>
 
@@ -103,7 +89,10 @@
       max="99999"
       placeholder="Team #"
       value={teamNumber}
-      oninput={onTeamInput}
+      oninput={(event) => {
+        teamNumber = event.currentTarget.value;
+        inputError = false;
+      }}
     />
     <button
       id="team-number-button"
@@ -121,8 +110,7 @@
       class="vscode-textfield"
       type="text"
       placeholder="Search logs..."
-      value={filterText}
-      oninput={(e) => onFilterInput(e.currentTarget.value)}
+      bind:value={filterText}
     />
   </div>
 
@@ -155,7 +143,7 @@
       <button
         id="autoscroll-button"
         class={['vscode-button', !autoScroll && 'active']}
-        onclick={onToggleAutoScroll}
+        onclick={() => (autoScroll = !autoScroll)}
         title="Toggle automatic scrolling"
       >
         {autoScroll ? 'Auto-Scroll: On' : 'Auto-Scroll: Off'}
@@ -166,7 +154,7 @@
       <button
         id="prints-button"
         class={['vscode-button', !showPrints && 'active']}
-        onclick={onTogglePrints}
+        onclick={() => (showPrints = !showPrints)}
         title="Toggle print messages"
       >
         {showPrints ? 'Hide Prints' : 'Show Prints'}
@@ -174,7 +162,7 @@
       <button
         id="warnings-button"
         class={['vscode-button', !showWarnings && 'active']}
-        onclick={onToggleWarnings}
+        onclick={() => (showWarnings = !showWarnings)}
         title="Toggle warning messages"
       >
         {showWarnings ? 'Hide Warnings' : 'Show Warnings'}
@@ -182,7 +170,7 @@
       <button
         id="timestamps-button"
         class={['vscode-button', !showTimestamps && 'active']}
-        onclick={onToggleTimestamps}
+        onclick={() => (showTimestamps = !showTimestamps)}
         title="Toggle timestamps"
       >
         {showTimestamps ? 'Hide Timestamps' : 'Show Timestamps'}

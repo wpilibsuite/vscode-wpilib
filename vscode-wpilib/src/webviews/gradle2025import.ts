@@ -18,17 +18,11 @@ import {
 } from './types/gradle2025import';
 import { WebViewBase } from './webviewbase';
 
-export class Gradle2025Import extends WebViewBase {
-  public static async Create(resourceRoot: string): Promise<Gradle2025Import> {
-    const cimport = new Gradle2025Import(resourceRoot);
-    await cimport.asyncInitialize();
-    return cimport;
-  }
-
+export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
   private onLoad?: () => Promise<void>;
 
-  private constructor(resourceRoot: string) {
-    super('wpilibgradle2025import', 'WPILib Gradle 2025 Import', resourceRoot);
+  constructor(resourceRoot: string) {
+    super('wpilibgradle2025import', 'WPILib Gradle 2025 Import', resourceRoot, 'gradle2025import');
 
     this.disposables.push(
       vscode.commands.registerCommand('wpilibcore.importGradle2025Project', () => {
@@ -48,35 +42,31 @@ export class Gradle2025Import extends WebViewBase {
       enableScripts: true,
       retainContextWhenHidden: true,
     });
-    if (this.webview) {
-      this.webview.webview.onDidReceiveMessage(
-        async (data: Gradle2025Request) => {
-          switch (data.type) {
-            case 'loaded':
-              const copy = this.onLoad;
-              this.onLoad = undefined;
-              if (copy) {
-                await copy();
-              }
-              break;
-            case 'gradle2025':
-              await this.handleGradle2025Button();
-              break;
-            case 'newproject':
-              await this.handleNewProjectLoc();
-              break;
-            case 'importproject':
-              if (data.data) {
-                await this.handleImport(data.data);
-              }
-              break;
-            default:
-              break;
-          }
-        },
-        undefined,
-        this.disposables
-      );
+  }
+
+  protected override async onMessage(data: Gradle2025Request) {
+    switch (data.type) {
+      case 'loaded': {
+        const copy = this.onLoad;
+        this.onLoad = undefined;
+        if (copy) {
+          await copy();
+        }
+        break;
+      }
+      case 'gradle2025':
+        await this.handleGradle2025Button();
+        break;
+      case 'newproject':
+        await this.handleNewProjectLoc();
+        break;
+      case 'importproject':
+        if (data.data) {
+          await this.handleImport(data.data);
+        }
+        break;
+      default:
+        break;
     }
   }
 
@@ -348,11 +338,5 @@ export class Gradle2025Import extends WebViewBase {
     await ImportUpdate(toFolder, replacementFile);
 
     await promptForProjectOpen(vscode.Uri.file(toFolder));
-  }
-
-  private async asyncInitialize() {
-    await this.loadWebpage(
-      path.join(extensionContext.extensionPath, 'resources', 'dist', 'gradle2025import.html')
-    );
   }
 }

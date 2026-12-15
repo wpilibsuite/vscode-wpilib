@@ -1,18 +1,19 @@
+<script lang="ts" module>
+  export type HardwareOption = 'none' | 'romi' | 'xrp';
+</script>
+
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { Gradle2025ImportData, Gradle2025Response } from '../../types/gradle2025import';
+  import type { Gradle2025Request, Gradle2025Response } from '../../types/gradle2025import';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
-  import WizardStep from '../components/shared/WizardStep.svelte';
-  import { getResourceBase } from '../lib/webview-context';
+  import { ProjectInformation } from '../lib/ProjectInformation.svelte';
+  import { getResourceBase } from '../lib/webviewcontext';
   import Step1SelectSource from './steps/Step1SelectSource.svelte';
   import Step2Configure from './steps/Step2Configure.svelte';
   import Step3Review from './steps/Step3Review.svelte';
 
-  const vscode = acquireVsCodeApi();
-  const logoPath = `${getResourceBase()}/resources/wpilib-generic.svg`;
-
-  type WizardStepNumber = 1 | 2 | 3;
-  type HardwareOption = 'none' | 'romi' | 'xrp';
+  const vscode = acquireVsCodeApi<Gradle2025Request>();
+  const logoPath = `${getResourceBase()}/wpilib-generic.svg`;
 
   const steps = [
     { step: 1, label: 'Select Source' },
@@ -20,111 +21,39 @@
     { step: 3, label: 'Review & Import' },
   ];
 
-  let currentStep: WizardStepNumber = $state(1);
+  let currentStep: 1 | 2 | 3 = $state(1);
   let sourcePath = $state('');
-  let projectFolder = $state('');
-  let projectName = $state('');
-  let teamNumber = $state('');
-  let newFolder = $state(true);
-  let desktop = $state(false);
   let hardware: HardwareOption = $state('none');
+  const form = new ProjectInformation();
 
-  let showProjectFolderError = $state(false);
-  let showProjectNameError = $state(false);
-  let showTeamNumberError = $state(false);
+  const importProject = () =>
+    vscode.postMessage({
+      type: 'importproject',
+      data: {
+        desktop: form.desktop,
+        romi: hardware === 'romi',
+        xrp: hardware === 'xrp',
+        fromProps: sourcePath,
+        newFolder: form.newFolder,
+        projectName: form.name.value,
+        teamNumber: form.teamNumber.value,
+        toFolder: form.folder.value,
+      },
+    });
 
-  const validateProjectName = (value: string): string | null => {
-    if (value.trim() === '') {
-      return 'Project name is required';
-    }
-    return null;
-  };
-
-  const validateProjectFolder = (value: string): string | null => {
-    const trimmed = value.trim();
-    if (trimmed === '') {
-      return 'Base folder is required';
-    }
-    if (trimmed.includes('OneDrive')) {
-      return "Invalid Base Folder - Folder can't be in OneDrive";
-    }
-    return null;
-  };
-
-  const validateTeamNumber = (value: string): string | null => {
-    const trimmed = value.trim();
-    if (trimmed === '') {
-      return null;
-    }
-    if (!/^\d+$/.test(trimmed)) {
-      return 'Invalid Team Number';
-    }
-    const numeric = Number.parseInt(trimmed, 10);
-    if (Number.isNaN(numeric) || numeric < 1 || numeric > 25599) {
-      return 'Invalid Team Number';
-    }
-    return null;
-  };
-
-  const goToStep = (step: WizardStepNumber) => (currentStep = step);
-
-  const selectSourceProject = () => vscode.postMessage({ type: 'gradle2025' });
-
-  const selectDestinationFolder = () => vscode.postMessage({ type: 'newproject' });
-
-  const submitImport = () => {
-    showProjectFolderError = true;
-    showProjectNameError = true;
-    showTeamNumberError = true;
-
-    if (projectFolderError || projectNameError || teamNumberError) {
-      goToStep(2);
-      return;
-    }
-
-    const payload: Gradle2025ImportData = {
-      desktop,
-      romi: hardware === 'romi',
-      xrp: hardware === 'xrp',
-      fromProps: sourcePath,
-      newFolder,
-      projectName,
-      teamNumber,
-      toFolder: projectFolder,
-    };
-    vscode.postMessage({ type: 'importproject', data: payload });
-  };
-
-  const destinationPath = $derived(
-    newFolder && projectName ? `${projectFolder}/${projectName}` : projectFolder
-  );
-
-  const projectFolderError = $derived(validateProjectFolder(projectFolder));
-  const projectNameError = $derived(validateProjectName(projectName));
-  const teamNumberError = $derived(validateTeamNumber(teamNumber));
-
-  const onHostMessage = (event: MessageEvent<Gradle2025Response>) => {
-    const message = event.data;
-    if (!message || typeof message !== 'object') {
-      return;
-    }
+  const onHostMessage = ({ data: message }: MessageEvent<Gradle2025Response>) => {
     switch (message.type) {
       case 'gradle2025':
         sourcePath = message.data;
         break;
       case 'projectname':
-        projectName = message.data;
-        showProjectNameError = true;
+        form.name.set(message.data);
         break;
       case 'newproject':
-        projectFolder = message.data;
-        showProjectFolderError = true;
+        form.folder.set(message.data);
         break;
       case 'teamnumber':
-        teamNumber = message.data;
-        showTeamNumberError = true;
-        break;
-      default:
+        form.teamNumber.set(message.data);
         break;
     }
   };
@@ -141,53 +70,27 @@
 
   <WizardProgress {steps} {currentStep} />
 
-  <WizardStep active={currentStep === 1} step={1}>
+  {#if currentStep === 1}
     <Step1SelectSource
       {sourcePath}
-      onSelectSource={selectSourceProject}
-      onNext={() => goToStep(2)}
+      onSelectSource={() => vscode.postMessage({ type: 'gradle2025' })}
+      onNext={() => (currentStep = 2)}
     />
-  </WizardStep>
-
-  <WizardStep active={currentStep === 2} step={2}>
+  {:else if currentStep === 2}
     <Step2Configure
-      {projectFolder}
-      bind:projectName
-      {teamNumber}
-      bind:newFolder
-      bind:desktop
-      {projectFolderError}
-      {projectNameError}
-      {teamNumberError}
-      {hardware}
-      {showProjectFolderError}
-      bind:showProjectNameError
-      {showTeamNumberError}
-      onSelectFolder={selectDestinationFolder}
-      onTeamNumberChange={(value) => {
-        teamNumber = value;
-        showTeamNumberError = true;
-      }}
-      onHardwareChange={(value) => (hardware = value)}
-      onBack={() => goToStep(1)}
-      onNext={() => {
-        showProjectFolderError = true;
-        showProjectNameError = true;
-        showTeamNumberError = true;
-        if (!projectFolderError && !projectNameError && !teamNumberError) {
-          goToStep(3);
-        }
-      }}
+      {form}
+      bind:hardware
+      onSelectFolder={() => vscode.postMessage({ type: 'newproject' })}
+      onBack={() => (currentStep = 1)}
+      onNext={() => (currentStep = 3)}
     />
-  </WizardStep>
-
-  <WizardStep active={currentStep === 3} step={3}>
+  {:else}
     <Step3Review
       {sourcePath}
-      {destinationPath}
-      {teamNumber}
-      onBack={() => goToStep(2)}
-      onImport={submitImport}
+      destinationPath={form.destination}
+      teamNumber={form.teamNumber.value}
+      onBack={() => (currentStep = 2)}
+      onImport={importProject}
     />
-  </WizardStep>
+  {/if}
 </div>

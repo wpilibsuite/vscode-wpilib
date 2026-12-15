@@ -13,3 +13,15 @@ export type AvailableDependency = {
   website: string;
   instructions?: string;
 };
+
+export type DependencyViewRequest =
+  | { type: 'loaded' | 'updateall' | 'blur' }
+  | { type: 'install' | 'uninstall'; index: number }
+  | { type: 'update'; index: number; version: string }
+  | { type: 'installFromUrl'; url: string };
+
+export type DependencyViewResponse = {
+  type: 'updateDependencies';
+  installed: InstalledDependency[];
+  available: AvailableDependency[];
+};
