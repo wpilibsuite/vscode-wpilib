@@ -435,7 +435,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   try {
     // Create the help window provider
-    help = await Help.Create(extensionResourceLocation);
+    help = new Help(extensionResourceLocation);
     context.subscriptions.push(help);
   } catch (err) {
     logger.error('error creating help window provider', err);
@@ -446,7 +446,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   try {
     // Create the gradle 2025 import provider
-    gradle2025import = await Gradle2025Import.Create(extensionResourceLocation);
+    gradle2025import = new Gradle2025Import(extensionResourceLocation);
     context.subscriptions.push(gradle2025import);
   } catch (err) {
     logger.error('error creating gradle 2025 importer', err);
@@ -455,7 +455,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   try {
     // Create the new project creator provider
-    const projectcreator = await ProjectCreator.Create(
+    const projectcreator = new ProjectCreator(
       externalApi.getExampleTemplateAPI(),
       extensionResourceLocation
     );
