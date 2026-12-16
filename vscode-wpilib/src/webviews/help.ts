@@ -1,18 +1,11 @@
 'use strict';
-import * as path from 'path';
 import * as vscode from 'vscode';
-import { extensionContext } from '../utilities';
+import { HelpMessage } from './types/help';
 import { WebViewBase } from './webviewbase';
 
-export class Help extends WebViewBase {
-  public static async Create(resourceRoot: string): Promise<Help> {
-    const help = new Help(resourceRoot);
-    await help.asyncInitialize();
-    return help;
-  }
-
-  private constructor(resourceRoot: string) {
-    super('wpilibhelp', 'WPILib Help', resourceRoot);
+export class Help extends WebViewBase<HelpMessage> {
+  constructor(resourceRoot: string) {
+    super('wpilibhelp', 'WPILib Help', resourceRoot, 'help');
 
     this.disposables.push(
       vscode.commands.registerCommand('wpilibcore.help', () => {
@@ -23,32 +16,19 @@ export class Help extends WebViewBase {
 
   public displayHelp() {
     this.displayWebView(vscode.ViewColumn.Active, true);
-
-    // Set up message handler for button clicks if webview exists
-    if (this.webview) {
-      this.webview.webview.onDidReceiveMessage(
-        (message) => {
-          switch (message.command) {
-            case 'openCommandPalette':
-              vscode.commands.executeCommand('workbench.action.quickOpen', '>WPILib ');
-              break;
-            case 'openDocumentation':
-              vscode.commands.executeCommand(
-                'vscode.open',
-                vscode.Uri.parse('https://docs.wpilib.org/en/latest')
-              );
-              break;
-          }
-        },
-        undefined,
-        this.disposables
-      );
-    }
   }
 
-  private async asyncInitialize() {
-    await this.loadWebpage(
-      path.join(extensionContext.extensionPath, 'resources', 'webviews', 'help.html')
-    );
+  protected onMessage(message: HelpMessage) {
+    switch (message.command) {
+      case 'openCommandPalette':
+        vscode.commands.executeCommand('workbench.action.quickOpen', '>WPILib ');
+        break;
+      case 'openDocumentation':
+        vscode.commands.executeCommand(
+          'vscode.open',
+          vscode.Uri.parse('https://docs.wpilib.org/en/latest')
+        );
+        break;
+    }
   }
 }

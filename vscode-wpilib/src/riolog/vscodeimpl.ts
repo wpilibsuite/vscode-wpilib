@@ -2,6 +2,7 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { getWebviewHtml } from '../webviews/webviewHtml';
 import { IDisposable } from './shared/interfaces';
 import { IErrorMessage, IPrintMessage } from './shared/message';
 
@@ -14,40 +15,19 @@ export function createRioLogWindowView(resourceRoot: string, disposables: IDispo
       enableCommandUris: true,
       enableScripts: true,
       retainContextWhenHidden: true,
+      localResourceRoots: [
+        vscode.Uri.file(path.join(resourceRoot, 'media')),
+        vscode.Uri.file(path.join(resourceRoot, 'dist')),
+      ],
     }
   );
 
-  webview.webview.html = getHTML(webview.webview, resourceRoot);
+  webview.webview.html = getWebviewHtml(webview.webview, vscode.Uri.file(resourceRoot), 'riolog', [
+    'vscode-elements.css',
+    'riolog.css',
+  ]);
   disposables.push(webview);
-
-  // Send theme colors when created
-  sendThemeColors(webview);
-
-  // Listen for theme changes and update colors
-  vscode.window.onDidChangeActiveColorTheme(
-    () => {
-      sendThemeColors(webview);
-    },
-    null,
-    disposables
-  );
   return webview;
-}
-
-function sendThemeColors(webview: vscode.WebviewPanel) {
-  // Extract key colors from the current theme
-  const colors = {
-    // These don't have direct VSCode equivalents, so we use custom colors
-    success: '#4caf50',
-    warning: '#ff9800',
-    error: '#f44336',
-    info: '#2196f3',
-  };
-
-  webview.webview.postMessage({
-    type: 'themeColors',
-    message: colors,
-  });
 }
 
 export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): Promise<boolean> {
@@ -70,41 +50,4 @@ export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): P
     vscode.window.showErrorMessage(`Failed to save RioLog: ${err}`);
     return false;
   }
-}
-
-function getHTML(webview: vscode.Webview, resourceRoot: string): string {
-  // Get paths to script and CSS
-  const scriptPath = vscode.Uri.file(
-    path.join(resourceRoot, '..', 'resources', 'dist', 'riologpage.js')
-  );
-  const elementsCssPath = vscode.Uri.file(
-    path.join(resourceRoot, '..', 'resources', 'media', 'vscode-elements.css')
-  );
-  const rioLogCssPath = vscode.Uri.file(
-    path.join(resourceRoot, '..', 'resources', 'media', 'riolog.css')
-  );
-
-  // Convert to webview URIs
-  const scriptUri = webview.asWebviewUri(scriptPath);
-  const elementsCssUri = webview.asWebviewUri(elementsCssPath);
-  const rioLogCssUri = webview.asWebviewUri(rioLogCssPath);
-
-  return `<!doctype html>
-          <html>
-            <head>
-              <link rel="stylesheet" href="${elementsCssUri}" />
-              <link rel="stylesheet" href="${rioLogCssUri}" />
-              <title>WPILib RioLog</title>
-            </head>
-
-            <body>
-              <div id="mainDiv"></div>
-              <script>
-                window.addEventListener('error', (event) => {
-                  console.error('Error in RioLog script:', event.error);
-                });
-              </script>
-              <script src="${scriptUri}"></script>
-            </body>
-          </html>`;
 }

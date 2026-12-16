@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "outDir": "../../out"
+  },
+  "include": ["./*.ts"],
+  "exclude": [],
+  "extends": "../../tsconfig.json",
+  "references": [
+    {
+      "path": "../../tsconfig.json"
+    }
+  ]
+}
