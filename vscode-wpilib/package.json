@@ -414,6 +414,7 @@
     "scripts": {
         "vscode:prepublish": "npm run build",
         "clean": "gulp clean",
+        "format": "prettier -w .",
         "lint": "eslint .",
         "svelte-check": "svelte-check --tsconfig src/webviews/svelte/tsconfig.json",
         "typecheck": "tsc --noEmit -p . && npm run svelte-check",
@@ -421,9 +422,7 @@
         "build:dev": "gulp build && rolldown -c rolldown.config.mjs --environment NODE_ENV:development",
         "build:test": "gulp build && tsc --build src/test --clean && tsc --build src/test",
         "watch": "rolldown -c rolldown.config.mjs -w --environment NODE_ENV:development",
-        "test": "gulp build && tsc --build src/test --clean && tsc --build src/test && vscode-test",
-        "gulp": "gulp",
-        "updateActivation": "gulp update-activation",
+        "test": "npm run build:test && vscode-test",
         "vscePackage": "vsce package --no-dependencies"
     },
     "devDependencies": {
