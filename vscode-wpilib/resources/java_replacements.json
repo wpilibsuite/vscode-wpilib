@@ -465,6 +465,7 @@
       { "from": "teleopExit\\(\\)", "to": "teleopEnd()" },
       { "from": "utilityInit\\(\\)", "to": "utilityStart()" },
       { "from": "utilityExit\\(\\)", "to": "utilityEnd()" },
+      { "from": "simulationInit\\(\\)", "to": "simulationStart()" },
       { "from": "org.wpilib.hardware.motor.", "to": "org.wpilib.drivers.motor." },
       {
         "from": "org.wpilib.drivers.motor.MotorController",
@@ -652,6 +653,14 @@
         "from": "Timer.getFPGATimestamp\\(\\)",
         "to": "Timer.getMonotonicTimestamp()"
       },
+      {
+        "from": "RobotController.getMeasureInputVoltage\\(\\)",
+        "to": "RobotController.getMeasureBatteryVoltage()"
+      },
+      {
+        "from": "RobotController.getInputVoltage\\(\\)",
+        "to": "RobotController.getBatteryVoltage()"
+      },
       { "from": "org.wpilib.driverstation.Alert", "to": "org.wpilib.util.Alert" },
       { "from": "org.wpilib.driverstation.Alert.Level", "to": "org.wpilib.util.Alert.Level" },
       { "from": "SmartDashboard.putNumber", "to": "Telemetry.log" },
@@ -759,7 +768,9 @@
       },
       { "from": "Models.flywheelFromSysId", "to": "Models.angularVelocityFromSysId" },
       { "from": "Models.singleJointedArmFromSysId", "to": "Models.angularPositionFromSysId" },
-      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" }
+      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" },
+      { "from": "org.wpilib.simulation.RoboRioSim", "to": "org.wpilib.simulation.SystemcoreSim" },
+      { "from": "RoboRioSim", "to": "SystemcoreSim" }
     ]
   }
 ]
