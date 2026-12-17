@@ -67,7 +67,7 @@
         "from": "edu.wpi.first.math.MathSharedStore",
         "to": "org.wpilib.math.util.MathSharedStore"
       },
-      { "from": "edu.wpi.first.math.Pair", "to": "org.wpilib.math.util.Pair" },
+      { "from": "edu.wpi.first.math.Pair", "to": "org.wpilib.util.Pair" },
       { "from": "edu.wpi.first.math.Num", "to": "org.wpilib.math.util.Num" },
       { "from": "edu.wpi.first.math.Nat", "to": "org.wpilib.math.util.Nat" },
       {
@@ -311,7 +311,7 @@
         "to": "org.wpilib.framework.IterativeRobotBase"
       },
       { "from": "edu.wpi.first.wpilibj.RobotBase", "to": "org.wpilib.framework.RobotBase" },
-      { "from": "edu.wpi.first.wpilibj.RobotState", "to": "org.wpilib.framework.RobotState" },
+      { "from": "edu.wpi.first.wpilibj.RobotState", "to": "org.wpilib.driverstation.RobotState" },
       { "from": "edu.wpi.first.wpilibj.TimedRobot", "to": "org.wpilib.framework.TimedRobot" },
       {
         "from": "edu.wpi.first.wpilibj.TimesliceRobot",
@@ -465,7 +465,20 @@
       { "from": "teleopExit\\(\\)", "to": "teleopEnd()" },
       { "from": "utilityInit\\(\\)", "to": "utilityStart()" },
       { "from": "utilityExit\\(\\)", "to": "utilityEnd()" },
+      { "from": "simulationInit\\(\\)", "to": "simulationStart()" },
       { "from": "org.wpilib.hardware.motor.", "to": "org.wpilib.drivers.motor." },
+      {
+        "from": "org.wpilib.drivers.motor.MotorController",
+        "to": "org.wpilib.hardware.motor.MotorController"
+      },
+      {
+        "from": "org.wpilib.drivers.motor.MotorSafety",
+        "to": "org.wpilib.hardware.motor.MotorSafety"
+      },
+      {
+        "from": "org.wpilib.drivers.motor.PWMMotorController",
+        "to": "org.wpilib.hardware.motor.PWMMotorController"
+      },
       {
         "from": "org.wpilib.math.kinematics.ChassisSpeeds",
         "to": "org.wpilib.math.kinematics.ChassisVelocities"
@@ -640,6 +653,14 @@
         "from": "Timer.getFPGATimestamp\\(\\)",
         "to": "Timer.getMonotonicTimestamp()"
       },
+      {
+        "from": "RobotController.getMeasureInputVoltage\\(\\)",
+        "to": "RobotController.getMeasureBatteryVoltage()"
+      },
+      {
+        "from": "RobotController.getInputVoltage\\(\\)",
+        "to": "RobotController.getBatteryVoltage()"
+      },
       { "from": "org.wpilib.driverstation.Alert", "to": "org.wpilib.util.Alert" },
       { "from": "org.wpilib.driverstation.Alert.Level", "to": "org.wpilib.util.Alert.Level" },
       { "from": "SmartDashboard.putNumber", "to": "Telemetry.log" },
@@ -747,7 +768,9 @@
       },
       { "from": "Models.flywheelFromSysId", "to": "Models.angularVelocityFromSysId" },
       { "from": "Models.singleJointedArmFromSysId", "to": "Models.angularPositionFromSysId" },
-      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" }
+      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" },
+      { "from": "org.wpilib.simulation.RoboRioSim", "to": "org.wpilib.simulation.SystemcoreSim" },
+      { "from": "RoboRioSim", "to": "SystemcoreSim" }
     ]
   }
 ]
