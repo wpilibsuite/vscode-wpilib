@@ -1,6 +1,6 @@
 plugins {
     id 'org.wpilib.WPILibRepositoriesPlugin' version '2027.0.0'
-    id 'org.wpilib.WPILibVersioningPlugin' version '2027.1.0'
+    id 'org.wpilib.WPILibVersioningPlugin' version '2027.2.0'
     id "de.undercouch.download" version "5.6.0"
     id "base"
 }
@@ -11,6 +11,7 @@ if (project.hasProperty('buildServer')) {
 
 ext.addedRelease = false
 wpilibVersioning.useAllTags = true
+wpilibVersioning.useLegacyVersionFormat = true
 
 def azureRelease = System.getenv('GITHUB_REF')
 if (azureRelease != null) {
