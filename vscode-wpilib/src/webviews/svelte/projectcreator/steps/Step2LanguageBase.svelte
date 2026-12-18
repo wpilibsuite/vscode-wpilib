@@ -192,14 +192,16 @@
     </div>
     <div id="example-tags" class="example-tags">
       {#each availableTags as tag (tag)}
+        {@const count = tagCount(tag)}
+        {@const isSelected = selectedTags.includes(tag)}
         <button
           type="button"
-          class={['example-tag-chip', selectedTags.includes(tag) && 'active']}
-          aria-pressed={selectedTags.includes(tag)}
+          class={['example-tag-chip', count > 0 ? 'available' : 'empty', isSelected && 'active']}
+          aria-pressed={isSelected}
           onclick={() => toggleTag(tag)}
         >
           <span class="example-tag-label" title={tag}>{tag}</span>
-          <span class="example-tag-count">{tagCount(tag)}</span>
+          <span class="example-tag-count">{count}</span>
         </button>
       {/each}
     </div>

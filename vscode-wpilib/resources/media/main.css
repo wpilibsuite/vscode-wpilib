@@ -477,8 +477,16 @@
   margin-left: auto;
 }
 
+.example-tag-chip.available {
+  border: 2px solid var(--vscode-focusBorder);
+}
+
+.example-tag-chip.empty {
+  border: 1px solid var(--vscode-descriptionForeground);
+}
+
 .example-tag-chip.active {
-  border-color: var(--vscode-focusBorder);
+  border: 2px solid var(--vscode-focusBorder);
   background: var(--vscode-button-background);
   color: var(--vscode-button-foreground);
 }
