@@ -160,12 +160,4 @@ suite('Project Version Scheme Tests', () => {
       assert.strictEqual(isNewerProjectVersion(newer, older), expected);
     });
   });
-
-  test('Accepts already parsed versions', () => {
-    const current = parseProjectVersion('2027.1-2.0');
-    const project = parseProjectVersion('2027.1-1.5');
-    assert.ok(current);
-    assert.ok(project);
-    assert.strictEqual(isNewerProjectVersion(current, project), true);
-  });
 });

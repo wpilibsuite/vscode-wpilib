@@ -141,12 +141,9 @@ export function stripProjectVersionNonBreaking(version: string): string {
  * (year, imageBreaking, WPILibBreaking). Changes to WPILibNonBreaking are
  * ignored, as are unparseable versions.
  */
-export function isNewerProjectVersion(
-  version1: ProjectVersion | string,
-  version2: ProjectVersion | string
-): boolean {
-  const parsed1 = typeof version1 === 'string' ? parseProjectVersion(version1) : version1;
-  const parsed2 = typeof version2 === 'string' ? parseProjectVersion(version2) : version2;
+export function isNewerProjectVersion(version1: string, version2: string): boolean {
+  const parsed1 = parseProjectVersion(version1);
+  const parsed2 = parseProjectVersion(version2);
   if (!parsed1 || !parsed2) {
     return false;
   }
