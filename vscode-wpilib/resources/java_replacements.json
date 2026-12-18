@@ -770,7 +770,21 @@
       { "from": "Models.singleJointedArmFromSysId", "to": "Models.angularPositionFromSysId" },
       { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" },
       { "from": "org.wpilib.simulation.RoboRioSim", "to": "org.wpilib.simulation.SystemcoreSim" },
-      { "from": "RoboRioSim", "to": "SystemcoreSim" }
+      { "from": "RoboRioSim", "to": "SystemcoreSim" },
+      {
+        "from": "org.wpilib.hardware.rotation.Encoder",
+        "to": "org.wpilib.hardware.rotation.QuadratureEncoder"
+      },
+      {
+        "from": "org.wpilib.simulation.EncoderSim",
+        "to": "org.wpilib.simulation.QuadratureEncoderSim"
+      },
+      { "from": "\\bEncoderSim\\b", "to": "QuadratureEncoderSim" },
+      { "from": "\\bEncoder\\b", "to": "QuadratureEncoder" },
+      {
+        "from": "org.wpilib.hardware.rotation.DutyCycle",
+        "to": "org.wpilib.hardware.discrete.DutyCycle"
+      }
     ]
   }
 ]
