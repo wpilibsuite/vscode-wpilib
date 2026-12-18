@@ -141,20 +141,30 @@ export async function setupVendorDeps(
     const vendorDir = path.join(toFolder, 'vendordeps');
     await mkdir(vendorDir, { recursive: true });
 
-    // Add extra vendordeps
+    // Add extra vendordeps.
     for (const vendordep of vendordeps) {
-      if (vendordep === 'romi') {
-        await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.ROMI, vendorDir);
-      } else if (vendordep === 'xrp') {
-        await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.XRP, vendorDir);
-      } else if (vendordep === 'commandsv2') {
-        await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.COMMANDSV2, vendorDir);
-      } else if (vendordep === 'commandsv3') {
-        await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.COMMANDSV3, vendorDir);
-      } else if (vendordep === 'aprilTag') {
-        await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.APRILTAG, vendorDir);
-      } else if (vendordep === 'cameraServer') {
-        await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.CAMERASERVER, vendorDir);
+      switch (vendordep.toLowerCase()) {
+        case 'romi':
+          await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.ROMI, vendorDir);
+          break;
+        case 'xrp':
+          await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.XRP, vendorDir);
+          break;
+        case 'commandsv2':
+          await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.COMMANDSV2, vendorDir);
+          break;
+        case 'commandsv3':
+          await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.COMMANDSV3, vendorDir);
+          break;
+        case 'apriltag':
+          await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.APRILTAG, vendorDir);
+          break;
+        case 'cameraserver':
+          await pathUtils.copyVendorDep(resourcesFolder, VendorDepFiles.CAMERASERVER, vendorDir);
+          break;
+        default:
+          logger.warn(`Unknown vendordep: ${vendordep}`);
+          break;
       }
     }
 
