@@ -95,11 +95,10 @@ export function isNewerVersion(version1: IVersion | string, version2: IVersion |
 
 /**
  * A WPILib version using the scheme:
- * <year>.<imageBreaking>-<WPILibBreaking>.<WPILibNonBreaking>
+ * <year>.<imageBreaking>-<WPILibBreaking>[.<WPILibNonBreaking>][-alpha|-beta|-rc]
  *
- * The first three fields are compared like semver major/minor/patch. The
- * WPILibNonBreaking field is kept for reporting, but is intentionally not
- * used when deciding whether a project needs to be imported.
+ * The first three fields determine whether a project needs to be imported.
+ * The full version is kept for reporting.
  */
 export type ProjectVersion = {
   year: number;
@@ -112,7 +111,10 @@ export type ProjectVersion = {
 /** Parses a version in the WPILib project version scheme. */
 export function parseProjectVersion(version: string): ProjectVersion | undefined {
   // Semver numeric identifiers must not have leading zeroes.
-  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)-(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?$/.exec(version.trim());
+  const match =
+    /^(0|[1-9]\d*)\.(0|[1-9]\d*)-(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:-alpha|-beta|-rc)?$/.exec(
+      version.trim()
+    );
   if (!match) {
     return undefined;
   }
@@ -126,10 +128,10 @@ export function parseProjectVersion(version: string): ProjectVersion | undefined
   };
 }
 
-/** Removes the optional WPILibNonBreaking field from a project version. */
+/** Removes the optional WPILibNonBreaking field and prerelease qualifier. */
 export function stripProjectVersionNonBreaking(version: string): string {
   const parsed = parseProjectVersion(version);
-  if (!parsed || parsed.wpilibNonBreaking === undefined) {
+  if (!parsed) {
     return version;
   }
 
@@ -138,8 +140,8 @@ export function stripProjectVersionNonBreaking(version: string): string {
 
 /**
  * Checks whether version1 is newer than version2 in the first three fields
- * (year, imageBreaking, WPILibBreaking). Changes to WPILibNonBreaking are
- * ignored, as are unparseable versions.
+ * (year, imageBreaking, WPILibBreaking). Ignores the nonbreaking field,
+ * prerelease qualifiers, and unparseable versions.
  */
 export function isNewerProjectVersion(version1: string, version2: string): boolean {
   const parsed1 = parseProjectVersion(version1);

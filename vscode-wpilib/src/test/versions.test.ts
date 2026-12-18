@@ -116,9 +116,22 @@ suite('Project Version Scheme Tests', () => {
     });
   });
 
-  test('Strips only the nonbreaking field', () => {
+  test('Preserves the prerelease qualifier in the full version', () => {
+    assert.deepStrictEqual(parseProjectVersion('2027.1-1.0-beta'), {
+      imageBreaking: 1,
+      version: '2027.1-1.0-beta',
+      wpilibBreaking: 1,
+      wpilibNonBreaking: 0,
+      year: 2027,
+    });
+  });
+
+  test('Strips the nonbreaking field and prerelease qualifier', () => {
     assert.strictEqual(stripProjectVersionNonBreaking('2027.1-2.3'), '2027.1-2');
     assert.strictEqual(stripProjectVersionNonBreaking('2027.1-2'), '2027.1-2');
+    assert.strictEqual(stripProjectVersionNonBreaking('2027.1-1.0-beta'), '2027.1-1');
+    assert.strictEqual(stripProjectVersionNonBreaking('2027.1-1-alpha'), '2027.1-1');
+    assert.strictEqual(stripProjectVersionNonBreaking('2027.1-1.1-rc'), '2027.1-1');
     assert.strictEqual(stripProjectVersionNonBreaking('invalid'), 'invalid');
   });
 
@@ -130,6 +143,8 @@ suite('Project Version Scheme Tests', () => {
       '2027.1',
       '2027.1-1.0.1',
       '2027.1-1.x',
+      '2027.1-1.0-beta-1',
+      '2027.1-1.0-gamma',
       '2027.a-1.0',
       '2027.01-1.0',
       '2027.1-01.0',
@@ -143,6 +158,9 @@ suite('Project Version Scheme Tests', () => {
     ['2027.1-1.0', '2027.1-1.0', false],
     ['2027.1-1.1', '2027.1-1.0', false],
     ['2027.1-1.0', '2027.1-1.1', false],
+    ['2027.1-1.0-beta', '2027.1-1', false],
+    ['2027.1-2.0-beta', '2027.1-1', true],
+    ['2027.1-2', '2027.1-1.0-beta', true],
     ['2027.1-2.0', '2027.1-1.9', true],
     ['2027.1-2', '2027.1-1.9', true],
     ['2027.1-1.0', '2027.1-2.0', false],
