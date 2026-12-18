@@ -91,6 +91,7 @@ export interface IPreferencesAPI {
 export interface IUtilitiesAPI {
   getWPILibYear(): string;
   getWPILibHomeDir(): string;
+  getProjectVersion(): string;
 }
 
 export interface IExternalAPI {
@@ -113,8 +114,9 @@ export interface IPreferences {
   getIsWPILibProject(): boolean;
   getEnableCppIntellisense(): boolean;
   setEnableCppIntellisense(set: boolean): Promise<void>;
-  getProjectYear(): string;
-  setProjectYear(year: string): Promise<void>;
+  getProjectVersion(): string;
+  setProjectVersion(version: string): Promise<void>;
+  getLegacyProjectYear(): string | undefined;
   getSkipTests(): boolean;
   getStopSimulationOnEntry(): boolean;
   getAdditionalGradleArguments(): string;

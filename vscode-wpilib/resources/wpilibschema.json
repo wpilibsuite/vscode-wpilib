@@ -8,8 +8,13 @@
     "teamNumber": {
       "type": "integer"
     },
-    "projectYear": {
+    "projectVersion": {
       "type": "string"
+    },
+    "projectYear": {
+      "type": "string",
+      "deprecated": true,
+      "description": "Legacy field from projects created before projectVersion. Projects with this field are imported."
     },
     "enableCppIntellisense": {
       "type": "boolean"
