@@ -101,16 +101,16 @@ export function isNewerVersion(version1: IVersion | string, version2: IVersion |
  * WPILibNonBreaking field is kept for reporting, but is intentionally not
  * used when deciding whether a project needs to be imported.
  */
-export interface IProjectVersion {
+export type ProjectVersion = {
   year: number;
   imageBreaking: number;
   wpilibBreaking: number;
   wpilibNonBreaking?: number;
   version: string;
-}
+};
 
 /** Parses a version in the WPILib project version scheme. */
-export function parseProjectVersion(version: string): IProjectVersion | undefined {
+export function parseProjectVersion(version: string): ProjectVersion | undefined {
   // Semver numeric identifiers must not have leading zeroes.
   const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)-(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?$/.exec(version.trim());
   if (!match) {
@@ -142,8 +142,8 @@ export function stripProjectVersionNonBreaking(version: string): string {
  * ignored, as are unparseable versions.
  */
 export function isNewerProjectVersion(
-  version1: IProjectVersion | string,
-  version2: IProjectVersion | string
+  version1: ProjectVersion | string,
+  version2: ProjectVersion | string
 ): boolean {
   const parsed1 = typeof version1 === 'string' ? parseProjectVersion(version1) : version1;
   const parsed2 = typeof version2 === 'string' ? parseProjectVersion(version2) : version2;
