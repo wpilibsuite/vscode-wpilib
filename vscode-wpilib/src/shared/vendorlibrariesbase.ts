@@ -102,6 +102,14 @@ export function isSafeVendordepFileName(fileName: unknown): fileName is string {
   return true;
 }
 
+/**
+ * Names matching the staging pattern used by writeDependencyFile. Discovery
+ * scans skip these entries so they are not reported as installed dependencies.
+ */
+export function isVendordepStagingFileName(fileName: string): boolean {
+  return /^\.vendordep-\d+-[0-9a-f]+\.tmp$/i.test(fileName);
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -224,9 +232,11 @@ async function writeDependencyFile(rootDir: string, dep: IJsonDependency): Promi
       throw err;
     }
   }
+  // Bounded staging name, independent of dep.fileName, so long destination
+  // names stay within filename limits.
   const tempPath = path.join(
     resolvedRoot,
-    `.${dep.fileName}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`
+    `.vendordep-${process.pid}-${randomBytes(8).toString('hex')}.tmp`
   );
   try {
     await writeFile(tempPath, JSON.stringify(dep, null, 4), { flag: 'wx' });
@@ -260,20 +270,34 @@ export async function installDependency(
     }
     const files = await readdir(url);
 
+    let existingPath: string | undefined;
     for (const file of files) {
+      if (isVendordepStagingFileName(file)) {
+        continue;
+      }
       const fullPath = path.join(url, file);
       const result = await parseVendordepJson(fullPath);
       if (result?.uuid === dep.uuid) {
-        if (override) {
-          await unlink(fullPath);
-          break;
-        } else {
+        if (!override) {
           return false;
         }
+        existingPath = fullPath;
+        break;
       }
     }
 
+    // Write the new descriptor first; only remove the previous file (when it
+    // used a different name) after the new one is in place, so a failed
+    // update leaves the installed dependency intact.
     await writeDependencyFile(url, dep);
+    if (
+      existingPath !== undefined &&
+      path.resolve(existingPath) !== path.resolve(url, dep.fileName)
+    ) {
+      await unlink(existingPath).catch((err) =>
+        logger.error(`Failed to remove previous vendor dependency file ${existingPath}:`, err)
+      );
+    }
     return true;
   } catch (error) {
     logger.error(`Failed to install dependency ${dep.name}:`, error);
@@ -308,6 +332,9 @@ export async function getDependencies(dir: string): Promise<IJsonDependency[]> {
     const promises: Promise<IJsonDependency | undefined>[] = [];
 
     for (const file of files) {
+      if (isVendordepStagingFileName(file)) {
+        continue;
+      }
       promises.push(parseVendordepJson(path.join(dir, file)));
     }
 

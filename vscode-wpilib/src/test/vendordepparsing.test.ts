@@ -15,6 +15,7 @@ import {
 import { tmpdir } from 'os';
 import * as path from 'path';
 import {
+  getDependencies,
   IJsonDependency,
   installDependency,
   isJsonDependency,
@@ -332,5 +333,46 @@ suite('Vendordep Install Tests', () => {
     }
     assert.strictEqual(await installDependency(makeDep('Link.json'), vendorDir, true), false);
     assert.strictEqual(await readFile(target, 'utf8'), 'TARGET_ORIGINAL\n');
+  });
+
+  test('Long fileName installs via a bounded staging name', async () => {
+    const longName = `${'a'.repeat(240)}.json`;
+    assert.strictEqual(await installDependency(makeDep(longName), vendorDir, true), true);
+    assert.deepStrictEqual(await readdir(vendorDir), [longName]);
+  });
+
+  test('Failed update leaves the previously installed descriptor intact', async () => {
+    assert.strictEqual(await installDependency(makeDep('Smoke.json'), vendorDir, true), true);
+    // The update targets a name whose destination is a directory, so the
+    // write fails after the previous descriptor was found.
+    await mkdir(path.join(vendorDir, 'DirDest.json'));
+    assert.strictEqual(
+      await installDependency(makeDep('DirDest.json', { version: '2.0.0' }), vendorDir, true),
+      false
+    );
+    const written = JSON.parse(await readFile(path.join(vendorDir, 'Smoke.json'), 'utf8'));
+    assert.strictEqual(written.version, '1.0.0');
+  });
+
+  test('Override with a different fileName removes the previous file after success', async () => {
+    assert.strictEqual(await installDependency(makeDep('Old.json'), vendorDir, true), true);
+    assert.strictEqual(
+      await installDependency(makeDep('New.json', { version: '2.0.0' }), vendorDir, true),
+      true
+    );
+    assert.deepStrictEqual(await readdir(vendorDir), ['New.json']);
+  });
+
+  test('Staging files are ignored during discovery and duplicate checks', async () => {
+    const stagingPath = path.join(vendorDir, '.vendordep-1234-deadbeef.tmp');
+    await writeFile(stagingPath, JSON.stringify(makeDep('Staged.json'), null, 4));
+
+    assert.deepStrictEqual(await getDependencies(vendorDir), []);
+    // Not treated as an already-installed duplicate, even with override off.
+    assert.strictEqual(await installDependency(makeDep('Real.json'), vendorDir, false), true);
+
+    const deps = await getDependencies(vendorDir);
+    assert.strictEqual(deps.length, 1);
+    assert.strictEqual(deps[0].fileName, 'Real.json');
   });
 });
