@@ -10,8 +10,10 @@ import {
   rm,
   stat,
   symlink,
+  unlink,
   writeFile,
 } from 'fs/promises';
+import { createRequire } from 'module';
 import { tmpdir } from 'os';
 import * as path from 'path';
 import {
@@ -374,5 +376,55 @@ suite('Vendordep Install Tests', () => {
     const deps = await getDependencies(vendorDir);
     assert.strictEqual(deps.length, 1);
     assert.strictEqual(deps[0].fileName, 'Real.json');
+  });
+
+  test('Case-only rename update keeps the new descriptor', async () => {
+    assert.strictEqual(await installDependency(makeDep('Example.json'), vendorDir, true), true);
+    assert.strictEqual(
+      await installDependency(makeDep('example.json', { version: '2.0.0' }), vendorDir, true),
+      true
+    );
+    // On case-insensitive filesystems both spellings refer to the same file
+    // and the stored casing may be either; on case-sensitive filesystems
+    // the old file is removed. Either way exactly one descriptor remains.
+    assert.strictEqual((await readdir(vendorDir)).length, 1);
+    const deps = await getDependencies(vendorDir);
+    assert.strictEqual(deps.length, 1);
+    assert.strictEqual(deps[0].version, '2.0.0');
+  });
+
+  test('Update rolls back new descriptor when removing the old file fails', async () => {
+    assert.strictEqual(await installDependency(makeDep('Old.json'), vendorDir, true), true);
+    const oldPath = path.join(vendorDir, 'Old.json');
+
+    // Force unlink of the previous file to fail with EBUSY, as the reviewer
+    // simulated, by patching the shared fs/promises module object.
+    const fsPromisesModule = createRequire(__filename)('fs/promises') as {
+      unlink: typeof unlink;
+    };
+    const originalUnlink = fsPromisesModule.unlink;
+    const failingUnlink = (async (target: string | URL) => {
+      if (path.resolve(String(target)) === path.resolve(oldPath)) {
+        const err = new Error('EBUSY: resource busy or locked') as NodeJS.ErrnoException;
+        err.code = 'EBUSY';
+        throw err;
+      }
+      return originalUnlink(target);
+    }) as typeof unlink;
+    fsPromisesModule.unlink = failingUnlink;
+    assert.strictEqual(fsPromisesModule.unlink, failingUnlink);
+
+    let result: boolean;
+    try {
+      result = await installDependency(makeDep('New.json', { version: '2.0.0' }), vendorDir, true);
+    } finally {
+      fsPromisesModule.unlink = originalUnlink;
+    }
+
+    assert.strictEqual(result, false);
+    assert.deepStrictEqual(await readdir(vendorDir), ['Old.json']);
+    const deps = await getDependencies(vendorDir);
+    assert.strictEqual(deps.length, 1);
+    assert.strictEqual(deps[0].version, '1.0.0');
   });
 });

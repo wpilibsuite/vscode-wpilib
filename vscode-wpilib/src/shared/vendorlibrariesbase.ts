@@ -9,6 +9,7 @@ import {
   readFile,
   realpath,
   rename,
+  stat,
   unlink,
   writeFile,
 } from 'fs/promises';
@@ -247,6 +248,38 @@ async function writeDependencyFile(rootDir: string, dep: IJsonDependency): Promi
   }
 }
 
+/**
+ * Whether two paths refer to the same file, based on filesystem identity
+ * (device + inode) when available. This also covers names that differ only
+ * by case on case-insensitive filesystems, where both spellings resolve to
+ * the same file; on case-sensitive filesystems such names are distinct
+ * files with distinct inodes.
+ */
+async function refersToSameFile(first: string, second: string): Promise<boolean> {
+  const resolvedFirst = path.resolve(first);
+  const resolvedSecond = path.resolve(second);
+  if (resolvedFirst === resolvedSecond) {
+    return true;
+  }
+  try {
+    const [firstStats, secondStats] = await Promise.all([
+      stat(resolvedFirst),
+      stat(resolvedSecond),
+    ]);
+    if (firstStats.ino !== 0 && secondStats.ino !== 0) {
+      return firstStats.dev === secondStats.dev && firstStats.ino === secondStats.ino;
+    }
+  } catch {
+    return false;
+  }
+  // File identity unavailable on this filesystem; fall back to comparing
+  // names using the host platform's case sensitivity.
+  return (
+    (process.platform === 'win32' || process.platform === 'darwin') &&
+    resolvedFirst.toLowerCase() === resolvedSecond.toLowerCase()
+  );
+}
+
 export async function installDependency(
   dep: IJsonDependency,
   url: string,
@@ -286,17 +319,26 @@ export async function installDependency(
       }
     }
 
-    // Write the new descriptor first; only remove the previous file (when it
-    // used a different name) after the new one is in place, so a failed
-    // update leaves the installed dependency intact.
+    // Write the new descriptor first; only remove the previous file after
+    // the new one is in place, so a failed update leaves the installed
+    // dependency intact. Skip cleanup when both names refer to the same
+    // file (for example a case-only rename on a case-insensitive
+    // filesystem), since the rename already replaced its contents.
     await writeDependencyFile(url, dep);
-    if (
-      existingPath !== undefined &&
-      path.resolve(existingPath) !== path.resolve(url, dep.fileName)
-    ) {
-      await unlink(existingPath).catch((err) =>
-        logger.error(`Failed to remove previous vendor dependency file ${existingPath}:`, err)
-      );
+    const destinationPath = path.resolve(url, dep.fileName);
+    if (existingPath !== undefined && !(await refersToSameFile(existingPath, destinationPath))) {
+      try {
+        await unlink(existingPath);
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code !== 'ENOENT') {
+          logger.error(`Failed to remove previous vendor dependency file ${existingPath}:`, err);
+          // Keep only the previous version installed: remove the newly
+          // written descriptor and report the update as failed, rather
+          // than leaving two descriptors for the same dependency.
+          await unlink(destinationPath).catch(() => undefined);
+          return false;
+        }
+      }
     }
     return true;
   } catch (error) {
