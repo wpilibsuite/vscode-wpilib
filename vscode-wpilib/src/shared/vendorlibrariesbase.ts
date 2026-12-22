@@ -334,8 +334,15 @@ export async function installDependency(
           logger.error(`Failed to remove previous vendor dependency file ${existingPath}:`, err);
           // Keep only the previous version installed: remove the newly
           // written descriptor and report the update as failed, rather
-          // than leaving two descriptors for the same dependency.
-          await unlink(destinationPath).catch(() => undefined);
+          // than leaving two descriptors for the same dependency. If that
+          // removal also fails, log it so both files remaining is visible
+          // in the diagnostics instead of failing silently.
+          await unlink(destinationPath).catch((rollbackErr) =>
+            logger.error(
+              `Rollback incomplete: failed to remove newly written vendor dependency file ${destinationPath} (previous file ${existingPath} also remains):`,
+              rollbackErr
+            )
+          );
           return false;
         }
       }

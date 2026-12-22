@@ -427,4 +427,39 @@ suite('Vendordep Install Tests', () => {
     assert.strictEqual(deps.length, 1);
     assert.strictEqual(deps[0].version, '1.0.0');
   });
+
+  test('Failed rollback is reported as failure when both removals fail', async () => {
+    assert.strictEqual(await installDependency(makeDep('Old.json'), vendorDir, true), true);
+    const oldPath = path.join(vendorDir, 'Old.json');
+    const newPath = path.join(vendorDir, 'New.json');
+
+    const fsPromisesModule = createRequire(__filename)('fs/promises') as {
+      unlink: typeof unlink;
+    };
+    const originalUnlink = fsPromisesModule.unlink;
+    const failingUnlink = (async (target: string | URL) => {
+      const resolved = path.resolve(String(target));
+      if (resolved === path.resolve(oldPath) || resolved === path.resolve(newPath)) {
+        const err = new Error('EBUSY: resource busy or locked') as NodeJS.ErrnoException;
+        err.code = 'EBUSY';
+        throw err;
+      }
+      return originalUnlink(target);
+    }) as typeof unlink;
+    fsPromisesModule.unlink = failingUnlink;
+    assert.strictEqual(fsPromisesModule.unlink, failingUnlink);
+
+    let result: boolean;
+    try {
+      result = await installDependency(makeDep('New.json', { version: '2.0.0' }), vendorDir, true);
+    } finally {
+      fsPromisesModule.unlink = originalUnlink;
+    }
+
+    // The update reports failure (and logs the rollback problem); both
+    // descriptors remain for the user to sort out manually.
+    assert.strictEqual(result, false);
+    assert.deepStrictEqual((await readdir(vendorDir)).sort(), ['New.json', 'Old.json']);
+    assert.strictEqual((await getDependencies(vendorDir)).length, 2);
+  });
 });
