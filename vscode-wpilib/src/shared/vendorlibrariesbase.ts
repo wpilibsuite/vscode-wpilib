@@ -1,6 +1,17 @@
 'use strict';
 
-import { access, mkdir, readdir, readFile, unlink, writeFile } from 'fs/promises';
+import { randomBytes } from 'crypto';
+import {
+  access,
+  lstat,
+  mkdir,
+  readdir,
+  readFile,
+  realpath,
+  rename,
+  unlink,
+  writeFile,
+} from 'fs/promises';
 import * as path from 'path';
 import { logger } from '../logger';
 import { getWPILibHomeDir } from './utilitiesapi';
@@ -29,15 +40,142 @@ export interface IJsonConflicts {
   offlineFileName: string;
 }
 
-export function isJsonDependency(arg: unknown): arg is IJsonDependency {
-  const jsonDep = arg as IJsonDependency;
+const windowsReservedFileNames = new Set([
+  'con',
+  'prn',
+  'aux',
+  'nul',
+  'com1',
+  'com2',
+  'com3',
+  'com4',
+  'com5',
+  'com6',
+  'com7',
+  'com8',
+  'com9',
+  'lpt1',
+  'lpt2',
+  'lpt3',
+  'lpt4',
+  'lpt5',
+  'lpt6',
+  'lpt7',
+  'lpt8',
+  'lpt9',
+]);
 
-  return (
-    jsonDep.jsonUrl !== undefined &&
-    jsonDep.name !== undefined &&
-    jsonDep.uuid !== undefined &&
-    jsonDep.version !== undefined
-  );
+/**
+ * A safe vendordep fileName is a single conservative basename ending in `.json`:
+ * no path separators (either platform's, on every platform), drive/UNC colons,
+ * control characters, URL-encoded separators, leading/trailing dots or spaces,
+ * or Windows reserved device names. Anything else is rejected outright rather
+ * than sanitized, keeping the install destination a single file inside the
+ * vendordeps directory.
+ */
+export function isSafeVendordepFileName(fileName: unknown): fileName is string {
+  if (typeof fileName !== 'string' || fileName.length === 0 || fileName.length > 255) {
+    return false;
+  }
+  if (fileName !== fileName.trim() || fileName.startsWith('.') || fileName.endsWith('.')) {
+    return false;
+  }
+  if (/[/\\:\u0000-\u001f\u007f]/.test(fileName)) {
+    return false;
+  }
+  if (/%(2f|5c|00)/i.test(fileName)) {
+    return false;
+  }
+  if (path.posix.basename(fileName) !== fileName || path.win32.basename(fileName) !== fileName) {
+    return false;
+  }
+  if (!/\.json$/i.test(fileName)) {
+    return false;
+  }
+  const stem = fileName.slice(0, -'.json'.length);
+  if (stem.length === 0 || stem.endsWith(' ') || stem.endsWith('.')) {
+    return false;
+  }
+  if (windowsReservedFileNames.has(stem.split('.')[0].toLowerCase())) {
+    return false;
+  }
+  return true;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0;
+}
+
+function isString(value: unknown): value is string {
+  return typeof value === 'string';
+}
+
+export function isJsonDependency(arg: unknown): arg is IJsonDependency {
+  if (!isRecord(arg)) {
+    return false;
+  }
+  // jsonUrl may legitimately be '' for bundled/offline deps (see
+  // resources/vendordeps/*.json); online-update code already skips deps
+  // without a URL. Unknown extra properties are allowed and preserved:
+  // the Gradle plugin needs fields such as javaDependencies/cppDependencies.
+  if (
+    !isNonEmptyString(arg.name) ||
+    !isNonEmptyString(arg.version) ||
+    !isNonEmptyString(arg.uuid)
+  ) {
+    return false;
+  }
+  if (!isString(arg.jsonUrl)) {
+    return false;
+  }
+  if (!isSafeVendordepFileName(arg.fileName)) {
+    return false;
+  }
+  if (
+    arg.mavenUrls !== undefined &&
+    !(Array.isArray(arg.mavenUrls) && arg.mavenUrls.every(isString))
+  ) {
+    return false;
+  }
+  if (
+    arg.conflictsWith !== undefined &&
+    !(
+      Array.isArray(arg.conflictsWith) &&
+      arg.conflictsWith.every(
+        (conflict) =>
+          isRecord(conflict) &&
+          isNonEmptyString(conflict.uuid) &&
+          isString(conflict.errorMessage) &&
+          isNonEmptyString(conflict.offlineFileName)
+      )
+    )
+  ) {
+    return false;
+  }
+  if (
+    arg.requires !== undefined &&
+    !(
+      Array.isArray(arg.requires) &&
+      arg.requires.every(
+        (required) =>
+          isRecord(required) &&
+          isNonEmptyString(required.uuid) &&
+          isString(required.errorMessage) &&
+          isNonEmptyString(required.offlineFileName) &&
+          // onlineUrl is absent for offline-only requirements (e.g. bundled
+          // CommandsV2/V3 requirements in vendor-json-repo); when present it
+          // must be a usable URL string.
+          (required.onlineUrl === undefined || isNonEmptyString(required.onlineUrl))
+      )
+    )
+  ) {
+    return false;
+  }
+  return true;
 }
 
 export async function findForUUIDs(uuid: string[]): Promise<IJsonDependency[]> {
@@ -48,18 +186,76 @@ export async function findForUUIDs(uuid: string[]): Promise<IJsonDependency[]> {
   return foundDeps;
 }
 
+/**
+ * Write a vendordep descriptor into the vendordeps directory. This is the
+ * single write path for all installers: it re-validates the fileName,
+ * requires the canonical destination to be a direct child of the canonical
+ * vendordeps directory, refuses to replace symlinks or non-regular files,
+ * and replaces the destination atomically via a temp file in the same dir.
+ */
+async function writeDependencyFile(rootDir: string, dep: IJsonDependency): Promise<void> {
+  if (!isSafeVendordepFileName(dep.fileName)) {
+    throw new Error(
+      `Invalid vendordep fileName (expected a plain .json file name): ${String(dep.fileName)}`
+    );
+  }
+  await mkdir(rootDir, { recursive: true });
+  const resolvedRoot = path.resolve(rootDir);
+  const destination = path.resolve(resolvedRoot, dep.fileName);
+  if (path.relative(resolvedRoot, destination) !== dep.fileName) {
+    throw new Error(
+      `Vendordep fileName does not resolve inside the vendordeps directory: ${dep.fileName}`
+    );
+  }
+  const realRoot = await realpath(resolvedRoot);
+  const canonicalDestination = path.join(realRoot, dep.fileName);
+  if (path.relative(realRoot, canonicalDestination) !== dep.fileName) {
+    throw new Error(
+      `Vendordep fileName does not resolve inside the vendordeps directory: ${dep.fileName}`
+    );
+  }
+  try {
+    const existing = await lstat(destination);
+    if (existing.isSymbolicLink() || !existing.isFile()) {
+      throw new Error(`Vendordep destination is not a regular file: ${dep.fileName}`);
+    }
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'ENOENT') {
+      throw err;
+    }
+  }
+  const tempPath = path.join(
+    resolvedRoot,
+    `.${dep.fileName}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`
+  );
+  try {
+    await writeFile(tempPath, JSON.stringify(dep, null, 4), { flag: 'wx' });
+    await rename(tempPath, destination);
+  } catch (err) {
+    await unlink(tempPath).catch(() => undefined);
+    throw err;
+  }
+}
+
 export async function installDependency(
   dep: IJsonDependency,
   url: string,
   override: boolean
 ): Promise<boolean> {
   try {
+    // Check the fileName before any filesystem changes (no mkdir or unlink
+    // when the name does not pass validation).
+    if (!isSafeVendordepFileName(dep?.fileName)) {
+      logger.error(
+        `Skipping install of dependency ${dep?.name ?? '(unknown)'}: invalid fileName ${String(dep?.fileName)} (expected a plain .json file name)`
+      );
+      return false;
+    }
     try {
       await access(url);
     } catch {
-      // File doesn't exist, directly write file
-      await mkdir(url, { recursive: true });
-      await writeFile(path.join(url, dep.fileName), JSON.stringify(dep, null, 4));
+      // Directory doesn't exist yet, directly write file
+      await writeDependencyFile(url, dep);
       return true;
     }
     const files = await readdir(url);
@@ -77,7 +273,7 @@ export async function installDependency(
       }
     }
 
-    await writeFile(path.join(url, dep.fileName), JSON.stringify(dep, null, 4));
+    await writeDependencyFile(url, dep);
     return true;
   } catch (error) {
     logger.error(`Failed to install dependency ${dep.name}:`, error);
