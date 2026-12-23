@@ -67,14 +67,14 @@ const windowsReservedFileNames = new Set([
 ]);
 
 /**
- * A safe vendordep fileName is a single conservative basename ending in `.json`:
+ * A valid vendordep fileName is a single conservative basename ending in `.json`:
  * no path separators (either platform's, on every platform), drive/UNC colons,
  * control characters, URL-encoded separators, leading/trailing dots or spaces,
  * or Windows reserved device names. Anything else is rejected outright rather
  * than sanitized, keeping the install destination a single file inside the
  * vendordeps directory.
  */
-export function isSafeVendordepFileName(fileName: unknown): fileName is string {
+export function isValidVendordepFileName(fileName: unknown): fileName is string {
   if (typeof fileName !== 'string' || fileName.length === 0 || fileName.length > 255) {
     return false;
   }
@@ -119,10 +119,6 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
 }
 
-function isString(value: unknown): value is string {
-  return typeof value === 'string';
-}
-
 export function isJsonDependency(arg: unknown): arg is IJsonDependency {
   if (!isRecord(arg)) {
     return false;
@@ -138,15 +134,15 @@ export function isJsonDependency(arg: unknown): arg is IJsonDependency {
   ) {
     return false;
   }
-  if (!isString(arg.jsonUrl)) {
+  if (typeof arg.jsonUrl !== 'string') {
     return false;
   }
-  if (!isSafeVendordepFileName(arg.fileName)) {
+  if (!isValidVendordepFileName(arg.fileName)) {
     return false;
   }
   if (
     arg.mavenUrls !== undefined &&
-    !(Array.isArray(arg.mavenUrls) && arg.mavenUrls.every(isString))
+    !(Array.isArray(arg.mavenUrls) && arg.mavenUrls.every((value) => typeof value === 'string'))
   ) {
     return false;
   }
@@ -158,7 +154,7 @@ export function isJsonDependency(arg: unknown): arg is IJsonDependency {
         (conflict) =>
           isRecord(conflict) &&
           isNonEmptyString(conflict.uuid) &&
-          isString(conflict.errorMessage) &&
+          typeof conflict.errorMessage === 'string' &&
           isNonEmptyString(conflict.offlineFileName)
       )
     )
@@ -173,7 +169,7 @@ export function isJsonDependency(arg: unknown): arg is IJsonDependency {
         (required) =>
           isRecord(required) &&
           isNonEmptyString(required.uuid) &&
-          isString(required.errorMessage) &&
+          typeof required.errorMessage === 'string' &&
           isNonEmptyString(required.offlineFileName) &&
           // onlineUrl is absent for offline-only requirements (e.g. bundled
           // CommandsV2/V3 requirements in vendor-json-repo); when present it
@@ -203,7 +199,7 @@ export async function findForUUIDs(uuid: string[]): Promise<IJsonDependency[]> {
  * and replaces the destination atomically via a temp file in the same dir.
  */
 async function writeDependencyFile(rootDir: string, dep: IJsonDependency): Promise<void> {
-  if (!isSafeVendordepFileName(dep.fileName)) {
+  if (!isValidVendordepFileName(dep.fileName)) {
     throw new Error(
       `Invalid vendordep fileName (expected a plain .json file name): ${String(dep.fileName)}`
     );
@@ -288,7 +284,7 @@ export async function installDependency(
   try {
     // Check the fileName before any filesystem changes (no mkdir or unlink
     // when the name does not pass validation).
-    if (!isSafeVendordepFileName(dep?.fileName)) {
+    if (!isValidVendordepFileName(dep?.fileName)) {
       logger.error(
         `Skipping install of dependency ${dep?.name ?? '(unknown)'}: invalid fileName ${String(dep?.fileName)} (expected a plain .json file name)`
       );

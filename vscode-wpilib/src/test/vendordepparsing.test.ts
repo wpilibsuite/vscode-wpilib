@@ -21,7 +21,7 @@ import {
   IJsonDependency,
   installDependency,
   isJsonDependency,
-  isSafeVendordepFileName,
+  isValidVendordepFileName,
   parseVendordepJson,
 } from '../shared/vendorlibrariesbase';
 import { isNewerProjectVersion } from '../versions';
@@ -181,7 +181,7 @@ suite('Vendordep Parsing Tests', () => {
 
   test('Safe fileName validation accepts ordinary names and rejects traversal', () => {
     for (const ok of ['CommandsV2.json', 'Phoenix 6.json', 'my-lib_v2.JSON', 'a..b.json']) {
-      assert.strictEqual(isSafeVendordepFileName(ok), true, `should accept: ${ok}`);
+      assert.strictEqual(isValidVendordepFileName(ok), true, `should accept: ${ok}`);
     }
     const unsafe = [
       '../gradlew',
@@ -207,7 +207,7 @@ suite('Vendordep Parsing Tests', () => {
       ' leading.json',
     ];
     for (const bad of unsafe) {
-      assert.strictEqual(isSafeVendordepFileName(bad), false, `should reject: ${bad}`);
+      assert.strictEqual(isValidVendordepFileName(bad), false, `should reject: ${bad}`);
     }
   });
 });
