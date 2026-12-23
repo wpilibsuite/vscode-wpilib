@@ -782,7 +782,7 @@
       { "from": "\\bEncoderSim\\b", "to": "QuadratureEncoderSim" },
       { "from": "\\bEncoder\\b", "to": "QuadratureEncoder" },
       {
-        "from": "org.wpilib.hardware.rotation.DutyCycle",
+        "from": "org.wpilib.hardware.rotation.DutyCycle\\b",
         "to": "org.wpilib.hardware.discrete.DutyCycle"
       }
     ]
