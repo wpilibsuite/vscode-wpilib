@@ -49,6 +49,9 @@ export class ProjectCreator extends WebViewBase<ProjectCreatorRequest> {
       case 'base':
         await this.handleBase(data.data);
         break;
+      case 'snippets':
+        await this.handleSnippets(data.language, data.requestId);
+        break;
       case 'createproject':
         await this.createProject(data.data);
         break;
@@ -108,19 +111,51 @@ export class ProjectCreator extends WebViewBase<ProjectCreatorRequest> {
 
   private async handleBase(data: ProjectBaseData) {
     // Get bases for the selected language and project type
-    const bases = this.exampleTemplateApi.getBases(
-      data.projectType === ProjectType.Template,
-      data.language
-    );
+    const bases = this.exampleTemplateApi
+      .getBases(data.projectType === ProjectType.Template, data.language)
+      .filter(
+        (item) =>
+          (item.projectKind ??
+            (data.projectType === ProjectType.Template ? 'template' : 'example')) !== 'snippet'
+      );
 
     // Only send the fields the webview needs to avoid structured clone issues
+    const fallbackKind = data.projectType === ProjectType.Template ? 'template' : 'example';
     const baseOptions = bases.map((base) => ({
       label: base.label,
+      displayLabel: base.label,
       description: base.description ?? '',
+      tags: base.tags ?? [],
+      kind: base.projectKind ?? fallbackKind,
     }));
     await this.postMessage({
       type: 'base',
       baseOptions,
+    });
+  }
+
+  private async handleSnippets(language: string, requestId: number) {
+    if (language !== 'java' && language !== 'cpp') {
+      await this.postMessage({ type: 'snippets', snippetOptions: [], requestId });
+      return;
+    }
+
+    const snippets = this.exampleTemplateApi
+      .getBases(false, language)
+      .filter((item) => (item.projectKind ?? 'example') === 'snippet');
+
+    await this.postMessage({
+      type: 'snippets',
+      snippetOptions: snippets.map((item) => ({
+        label: item.label,
+        displayLabel: item.label.endsWith(' (Snippet)')
+          ? item.label.slice(0, -' (Snippet)'.length)
+          : item.label,
+        description: item.description ?? '',
+        tags: item.tags ?? [],
+        kind: 'snippet' as const,
+      })),
+      requestId,
     });
   }
 

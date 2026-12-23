@@ -6,8 +6,12 @@ export interface IPreferencesChangedPair {
   preference: IPreferences;
 }
 
+export type ExampleTemplateKind = 'template' | 'example' | 'snippet';
+
 export interface ICreatorQuickPick extends vscode.QuickPickItem {
   creator: IExampleTemplateCreator;
+  tags?: string[];
+  projectKind?: ExampleTemplateKind;
 }
 
 export interface IExecuteAPI {
@@ -129,6 +133,8 @@ export interface IExampleTemplateCreator {
   getLanguage(): string;
   getDisplayName(): string;
   getDescription(): string;
+  getTags?(): string[];
+  getProjectKind?(): ExampleTemplateKind;
   generate(folderInto: vscode.Uri): Promise<boolean>;
 }
 

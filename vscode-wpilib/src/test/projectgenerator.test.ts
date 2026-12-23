@@ -196,6 +196,36 @@ suite('Project Generation Tests', () => {
     await rm(tmp, { recursive: true });
   });
 
+  test('Java AprilTags Vision Snippet Project Generation', async () => {
+    const api = await getWPILibApi();
+    const tmp = await mkdtemp(path.join(tmpdir(), path.sep));
+    assert.ok(api);
+    assert.ok(
+      await api
+        .getExampleTemplateAPI()
+        .createProject(false, 'java', 'AprilTags Vision (Snippet)', tmp, false, 'MyProject', 9999)
+    );
+    await ensureBaseFilesGeneratedCorrectly(tmp);
+    assert.equal(await access(path.join(tmp, 'vendordeps', 'AprilTag.json')), undefined);
+    assert.equal(await access(path.join(tmp, 'vendordeps', 'CameraServer.json')), undefined);
+    await rm(tmp, { recursive: true });
+  });
+
+  test('C++ AprilTags Vision Snippet Project Generation', async () => {
+    const api = await getWPILibApi();
+    const tmp = await mkdtemp(path.join(tmpdir(), path.sep));
+    assert.ok(api);
+    assert.ok(
+      await api
+        .getExampleTemplateAPI()
+        .createProject(false, 'cpp', 'AprilTags Vision (Snippet)', tmp, false, 'MyProject', 9999)
+    );
+    await ensureBaseFilesGeneratedCorrectly(tmp);
+    assert.equal(await access(path.join(tmp, 'vendordeps', 'AprilTag.json')), undefined);
+    assert.equal(await access(path.join(tmp, 'vendordeps', 'CameraServer.json')), undefined);
+    await rm(tmp, { recursive: true });
+  });
+
   test('C++ XRP Example Project Generation', async () => {
     const api = await getWPILibApi();
     const tmp = await mkdtemp(path.join(tmpdir(), path.sep));
