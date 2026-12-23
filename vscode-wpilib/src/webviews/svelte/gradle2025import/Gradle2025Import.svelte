@@ -24,9 +24,11 @@
   let currentStep: 1 | 2 | 3 = $state(1);
   let sourcePath = $state('');
   let hardware: HardwareOption = $state('none');
+  let importing = $state(false);
   const form = new ProjectInformation();
 
-  const importProject = () =>
+  const importProject = () => {
+    importing = true;
     vscode.postMessage({
       type: 'importproject',
       data: {
@@ -40,6 +42,7 @@
         toFolder: form.folder.value,
       },
     });
+  };
 
   const onHostMessage = ({ data: message }: MessageEvent<Gradle2025Response>) => {
     switch (message.type) {
@@ -54,6 +57,9 @@
         break;
       case 'teamnumber':
         form.teamNumber.set(message.data);
+        break;
+      case 'importfinished':
+        importing = false;
         break;
     }
   };
@@ -89,6 +95,7 @@
       {sourcePath}
       destinationPath={form.destination}
       teamNumber={form.teamNumber.value}
+      {importing}
       onBack={() => (currentStep = 2)}
       onImport={importProject}
     />

@@ -62,7 +62,11 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
         break;
       case 'importproject':
         if (data.data) {
-          await this.handleImport(data.data);
+          try {
+            await this.handleImport(data.data);
+          } finally {
+            await this.postMessage({ type: 'importfinished' });
+          }
         }
         break;
       default:
