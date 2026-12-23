@@ -11,6 +11,7 @@ import {
   getHomeDirDeps,
   IJsonDependency,
   installDependency,
+  isVendordepStagingFileName,
   loadFileFromUrl,
   parseVendordepJson,
 } from './shared/vendorlibrariesbase';
@@ -164,6 +165,9 @@ export class VendorLibraries {
       const url = this.getWpVendorFolder(workspace);
       const files = await readdir(url);
       for (const file of files) {
+        if (isVendordepStagingFileName(file)) {
+          continue;
+        }
         const fullPath = path.join(url, file);
         const result = await parseVendordepJson(fullPath);
         if (result) {
