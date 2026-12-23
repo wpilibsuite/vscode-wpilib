@@ -23,9 +23,9 @@ The string must be a plain literal (not built by concatenation or from a variabl
 vscode.l10n.t({ message: 'Open', comment: 'Opens the file' });
 ```
 
-Webview (browser) code cannot use `vscode.l10n.t`, so it imports `t` from `@vscode/l10n` instead. The extension host injects the active bundle into the webview as `window.__wpilibL10nBundle`, which is configured in `src/webviews/pages/sharedpages.ts`.
+Webview (browser) code cannot use `vscode.l10n.t`, so it imports `* as l10n` from `@vscode/l10n` and calls `l10n.t(...)` instead. The extension host injects the active bundle into every webview as `window.__wpilibL10nBundle` (see `src/webviews/webviewHtml.ts`), and each webview entry point imports `src/webviews/svelte/lib/i18n.ts`, which configures `@vscode/l10n` with that bundle. In Svelte markup, use `{l10n.t('...')}` expressions for text.
 
-The eslint rule `i18next/no-literal-string` (see `eslint.config.mjs`) enforces this: user-facing string literals must be wrapped in `vscode.l10n.t(...)` / `l10n.t(...)`, or lint fails. Strings that are not displayed — log messages, file paths, command/configuration identifiers, lowercase machine tokens, and similar internal plumbing — are exempted through that config's exclude lists, as are tests. Template literals are not validated (they are used for HTML and code generation), so take care to wrap display strings built with templates by hand.
+The eslint rule `i18next/no-literal-string` (see `eslint.config.mjs`) enforces this: user-facing string literals must be wrapped in `vscode.l10n.t(...)` / `l10n.t(...)`, or lint fails. Strings that are not displayed — log messages, file paths, command/configuration identifiers, lowercase machine tokens, and similar internal plumbing — are exempted through that config's exclude lists, as are tests. Template literals are not validated (they are used for HTML and code generation), and neither is plain text directly in Svelte markup (the plugin has no Svelte text handling), so take care to wrap display strings built with templates or written as markup text by hand.
 
 After adding or changing strings, regenerate the English bundle and commit the result. Do not edit `l10n/bundle.l10n.json` by hand:
 
@@ -33,7 +33,7 @@ After adding or changing strings, regenerate the English bundle and commit the r
 npm run l10n-extract
 ```
 
-This also runs automatically as part of `vscode:prepublish` when packaging the extension.
+This also runs automatically as part of `vscode:prepublish` when packaging the extension. Note that the `@vscode/l10n-dev` extractor does not understand `.svelte` files, so the gulp `l10n-extract` task additionally merges any `l10n.t('...')` literals found in Svelte components into the bundle; wrapping strings in `l10n.t(...)` is still required for them to be extracted.
 
 ## Adding a manifest string
 

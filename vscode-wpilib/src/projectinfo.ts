@@ -22,12 +22,12 @@ export interface IVscodeExtension {
 }
 
 export interface IProjectInfo {
+  wpilibGradleRioVersion: string;
   wpilibProjectVersion: string;
   wpilibExtensionVersion: string;
   vendorLibraries: IVendorLibraryPair[];
   vscodeExtensions: IVscodeExtension[];
   mavenRepositories: Set<string>;
-  wpilibProjectYear: string;
   wpilibLanguage: string;
 }
 
@@ -119,11 +119,11 @@ export class ProjectInfoGatherer {
     }
 
     const infoString = vscode.l10n.t(
-      'WPILib Information:\nProject Version: {0}\nVS Code Version: {1}\nWPILib Extension Version: {2}\nProject Year: {3}\nLanguage: {4}\nC++ Extension Version: {5}\nJava Extension Version: {6}\nJava Debug Extension Version: {7}\nJava Dependencies Extension Version: {8}\nJava Version: {9}\nJava Location: {10}\nVendor Libraries: {11}\nVS Code Extensions: {12}\n',
+      'WPILib Information:\nProject Version: {0}\nGradleRIO Version: {1}\nVS Code Version: {2}\nWPILib Extension Version: {3}\nLanguage: {4}\nC++ Extension Version: {5}\nJava Extension Version: {6}\nJava Debug Extension Version: {7}\nJava Dependencies Extension Version: {8}\nJava Version: {9}\nJava Location: {10}\nVendor Libraries: {11}\nVS Code Extensions: {12}\n',
       projectInfo.wpilibProjectVersion,
+      projectInfo.wpilibGradleRioVersion,
       vscode.version,
       projectInfo.wpilibExtensionVersion,
-      projectInfo.wpilibProjectYear,
       projectInfo.wpilibLanguage,
       cppExt,
       javaExt,
@@ -187,7 +187,7 @@ export class ProjectInfoGatherer {
     const extensionPackageJson = path.join(extensionContext.extensionPath, 'package.json');
     const packageJson = await readFile(extensionPackageJson, 'utf8');
     const currentVsCodeVersion: string = json.parse(packageJson).version as string;
-    const currentProjectYear: string = prefs.getProjectYear();
+    const currentProjectVersion: string = prefs.getProjectVersion();
     const currentLanguage: string = prefs.getCurrentLanguage();
     const vscodeExtensions = vscode.extensions.all
       .map((extension) => ({
@@ -201,8 +201,8 @@ export class ProjectInfoGatherer {
       vscodeExtensions,
       mavenRepositories: new Set(vendorLibs.flatMap((lib) => lib.mavenUrls ?? [])),
       wpilibExtensionVersion: currentVsCodeVersion,
-      wpilibProjectVersion: currentGradleVersion,
-      wpilibProjectYear: currentProjectYear,
+      wpilibGradleRioVersion: currentGradleVersion,
+      wpilibProjectVersion: currentProjectVersion,
       wpilibLanguage: currentLanguage,
     };
 

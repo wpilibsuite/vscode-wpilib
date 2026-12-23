@@ -185,28 +185,3 @@ export function parseAnsiString(text: string): AnsiSegment[] {
 
   return result;
 }
-
-// Helper to apply ANSI styling to an HTML element
-export function applyAnsiStyling(element: HTMLElement, state: AnsiState): void {
-  if (state.foreground) {
-    element.style.color = state.foreground;
-  }
-  if (state.background) {
-    element.style.backgroundColor = state.background;
-  }
-  if (state.bold) {
-    element.style.fontWeight = 'bold';
-  }
-  if (state.dim) {
-    element.style.opacity = '0.7';
-  }
-  if (state.italic) {
-    element.style.fontStyle = 'italic';
-  }
-  if (state.underline) {
-    element.style.textDecoration = (element.style.textDecoration || '') + ' underline';
-  }
-  if (state.strikethrough) {
-    element.style.textDecoration = (element.style.textDecoration || '') + ' line-through';
-  }
-}

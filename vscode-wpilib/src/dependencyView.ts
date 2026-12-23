@@ -4,30 +4,14 @@ import { logger } from './logger';
 import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
 import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
 import { VendorLibraries } from './vendorlibraries';
-import { isNewerVersion } from './versions';
-
-export interface IJsonList {
-  path: string;
-  name: string;
-  version: string;
-  uuid: string;
-  description: string;
-  website: string;
-  instructions?: string;
-}
-
-export interface IDepInstalled {
-  name: string;
-  currentVersion: string;
-  versionInfo: { version: string; buttonText: string }[];
-}
-
-export interface IJSMessage {
-  type: string;
-  version: string;
-  index: string;
-  url?: string;
-}
+import { isNewerVersion, stripProjectVersionNonBreaking } from './versions';
+import {
+  AvailableDependency,
+  DependencyViewRequest,
+  DependencyViewResponse,
+  InstalledDependency,
+} from './webviews/types/dependencyview';
+import { getWebviewHtml } from './webviews/webviewHtml';
 
 const collator = Intl.Collator('en', { sensitivity: 'base' });
 const sort = (a: { name: string }, b: { name: string }) => collator.compare(a.name, b.name);
@@ -39,10 +23,10 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   private viewInfo?: IProjectInfo;
   private disposables: vscode.Disposable[] = [];
   private installedDeps: IJsonDependency[] = []; // The actual dep information that is installed
-  private availableDeps: IJsonList[] = []; // All available deps
-  private availableDepsList: IJsonList[] = []; // Only the deps that are not installed and the latest version
-  private onlineDeps: IJsonList[] = []; // The deps from the <year>.json file in the vendor-json-repo
-  private installedList: IDepInstalled[] = []; // To display deps in the installed list
+  private availableDeps: AvailableDependency[] = []; // All available deps
+  private availableDepsList: AvailableDependency[] = []; // Only the deps that are not installed and the latest version
+  private onlineDeps: AvailableDependency[] = []; // The deps from the <year>.json file in the vendor-json-repo
+  private installedList: InstalledDependency[] = []; // To display deps in the installed list
   private homeDeps: IJsonDependency[] = []; // These are the offline deps in the home directory
   private externalApi: IExternalAPI;
   private vendordepMarketplaceURL = `https://frcmaven.wpi.edu/artifactory/vendordeps/vendordep-marketplace/`;
@@ -76,39 +60,33 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       enableScripts: true,
 
       localResourceRoots: [
-        this._extensionUri,
         vscode.Uri.joinPath(this._extensionUri, 'resources', 'media'),
+        vscode.Uri.joinPath(this._extensionUri, 'resources', 'dist'),
       ],
     };
 
     this.wp = await this.externalApi.getPreferencesAPI().getFirstOrSelectedWorkspace();
     if (!this.wp) {
       logger.warn('no workspace');
+      webviewView.webview.html = this._getUnavailableHtml(
+        webviewView.webview,
+        vscode.l10n.t('No workspace is open.'),
+        vscode.l10n.t('Vendor dependency management is only available inside a workspace folder.'),
+        vscode.l10n.t('Open a folder containing a WPILib project.')
+      );
       return;
     }
 
     const prefs = this.externalApi.getPreferencesAPI().getPreferences(this.wp);
-    if (prefs.getProjectYear() === 'none' || !prefs.getIsWPILibProject()) {
-      webviewView.webview.html = `
-        <html>
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>WPILib Vendor Dependencies</title>
-            <link rel="stylesheet" href="${webviewView.webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'main.css'))}">
-            <link rel="stylesheet" href="${webviewView.webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'))}" id="vscode-codicon-stylesheet">
-          </head>
-          <body>
-            <div class="error-content" style="max-width: 500px; margin: 48px auto; text-align: center;">
-              <span class="codicon codicon-warning" style="font-size: 32px; display: block; margin-bottom: 16px;"></span>
-              <b>This is not a WPILib project.</b><br/>
-              Vendor dependency management is only available for WPILib projects.<br/>
-              <br/>
-              To use vendor dependencies, open a WPILib project or create a new one from the WPILib extension.
-            </div>
-          </body>
-        </html>
-      `;
+    if (prefs.getProjectVersion() === 'none' || !prefs.getIsWPILibProject()) {
+      webviewView.webview.html = this._getUnavailableHtml(
+        webviewView.webview,
+        vscode.l10n.t('This is not a WPILib project.'),
+        vscode.l10n.t('Vendor dependency management is only available for WPILib projects.'),
+        vscode.l10n.t(
+          'To use vendor dependencies, open a WPILib project or create a new one from the WPILib extension.'
+        )
+      );
       return;
     }
 
@@ -137,57 +115,58 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       console.log(item.name.concat(' / ', item.version))
     );
 
-    webviewView.webview.html = this._getHtmlForWebview(webviewView.webview);
+    webviewView.webview.html = getWebviewHtml(
+      webviewView.webview,
+      vscode.Uri.joinPath(this._extensionUri, 'resources'),
+      'dependencyview',
+      ['vscode-elements.css', 'main.css', 'icons.css']
+    );
 
-    webviewView.webview.onDidReceiveMessage(async (data) => {
-      if (this.isJSMessage(data)) {
-        switch (data.type) {
-          case 'install': {
-            await this.install(data.index);
-            break;
-          }
-          case 'uninstall': {
-            await this.uninstall(data.index);
-            break;
-          }
-          case 'update': {
-            await this.update(data.version, data.index);
-            break;
-          }
-          case 'updateall': {
-            await this.updateall();
-            break;
-          }
-          case 'installFromUrl': {
-            await this.installFromUrl(data.url);
-            break;
-          }
-          case 'blur': {
-            if (this.wp) {
-              if (this.showingInstructions) {
-                this.showingInstructions = false;
-              } else if (this.changed > this.vendorLibraries.getLastBuild()) {
-                await this.externalApi.getBuildTestAPI().buildCode(this.wp, undefined);
-                this.changed = 0;
-              }
+    webviewView.webview.onDidReceiveMessage(async (data: DependencyViewRequest) => {
+      switch (data.type) {
+        case 'loaded': {
+          await this.updateDependencies();
+          break;
+        }
+        case 'install': {
+          await this.install(data.index);
+          break;
+        }
+        case 'uninstall': {
+          await this.uninstall(data.index);
+          break;
+        }
+        case 'update': {
+          await this.update(data.version, data.index);
+          break;
+        }
+        case 'updateall': {
+          await this.updateall();
+          break;
+        }
+        case 'installFromUrl': {
+          await this.installFromUrl(data.url);
+          break;
+        }
+        case 'blur': {
+          if (this.wp) {
+            if (this.showingInstructions) {
+              this.showingInstructions = false;
+            } else if (this.changed > this.vendorLibraries.getLastBuild()) {
+              await this.externalApi.getBuildTestAPI().buildCode(this.wp, undefined);
+              this.changed = 0;
             }
-            break;
           }
-          default: {
-            break;
-          }
+          break;
+        }
+        default: {
+          break;
         }
       }
     });
   }
 
-  private isJSMessage(object: unknown): object is IJSMessage {
-    const maybeJSMessage = object as IJSMessage;
-    return maybeJSMessage && typeof maybeJSMessage.type === 'string';
-  }
-
-  private async update(version: string, indexString: string) {
-    const index = parseInt(indexString, 10);
+  private async update(version: string, index: number) {
     // Make sure we have a workspace
     if (this.wp) {
       // If the version matches the current version then we want to update to latest
@@ -227,17 +206,17 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async install(index: string) {
-    const avail = this.availableDepsList[parseInt(index, 10)];
+  private async install(index: number) {
+    const avail = this.availableDepsList[index];
     if (avail && this.wp) {
       await this.getURLInstallDep(avail);
       await this._refresh(this.wp);
     }
   }
 
-  private async uninstall(index: string) {
+  private async uninstall(index: number) {
     this.sortInstalledDeps();
-    const uninstall = [this.installedDeps[parseInt(index, 10)]];
+    const uninstall = [this.installedDeps[index]];
     if (this.wp) {
       const success = await this.vendorLibraries.uninstallVendorLibraries(uninstall, this.wp);
       if (success) {
@@ -247,7 +226,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async getURLInstallDep(avail: IJsonList | undefined) {
+  private async getURLInstallDep(avail: AvailableDependency | undefined) {
     if (avail && this.wp) {
       const dep = await this.listToDependency(avail);
 
@@ -312,7 +291,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private async listToDependency(avail: IJsonList | undefined) {
+  private async listToDependency(avail: AvailableDependency | undefined) {
     let dependency = undefined;
     if (avail && this.wp) {
       // Check to see if it is already a URL
@@ -448,11 +427,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   }
 
   public async updateDependencies() {
-    await this._view?.webview.postMessage({
+    const message: DependencyViewResponse = {
       type: 'updateDependencies',
       installed: this.installedList,
       available: this.availableDepsList,
-    });
+    };
+    await this._view?.webview.postMessage(message);
   }
 
   public dispose() {
@@ -567,16 +547,17 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     this.availableDepsList.sort(sort);
   }
 
-  public async getAvailableDependencies(): Promise<IJsonList[]> {
+  public async getAvailableDependencies(): Promise<AvailableDependency[]> {
     this.homeDeps = [];
     if (!this.wp) {
       this.onlineDeps = [];
     } else {
-      const projectYear = this.externalApi
+      const projectVersion = this.externalApi
         .getPreferencesAPI()
         .getPreferences(this.wp)
-        .getProjectYear();
-      const manifestURL = this.vendordepMarketplaceURL + `${projectYear}.json`;
+        .getProjectVersion();
+      const marketplaceVersion = stripProjectVersionNonBreaking(projectVersion);
+      const manifestURL = this.vendordepMarketplaceURL + `${marketplaceVersion}.json`;
       try {
         this.onlineDeps = await this.loadFileFromUrl(manifestURL);
       } catch (err) {
@@ -586,7 +567,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
     this.homeDeps = await getHomeDirDeps();
     this.homeDeps.forEach((homedep) => {
-      const depList: IJsonList = {
+      const depList: AvailableDependency = {
         path: homedep.jsonUrl,
         name: homedep.name,
         version: homedep.version,
@@ -605,12 +586,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     return this.onlineDeps;
   }
 
-  protected async loadFileFromUrl(url: string): Promise<IJsonList[]> {
+  protected async loadFileFromUrl(url: string): Promise<AvailableDependency[]> {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(5000),
     });
     if (response.ok) {
-      const json = (await response.json()) as IJsonList[];
+      const json = (await response.json()) as AvailableDependency[];
       if (this.isJsonList(json)) {
         return json;
       } else {
@@ -621,7 +602,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     }
   }
 
-  private isJsonList(jsonDepList: IJsonList[]): jsonDepList is IJsonList[] {
+  private isJsonList(jsonDepList: AvailableDependency[]): jsonDepList is AvailableDependency[] {
     return jsonDepList.every(
       (jsonDep) =>
         jsonDep.path !== undefined &&
@@ -633,88 +614,32 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
     );
   }
 
-  private _getHtmlForWebview(webview: vscode.Webview): string {
-    // Get the local path to main script run in the webview, then convert it to a uri we can use in the webview.
-    const createUri = (fp: string) => {
-      return webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, ...fp.split('/')));
-    };
+  private _getUnavailableHtml(
+    webview: vscode.Webview,
+    title: string,
+    description: string,
+    action: string
+  ): string {
+    const iconsCss = webview
+      .asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'resources', 'media', 'icons.css'))
+      .toString();
 
-    const scriptUri = createUri(`resources/media/main.js`);
-    const styleUri = createUri(`resources/media/main.css`);
-    const vscodeElementsUri = createUri(`resources/media/vscode-elements.css`);
-    const codiconUri = createUri(`resources/media/icons.css`);
-
-    // Return the complete HTML
-    return `
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>WPILib Vendor Dependencies</title>
-        <link rel="preload" href="${vscodeElementsUri}" as="style">
-        <link rel="preload" href="${styleUri}" as="style">
-        <link rel="preload" href="${codiconUri}" as="style">
-        <link rel="preload" href="${scriptUri}" as="script">
-
-        <link rel="stylesheet" href="${vscodeElementsUri}">
-        <link rel="stylesheet" href="${styleUri}">
-        <link rel="stylesheet" href="${codiconUri}" id="vscode-codicon-stylesheet">
-      </head>
-      <body>
-        <div class="top-line">
-          <button id="updateall-action" class="vscode-button block">
-            <i class="codicon codicon-sync"></i>
-            Update All Dependencies
-          </button>
-        </div>
-
-        <details class="vscode-collapsible">
-          <summary>
-            <i class="codicon codicon-chevron-right icon-arrow"></i>
-            <h2 class="title">
-              Install from URL
-            </h2>
-          </summary>
-          <div class="url-install-section">
-            <div class="url-input-container">
-              <input type="text" id="url-input" class="vscode-textfield" placeholder="Enter vendordep URL..." />
-              <button id="install-url-action" class="vscode-button">
-                <i class="codicon codicon-cloud-download"></i>
-                Install
-              </button>
-            </div>
-            <div class="url-help-text">
-              Enter a vendor dependency JSON URL to install a library not listed in the available dependencies.
-            </div>
-          </div>
-        </details>
-
-        <details class="vscode-collapsible always-show-actions" open>
-          <summary>
-            <i class="codicon codicon-chevron-right icon-arrow"></i>
-            <h2 class="title">
-              Installed Dependencies
-            </h2>
-            <div class="actions" id="installed-actions"></div>
-          </summary>
-          <div id="installed-dependencies"></div>
-        </details>
-
-        <details class="vscode-collapsible always-show-actions" open>
-          <summary>
-            <i class="codicon codicon-chevron-right icon-arrow"></i>
-            <h2 class="title">
-              Available Dependencies
-            </h2>
-            <div class="actions" id="available-actions"></div>
-          </summary>
-          <div id="available-dependencies"></div>
-        </details>
-
-        <script src="${scriptUri}"></script>
-      </body>
-    </html>
-  `;
+    return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="${iconsCss}">
+</head>
+<body>
+  <div style="max-width: 500px; margin: 48px auto; text-align: center;">
+    <span class="codicon codicon-warning" style="font-size: 32px; display: block; margin-bottom: 16px;"></span>
+    <b>${title}</b><br>
+    ${description}<br>
+    <br>
+    ${action}
+  </div>
+</body>
+</html>`;
   }
 }

@@ -23,6 +23,7 @@ import { getWPILibHomeDir, UtilitiesAPI } from './shared/utilitiesapi';
 import { addVendorExamples } from './shared/vendorexamples';
 import { setExtensionContext, setJavaHome } from './utilities';
 import { fireVendorDepsChanged, VendorLibraries } from './vendorlibraries';
+import { isNewerProjectVersion } from './versions';
 import { createVsCommands } from './vscommands';
 import { Gradle2025Import } from './webviews/gradle2025import';
 import { Help } from './webviews/help';
@@ -36,7 +37,8 @@ class ExternalAPI implements IExternalAPI {
     const preferencesApi = await PreferencesAPI.Create();
     const deployDebugApi = new DeployDebugAPI(resourceFolder, preferencesApi);
     const buildTestApi = new BuildTestAPI(preferencesApi);
-    const externalApi = new ExternalAPI(preferencesApi, deployDebugApi, buildTestApi);
+    const utilitiesApi = await UtilitiesAPI.Create(resourceFolder);
+    const externalApi = new ExternalAPI(preferencesApi, deployDebugApi, buildTestApi, utilitiesApi);
     return externalApi;
   }
 
@@ -51,7 +53,8 @@ class ExternalAPI implements IExternalAPI {
   private constructor(
     preferencesApi: PreferencesAPI,
     deployDebugApi: DeployDebugAPI,
-    buildTestApi: BuildTestAPI
+    buildTestApi: BuildTestAPI,
+    utilitiesApi: UtilitiesAPI
   ) {
     this.exampleTemplateApi = new ExampleTemplateAPI();
     this.commandApi = new CommandAPI();
@@ -59,7 +62,7 @@ class ExternalAPI implements IExternalAPI {
     this.preferencesApi = preferencesApi;
     this.deployDebugApi = deployDebugApi;
     this.buildTestApi = buildTestApi;
-    this.utilitiesApi = new UtilitiesAPI();
+    this.utilitiesApi = utilitiesApi;
   }
 
   public getExampleTemplateAPI(): ExampleTemplateAPI {
@@ -185,6 +188,7 @@ async function handleAfterTrusted(
   // Also check for local GradleRIO update
   const wp = vscode.workspace.workspaceFolders;
   if (wp) {
+    const currentProjectVersion = externalApi.getUtilitiesAPI().getProjectVersion();
     for (const w of wp) {
       const prefs = externalApi.getPreferencesAPI().getPreferences(w);
       if (prefs.getIsWPILibProject()) {
@@ -207,7 +211,7 @@ async function handleAfterTrusted(
           warnIfMissingCppExtension();
         }
 
-        if (prefs.getProjectYear() === 'intellisense') {
+        if (prefs.getLegacyProjectYear() === 'intellisense') {
           logger.log('Intellisense only build project found');
           continue;
         }
@@ -217,16 +221,23 @@ async function handleAfterTrusted(
           continue;
         }
 
-        if (prefs.getProjectYear() !== '2027_beta1') {
+        // Older projects have projectYear instead of projectVersion and always need importing.
+        // For projectVersion projects, only year/imageBreaking/WPILibBreaking upgrades require
+        // an import; WPILibNonBreaking-only changes do not.
+        const needsImport =
+          prefs.getLegacyProjectYear() !== undefined ||
+          isNewerProjectVersion(currentProjectVersion, prefs.getProjectVersion());
+        if (needsImport) {
           const importPersistentState = new PersistentFolderState(
-            'wpilib.2027_beta1persist',
+            `wpilib.${currentProjectVersion}persist`,
             false,
             w.uri.fsPath
           );
           if (!importPersistentState.Value) {
             const upgradeResult = await vscode.window.showInformationMessage(
               vscode.l10n.t(
-                'This project is not compatible with this version of the extension. Would you like to import this project into 2027_beta1?'
+                'This project is not compatible with this version of the extension. Would you like to import this project into {0}?',
+                currentProjectVersion
               ),
               {
                 modal: true,
@@ -424,7 +435,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   try {
     // Create the help window provider
-    help = await Help.Create(extensionResourceLocation);
+    help = new Help(extensionResourceLocation);
     context.subscriptions.push(help);
   } catch (err) {
     logger.error('error creating help window provider', err);
@@ -435,7 +446,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   try {
     // Create the gradle 2025 import provider
-    gradle2025import = await Gradle2025Import.Create(extensionResourceLocation);
+    gradle2025import = new Gradle2025Import(extensionResourceLocation);
     context.subscriptions.push(gradle2025import);
   } catch (err) {
     logger.error('error creating gradle 2025 importer', err);
@@ -444,7 +455,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   try {
     // Create the new project creator provider
-    const projectcreator = await ProjectCreator.Create(
+    const projectcreator = new ProjectCreator(
       externalApi.getExampleTemplateAPI(),
       extensionResourceLocation
     );

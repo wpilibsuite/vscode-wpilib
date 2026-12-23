@@ -8,26 +8,25 @@ import * as vscode from 'vscode';
 import { generateCopyCpp, generateCopyJava, setDesktopEnabled } from '../shared/generator';
 import { ImportUpdate } from '../shared/importupdater';
 import { IPreferencesJson } from '../shared/preferencesjson';
+import { VendorDepFiles } from '../shared/projectGeneratorUtils';
 import { extensionContext, promptForProjectOpen } from '../utilities';
 import {
-  IGradle2025IPCData,
-  IGradle2025IPCReceive,
-  IGradle2025IPCSend,
-} from './pages/gradle2025importpagetypes';
+  Gradle2025ImportData,
+  Gradle2025Request,
+  Gradle2025Response,
+} from './types/gradle2025import';
 import { WebViewBase } from './webviewbase';
-import { VendorDepFiles } from '../shared/projectGeneratorUtils';
 
-export class Gradle2025Import extends WebViewBase {
-  public static async Create(resourceRoot: string): Promise<Gradle2025Import> {
-    const cimport = new Gradle2025Import(resourceRoot);
-    await cimport.asyncInitialize();
-    return cimport;
-  }
-
+export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
   private onLoad?: () => Promise<void>;
 
-  private constructor(resourceRoot: string) {
-    super('wpilibgradle2025import', 'WPILib Gradle 2025 Import', resourceRoot);
+  constructor(resourceRoot: string) {
+    super(
+      'wpilibgradle2025import',
+      vscode.l10n.t('WPILib Gradle 2025 Import'),
+      resourceRoot,
+      'gradle2025import'
+    );
 
     this.disposables.push(
       vscode.commands.registerCommand('wpilibcore.importGradle2025Project', () => {
@@ -47,39 +46,35 @@ export class Gradle2025Import extends WebViewBase {
       enableScripts: true,
       retainContextWhenHidden: true,
     });
-    if (this.webview) {
-      this.webview.webview.onDidReceiveMessage(
-        async (data: IGradle2025IPCReceive) => {
-          switch (data.type) {
-            case 'loaded':
-              const copy = this.onLoad;
-              this.onLoad = undefined;
-              if (copy) {
-                await copy();
-              }
-              break;
-            case 'gradle2025':
-              await this.handleGradle2025Button();
-              break;
-            case 'newproject':
-              await this.handleNewProjectLoc();
-              break;
-            case 'importproject':
-              if (data.data) {
-                await this.handleImport(data.data);
-              }
-              break;
-            default:
-              break;
-          }
-        },
-        undefined,
-        this.disposables
-      );
+  }
+
+  protected override async onMessage(data: Gradle2025Request) {
+    switch (data.type) {
+      case 'loaded': {
+        const copy = this.onLoad;
+        this.onLoad = undefined;
+        if (copy) {
+          await copy();
+        }
+        break;
+      }
+      case 'gradle2025':
+        await this.handleGradle2025Button();
+        break;
+      case 'newproject':
+        await this.handleNewProjectLoc();
+        break;
+      case 'importproject':
+        if (data.data) {
+          await this.handleImport(data.data);
+        }
+        break;
+      default:
+        break;
     }
   }
 
-  private async postMessage(data: IGradle2025IPCSend): Promise<boolean> {
+  private async postMessage(data: Gradle2025Response): Promise<boolean> {
     if (this.webview) {
       return this.webview.webview.postMessage(data);
     } else {
@@ -172,7 +167,7 @@ export class Gradle2025Import extends WebViewBase {
     }
   }
 
-  private async handleImport(data: IGradle2025IPCData) {
+  private async handleImport(data: Gradle2025ImportData) {
     if (!path.isAbsolute(data.toFolder)) {
       vscode.window.showErrorMessage(vscode.l10n.t('Can only extract to absolute path'));
       return;
@@ -344,12 +339,5 @@ export class Gradle2025Import extends WebViewBase {
     await ImportUpdate(toFolder, replacementFile);
 
     await promptForProjectOpen(vscode.Uri.file(toFolder));
-  }
-
-  private async asyncInitialize() {
-    await this.loadWebpage(
-      path.join(extensionContext.extensionPath, 'resources', 'webviews', 'gradle2025import.html'),
-      path.join(extensionContext.extensionPath, 'resources', 'dist', 'gradle2025importpage.js')
-    );
   }
 }

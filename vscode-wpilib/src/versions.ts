@@ -92,3 +92,69 @@ export function isNewerVersion(version1: IVersion | string, version2: IVersion |
     return version1.else > version2.else;
   }
 }
+
+/**
+ * A WPILib version using the scheme:
+ * <year>.<imageBreaking>-<WPILibBreaking>[.<WPILibNonBreaking>][-alpha|-beta|-rc]
+ *
+ * The first three fields determine whether a project needs to be imported.
+ * The full version is kept for reporting.
+ */
+export type ProjectVersion = {
+  year: number;
+  imageBreaking: number;
+  wpilibBreaking: number;
+  wpilibNonBreaking?: number;
+  version: string;
+};
+
+/** Parses a version in the WPILib project version scheme. */
+export function parseProjectVersion(version: string): ProjectVersion | undefined {
+  // Semver numeric identifiers must not have leading zeroes.
+  const match =
+    /^(0|[1-9]\d*)\.(0|[1-9]\d*)-(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:-alpha|-beta|-rc)?$/.exec(
+      version.trim()
+    );
+  if (!match) {
+    return undefined;
+  }
+
+  return {
+    imageBreaking: parseInt(match[2], 10),
+    version: version.trim(),
+    wpilibBreaking: parseInt(match[3], 10),
+    ...(match[4] === undefined ? {} : { wpilibNonBreaking: parseInt(match[4], 10) }),
+    year: parseInt(match[1], 10),
+  };
+}
+
+/** Removes the optional WPILibNonBreaking field and prerelease qualifier. */
+export function stripProjectVersionNonBreaking(version: string): string {
+  const parsed = parseProjectVersion(version);
+  if (!parsed) {
+    return version;
+  }
+
+  return `${parsed.year}.${parsed.imageBreaking}-${parsed.wpilibBreaking}`;
+}
+
+/**
+ * Checks whether version1 is newer than version2 in the first three fields
+ * (year, imageBreaking, WPILibBreaking). Ignores the nonbreaking field,
+ * prerelease qualifiers, and unparseable versions.
+ */
+export function isNewerProjectVersion(version1: string, version2: string): boolean {
+  const parsed1 = parseProjectVersion(version1);
+  const parsed2 = parseProjectVersion(version2);
+  if (!parsed1 || !parsed2) {
+    return false;
+  }
+
+  if (parsed1.year !== parsed2.year) {
+    return parsed1.year > parsed2.year;
+  }
+  if (parsed1.imageBreaking !== parsed2.imageBreaking) {
+    return parsed1.imageBreaking > parsed2.imageBreaking;
+  }
+  return parsed1.wpilibBreaking > parsed2.wpilibBreaking;
+}

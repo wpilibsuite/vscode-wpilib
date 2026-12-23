@@ -1,5 +1,6 @@
 out
 node_modules
+tsconfig.tsbuildinfo
 .vscode-test/
 *.vsix
 resources/cpp

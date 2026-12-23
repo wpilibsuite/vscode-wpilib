@@ -9,6 +9,7 @@ import { getWPILibApi, IExternalAPI } from '../api';
 import { generateCopyJava } from '../shared/generator';
 import { IPreferencesJson } from '../shared/preferencesjson';
 import { ReplacementPatterns } from '../shared/projectGeneratorUtils';
+import { stripProjectVersionNonBreaking } from '../versions';
 
 async function ensureJavaFilesGeneratedCorrectly(tmp: string, api: IExternalAPI) {
   const robotJavaContent = await readFile(
@@ -20,10 +21,13 @@ async function ensureJavaFilesGeneratedCorrectly(tmp: string, api: IExternalAPI)
   // Ensure packages were replaced in the template
   assert.ok(robotJavaContent.includes('first.robot'));
   // Make sure preferences are correct
-  assert.ok(preferences.currentLanguage === 'java');
-  assert.ok(preferences.teamNumber === 9999);
-  assert.ok(preferences.enableCppIntellisense === false);
-  assert.ok(preferences.projectYear === api.getUtilitiesAPI().getWPILibYear());
+  assert.strictEqual(preferences.currentLanguage, 'java');
+  assert.strictEqual(preferences.teamNumber, 9999);
+  assert.strictEqual(preferences.enableCppIntellisense, false);
+  assert.strictEqual(
+    preferences.projectVersion,
+    stripProjectVersionNonBreaking(api.getUtilitiesAPI().getProjectVersion())
+  );
 }
 
 async function ensureCppFilesGeneratedCorrectly(tmp: string, api: IExternalAPI) {
@@ -33,10 +37,13 @@ async function ensureCppFilesGeneratedCorrectly(tmp: string, api: IExternalAPI) 
     (await readFile(path.join(tmp, '.wpilib', 'wpilib_preferences.json'))).toString()
   ) as IPreferencesJson;
   // Make sure preferences are correct
-  assert.ok(preferences.currentLanguage === 'cpp');
-  assert.ok(preferences.teamNumber === 9999);
-  assert.ok(preferences.enableCppIntellisense === true);
-  assert.ok(preferences.projectYear === api.getUtilitiesAPI().getWPILibYear());
+  assert.strictEqual(preferences.currentLanguage, 'cpp');
+  assert.strictEqual(preferences.teamNumber, 9999);
+  assert.strictEqual(preferences.enableCppIntellisense, true);
+  assert.strictEqual(
+    preferences.projectVersion,
+    stripProjectVersionNonBreaking(api.getUtilitiesAPI().getProjectVersion())
+  );
 }
 
 async function ensureBaseFilesGeneratedCorrectly(tmp: string) {

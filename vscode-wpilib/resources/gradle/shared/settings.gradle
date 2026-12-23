@@ -2,7 +2,7 @@ import org.gradle.internal.os.OperatingSystem
 
 pluginManagement {
     repositories {
-        String wpilibYear = '2027_beta1'
+        String wpilibYear = '2027'
         File wpilibHome
         def os = OperatingSystem.current()
         if (os.isWindows()) {

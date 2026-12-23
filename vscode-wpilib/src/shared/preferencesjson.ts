@@ -4,5 +4,6 @@ export interface IPreferencesJson {
   currentLanguage: string;
   teamNumber: number;
   enableCppIntellisense: boolean;
-  projectYear: string;
+  projectVersion: string;
+  projectYear?: string;
 }

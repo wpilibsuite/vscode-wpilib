@@ -2,13 +2,11 @@
 .vscode-test/**
 node_modules
 .gitignore
-webpack.config.js
-gulpfile.mjs
 src/**
 tsconfig.json
+**/tsconfig.tsbuildinfo
 vsc-extension-quickstart.md
-eslint.config.mjs
-.vscode-test.mjs
+*.mjs
 **/*.map
 **/*.ts
 **/.vscode-test.*
