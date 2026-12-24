@@ -12,6 +12,7 @@ export type AvailableDependency = {
   description: string;
   website: string;
   instructions?: string;
+  isLocal?: boolean; // Loaded from the local copy rather than the marketplace
 };
 
 export type DependencyViewRequest =
