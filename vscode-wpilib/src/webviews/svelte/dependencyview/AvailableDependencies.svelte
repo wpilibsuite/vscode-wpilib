@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import type { AvailableDependency } from '../../types/dependencyview';
 
   type Props = {
@@ -15,7 +16,7 @@
       <span class="dependency-name">{dependency.name}</span>
       <button class="vscode-button" onclick={() => onInstall(index)}>
         <i class="codicon codicon-add"></i>
-        <span> Install</span>
+        <span> {l10n.t('Install')}</span>
       </button>
     </div>
     <div class="dependency-description">

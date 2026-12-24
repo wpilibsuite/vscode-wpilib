@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ProjectType } from '../../../types/projectcreator';
-  import { createTranslator } from '../../lib/i18n';
+  import * as l10n from '@vscode/l10n';
 
   type Props = {
     selected: ProjectType | null;
@@ -9,12 +9,11 @@
   };
 
   let { selected, onSelect, onNext }: Props = $props();
-  const t = createTranslator('projectcreator');
 </script>
 
 <div class="step-header">
-  <h2>{t('Step 1: Select Project Type')}</h2>
-  <p>{t('Choose whether to create a project from a template or an example.')}</p>
+  <h2>{l10n.t('Step 1: Select Project Type')}</h2>
+  <p>{l10n.t('Choose whether to create a project from a template or an example.')}</p>
 </div>
 
 <div class="selection-cards">
@@ -25,8 +24,8 @@
     onclick={() => onSelect(ProjectType.Template)}
     aria-pressed={selected === ProjectType.Template}
   >
-    <h3>{t('Template')}</h3>
-    <p>{t('Start with a basic robot program structure')}</p>
+    <h3>{l10n.t('Template')}</h3>
+    <p>{l10n.t('Start with a basic robot program structure')}</p>
     <div class="card-icon">
       <i class="codicon codicon-notebook-template"></i>
     </div>
@@ -38,8 +37,8 @@
     onclick={() => onSelect(ProjectType.Example)}
     aria-pressed={selected === ProjectType.Example}
   >
-    <h3>{t('Example')}</h3>
-    <p>{t('Start with a complete example project')}</p>
+    <h3>{l10n.t('Example')}</h3>
+    <p>{l10n.t('Start with a complete example project')}</p>
     <div class="card-icon">
       <i class="codicon codicon-notebook"></i>
     </div>
@@ -55,6 +54,6 @@
     disabled={selected === null}
     onclick={onNext}
   >
-    {t('Next')}
+    {l10n.t('Next')}
   </button>
 </div>

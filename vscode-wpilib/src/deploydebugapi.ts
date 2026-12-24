@@ -1,7 +1,6 @@
 'use strict';
 import * as vscode from 'vscode';
 import { ICodeDeployer, IDeployDebugAPI } from './api';
-import { localize as i18n } from './locale';
 import { logger } from './logger';
 import { PreferencesAPI } from './preferencesapi';
 import { RioLogWindow } from './riolog/riologwindow';
@@ -59,13 +58,13 @@ class WPILibDebugConfigurationProvider implements vscode.DebugConfigurationProvi
   ): vscode.ProviderResult<vscode.DebugConfiguration[]> {
     const configurationDeploy: vscode.DebugConfiguration = {
       desktop: false,
-      name: 'WPILib Systemcore Debug',
+      name: vscode.l10n.t('WPILib Systemcore Debug'),
       request: 'launch',
       type: 'wpilib',
     };
     const configurationDebug: vscode.DebugConfiguration = {
       desktop: true,
-      name: 'WPILib Desktop Debug',
+      name: vscode.l10n.t('WPILib Desktop Debug'),
       request: 'launch',
       type: 'wpilib',
     };
@@ -180,7 +179,7 @@ export class DeployDebugAPI implements IDeployDebugAPI {
     args: string[]
   ): Promise<boolean> {
     if (deployer.length <= 0) {
-      vscode.window.showInformationMessage(i18n('message', 'No registered deployers'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No registered deployers'));
       return false;
     }
 
@@ -196,16 +195,16 @@ export class DeployDebugAPI implements IDeployDebugAPI {
     let langSelection: ICodeDeployerQuickPick;
 
     if (validDeployers.length <= 0) {
-      vscode.window.showInformationMessage(i18n('message', 'No available deployers'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No available deployers'));
       return false;
     } else if (validDeployers.length === 1) {
       langSelection = validDeployers[0];
     } else {
       const selection = await vscode.window.showQuickPick(validDeployers, {
-        placeHolder: i18n('ui', 'Pick a language'),
+        placeHolder: vscode.l10n.t('Pick a language'),
       });
       if (!selection) {
-        vscode.window.showInformationMessage(i18n('message', 'Selection exited. Cancelling'));
+        vscode.window.showInformationMessage(vscode.l10n.t('Selection exited. Cancelling'));
         return false;
       }
       langSelection = selection;
@@ -228,8 +227,7 @@ export class DeployDebugAPI implements IDeployDebugAPI {
       return true;
     } catch (err) {
       vscode.window.showErrorMessage(
-        i18n(
-          'message',
+        vscode.l10n.t(
           'Unknown error occurred. See output window or console log for more information.'
         )
       );

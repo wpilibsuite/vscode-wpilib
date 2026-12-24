@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import type { InstalledDependency } from '../../types/dependencyview';
 
   type Props = {
@@ -52,12 +53,12 @@
         onclick={() => onUpdate(index, selectedVersion)}
       >
         {dependency.versionInfo.find((info) => info.version === selectedVersion)?.buttonText ??
-          'Update'}
+          l10n.t('Update')}
       </button>
 
       <button
         class="uninstall-button vscode-button"
-        title={`Uninstall ${dependency.name}`}
+        title={l10n.t('Uninstall {0}', dependency.name)}
         onclick={() => onUninstall(index)}
       >
         <i class="codicon codicon-trash"></i>

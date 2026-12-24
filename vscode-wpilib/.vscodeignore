@@ -2,8 +2,6 @@
 .vscode-test/**
 node_modules
 .gitignore
-i18n/**/package.i18n.json
-locale/**
 src/**
 tsconfig.json
 **/tsconfig.tsbuildinfo

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import { type IIPCReceiveMessage, ReceiveTypes } from '../../../riolog/shared/interfaces';
 
   type Props = {
@@ -75,19 +76,19 @@
     <div
       id="connection-status"
       class={['connection-status', connected ? 'connected' : 'disconnected']}
-      title={connected ? 'Connected to Robot' : 'Disconnected from Robot'}
+      title={connected ? l10n.t('Connected to Robot') : l10n.t('Disconnected from Robot')}
     ></div>
   </div>
 
   <div class="team-number-container">
-    <label for="team-number">Team:</label>
+    <label for="team-number">{l10n.t('Team:')}</label>
     <input
       id="team-number"
       class={['vscode-textfield', inputError && 'error']}
       type="number"
       min="1"
       max="99999"
-      placeholder="Team #"
+      placeholder={l10n.t('Team #')}
       value={teamNumber}
       oninput={(event) => {
         teamNumber = event.currentTarget.value;
@@ -98,9 +99,9 @@
       id="team-number-button"
       class={['vscode-button', appliedFlash && 'success']}
       onclick={applyTeam}
-      title="Apply team number"
+      title={l10n.t('Apply team number')}
     >
-      {appliedFlash ? '✓ Applied' : 'Set'}
+      {appliedFlash ? l10n.t('✓ Applied') : l10n.t('Set')}
     </button>
   </div>
 
@@ -109,7 +110,7 @@
       id="search-input"
       class="vscode-textfield"
       type="text"
-      placeholder="Search logs..."
+      placeholder={l10n.t('Search logs...')}
       bind:value={filterText}
     />
   </div>
@@ -120,33 +121,33 @@
         id="pause-button"
         class={['vscode-button', paused && 'active']}
         onclick={togglePause}
-        title="Pause log updates"
+        title={l10n.t('Pause log updates')}
       >
-        {paused ? `Paused: ${pausedCount}` : 'Pause'}
+        {paused ? l10n.t('Paused: {0}', pausedCount) : l10n.t('Pause')}
       </button>
       <button
         id="discard-button"
         class={['vscode-button', discard && 'active']}
         onclick={toggleDiscard}
-        title="Discard incoming messages"
+        title={l10n.t('Discard incoming messages')}
       >
-        {discard ? 'Resume Capture' : 'Discard'}
+        {discard ? l10n.t('Resume Capture') : l10n.t('Discard')}
       </button>
       <button
         id="clear-button"
         class="vscode-button"
         onclick={onClear}
-        title="Clear all log entries"
+        title={l10n.t('Clear all log entries')}
       >
-        Clear
+        {l10n.t('Clear')}
       </button>
       <button
         id="autoscroll-button"
         class={['vscode-button', !autoScroll && 'active']}
         onclick={() => (autoScroll = !autoScroll)}
-        title="Toggle automatic scrolling"
+        title={l10n.t('Toggle automatic scrolling')}
       >
-        {autoScroll ? 'Auto-Scroll: On' : 'Auto-Scroll: Off'}
+        {autoScroll ? l10n.t('Auto-Scroll: On') : l10n.t('Auto-Scroll: Off')}
       </button>
     </div>
 
@@ -155,36 +156,41 @@
         id="prints-button"
         class={['vscode-button', !showPrints && 'active']}
         onclick={() => (showPrints = !showPrints)}
-        title="Toggle print messages"
+        title={l10n.t('Toggle print messages')}
       >
-        {showPrints ? 'Hide Prints' : 'Show Prints'}
+        {showPrints ? l10n.t('Hide Prints') : l10n.t('Show Prints')}
       </button>
       <button
         id="warnings-button"
         class={['vscode-button', !showWarnings && 'active']}
         onclick={() => (showWarnings = !showWarnings)}
-        title="Toggle warning messages"
+        title={l10n.t('Toggle warning messages')}
       >
-        {showWarnings ? 'Hide Warnings' : 'Show Warnings'}
+        {showWarnings ? l10n.t('Hide Warnings') : l10n.t('Show Warnings')}
       </button>
       <button
         id="timestamps-button"
         class={['vscode-button', !showTimestamps && 'active']}
         onclick={() => (showTimestamps = !showTimestamps)}
-        title="Toggle timestamps"
+        title={l10n.t('Toggle timestamps')}
       >
-        {showTimestamps ? 'Hide Timestamps' : 'Show Timestamps'}
+        {showTimestamps ? l10n.t('Hide Timestamps') : l10n.t('Show Timestamps')}
       </button>
       <button
         id="reconnect-button"
         class={['vscode-button', !autoReconnect && 'active']}
         onclick={toggleReconnect}
-        title="Toggle auto reconnection"
+        title={l10n.t('Toggle auto reconnection')}
       >
-        {autoReconnect ? 'Auto-Reconnect: On' : 'Auto-Reconnect: Off'}
+        {autoReconnect ? l10n.t('Auto-Reconnect: On') : l10n.t('Auto-Reconnect: Off')}
       </button>
-      <button id="save-button" class="vscode-button" onclick={onSave} title="Save log to file">
-        Save Log
+      <button
+        id="save-button"
+        class="vscode-button"
+        onclick={onSave}
+        title={l10n.t('Save log to file')}
+      >
+        {l10n.t('Save Log')}
       </button>
     </div>
   </div>

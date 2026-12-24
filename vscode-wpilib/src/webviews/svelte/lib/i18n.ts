@@ -1,24 +1,14 @@
-import formatMessage from '../../../formatter';
+import * as l10n from '@vscode/l10n';
 
-type MessageInput = string | [string, string];
-type Messages = Record<string, string>;
-
-const domains = new Map<string, Messages>();
-
-function loadDomain(domain: string): Messages {
-  let messages = domains.get(domain);
-  if (!messages) {
-    const element = document.querySelector(`script[data-locale][data-domain="${domain}"]`);
-    messages = JSON.parse(element?.textContent ?? '{}') as Messages;
-    domains.set(domain, messages);
+// The extension host injects the active localization bundle (vscode.l10n.bundle)
+// as window.__wpilibL10nBundle before the webview script runs (see
+// webviewHtml.ts); config() picks it up so l10n.t() resolves translations the
+// same way vscode.l10n.t() does in the host. Each webview entry point
+// (main.ts) imports this module for its side effect.
+declare global {
+  interface Window {
+    __wpilibL10nBundle?: l10n.l10nJsonFormat;
   }
-  return messages;
 }
 
-export function createTranslator(domain: string) {
-  const messages = loadDomain(domain);
-  return (message: MessageInput, ...args: unknown[]): string => {
-    const [key, defaultText] = typeof message === 'string' ? [message, message] : message;
-    return formatMessage(messages[key] ?? defaultText, args);
-  };
-}
+l10n.config({ contents: window.__wpilibL10nBundle ?? {} });

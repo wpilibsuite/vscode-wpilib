@@ -7,24 +7,23 @@ import * as vscode from 'vscode';
  * @param resourceRoot The extension's `resources` folder
  * @param entry Name of the bundle in `resources/dist`, without its extension.
  * @param css Stylesheets in `resources/media`.
- * @param locales Translations by locale domain.
  * @returns The webview HTML.
  */
 export function getWebviewHtml(
   webview: vscode.Webview,
   resourceRoot: vscode.Uri,
   entry: string,
-  css: string[],
-  locales: Record<string, unknown> = {}
+  css: string[]
 ): string {
   const uri = (...segments: string[]) =>
     webview.asWebviewUri(vscode.Uri.joinPath(resourceRoot, ...segments)).toString();
 
   const stylesheets = css.map((file) => `<link rel="stylesheet" href="${uri('media', file)}" />`);
-  const localeScripts = Object.entries(locales).map(
-    ([domain, messages]) =>
-      `<script data-locale data-domain="${domain}" type="application/json">${JSON.stringify(messages).replace(/</g, '\\u003c')}</script>`
-  );
+
+  // Inject the active localization bundle so webview scripts can configure
+  // @vscode/l10n with it (vscode.l10n.t itself is only available in the host).
+  // Escape '<' so bundle contents cannot break out of the script tag.
+  const l10nBundle = JSON.stringify(vscode.l10n.bundle ?? {}).replace(/</g, '\\u003c');
 
   return `<!doctype html>
 <html lang="en">
@@ -35,7 +34,7 @@ export function getWebviewHtml(
   </head>
   <body>
     <div id="app" data-resource-base="${uri()}"></div>
-    ${localeScripts.join('\n    ')}
+    <script>window.__wpilibL10nBundle = ${l10nBundle};</script>
     <script type="module" src="${uri('dist', `${entry}.js`)}"></script>
   </body>
 </html>`;

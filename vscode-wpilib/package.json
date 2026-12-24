@@ -18,6 +18,7 @@
         "workspaceContains:build/vscodeconfig.json"
     ],
     "main": "./out/extension",
+    "l10n": "./l10n",
     "contributes": {
         "viewsContainers": {
             "activitybar": [
@@ -423,6 +424,8 @@
         "build:test": "gulp build && tsc --build src/test --clean && tsc --build src/test",
         "watch": "rolldown -c rolldown.config.mjs -w --environment NODE_ENV:development",
         "test": "npm run build:test && vscode-test",
+        "gulp": "gulp",
+        "l10n-extract": "gulp l10n-extract",
         "vscePackage": "vsce package --no-dependencies"
     },
     "devDependencies": {
@@ -432,14 +435,14 @@
         "@types/node": "^24.15.0",
         "@types/vscode": "1.125.0",
         "@types/xml2js": "^0.4.14",
+        "@vscode/l10n-dev": "^0.0.35",
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.1.0",
         "@vscode/vsce": "^4.1.0",
         "eslint": "^10.14.0",
+        "eslint-plugin-i18next": "^6.1.5",
         "eslint-plugin-svelte": "^3.24.1",
         "gulp": "^5.0.1",
-        "gulp-filter": "^10.0.0",
-        "gulp-yaml": "^2.0.4",
         "mocha": "^11.8.0",
         "prettier": "3.5.3",
         "prettier-plugin-svelte": "^4.2.0",
@@ -448,15 +451,14 @@
         "svelte": "^5.16.0",
         "svelte-check": "^4.8.0",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.72.1",
-        "vscode-nls-dev": "^4.0.4"
+        "typescript-eslint": "^8.72.1"
     },
     "dependencies": {
+        "@vscode/l10n": "^0.0.18",
         "extract-zip": "^2.0.1",
         "jsonc-parser": "^3.3.1",
         "micromatch": "^4.0.8",
         "vscode-cpptools": "^7.1.1",
-        "vscode-nls": "^5.2.0",
         "winston": "^3.19.0",
         "winston-transport": "^4.9.0",
         "xml2js": "^0.6.2"

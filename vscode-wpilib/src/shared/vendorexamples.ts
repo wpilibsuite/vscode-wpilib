@@ -5,7 +5,6 @@ import * as jsonc from 'jsonc-parser';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExampleTemplateAPI, IExampleTemplateCreator } from '../api';
-import { localize as i18n } from '../locale';
 import { logger } from '../logger';
 import { extensionContext } from '../utilities';
 import { generateCopyCpp, generateCopyJava } from './generator';
@@ -118,7 +117,7 @@ export async function addVendorExamples(
                     ))
                   ) {
                     vscode.window.showErrorMessage(
-                      i18n('message', 'Cannot create into non empty folder')
+                      vscode.l10n.t('Cannot create into non empty folder')
                     );
                     return false;
                   }
@@ -135,7 +134,7 @@ export async function addVendorExamples(
                     ))
                   ) {
                     vscode.window.showErrorMessage(
-                      i18n('message', 'Cannot create into non empty folder')
+                      vscode.l10n.t('Cannot create into non empty folder')
                     );
                     return false;
                   }

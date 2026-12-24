@@ -1,6 +1,6 @@
 <script lang="ts">
   import ValidationError from '../../components/shared/ValidationError.svelte';
-  import { createTranslator } from '../../lib/i18n';
+  import * as l10n from '@vscode/l10n';
   import type { ProjectInformation } from '../../lib/ProjectInformation.svelte';
 
   type Props = {
@@ -12,16 +12,15 @@
   };
 
   let { form, showDesktop, onSelectFolder, onBack, onNext }: Props = $props();
-  const t = createTranslator('projectcreator');
 </script>
 
 <div class="step-header">
-  <h2>{t('Step 3: Project Location & Configuration')}</h2>
-  <p>{t('Set where to save your project and configure basic settings.')}</p>
+  <h2>{l10n.t('Step 3: Project Location & Configuration')}</h2>
+  <p>{l10n.t('Set where to save your project and configure basic settings.')}</p>
 </div>
 
 <div class="project-row">
-  <div id="projectfolderdiv" class="project-label"><b>{t('Base Folder')}</b></div>
+  <div id="projectfolderdiv" class="project-label"><b>{l10n.t('Base Folder')}</b></div>
   <div class="project-field-container">
     <input
       id="projectFolder"
@@ -36,12 +35,12 @@
 
 <div class="project-row">
   <button id="projectSelectButton" type="button" class="vscode-button" onclick={onSelectFolder}>
-    {t('Select Folder')}
+    {l10n.t('Select Folder')}
   </button>
 </div>
 
 <div class="project-row">
-  <div id="projectnamediv" class="project-label"><b>{t('Project Name')}</b></div>
+  <div id="projectnamediv" class="project-label"><b>{l10n.t('Project Name')}</b></div>
   <div class="project-field-container">
     <input
       id="projectName"
@@ -55,7 +54,7 @@
 </div>
 
 <div class="project-row">
-  <div class="project-label"><b>{t('Team Number')}</b></div>
+  <div class="project-label"><b>{l10n.t('Team Number')}</b></div>
   <div class="project-field-container">
     <input
       id="teamNumber"
@@ -75,9 +74,9 @@
       <span class="icon">
         <i class="codicon codicon-check icon-checked"></i>
       </span>
-      <span class="text">{t('Create a new folder')}</span>
+      <span class="text">{l10n.t('Create a new folder')}</span>
     </label>
-    <span class="checkbox-help">{t('Creates a new folder at Base Folder/Project Name')}</span>
+    <span class="checkbox-help">{l10n.t('Creates a new folder at Base Folder/Project Name')}</span>
   </div>
 </div>
 
@@ -89,16 +88,18 @@
         <span class="icon">
           <i class="codicon codicon-check icon-checked"></i>
         </span>
-        <span class="text">{t('Enable Desktop Support')}</span>
+        <span class="text">{l10n.t('Enable Desktop Support')}</span>
       </label>
-      <span class="checkbox-help">{t('This enables unit testing and simulation support')}</span>
+      <span class="checkbox-help">
+        {l10n.t('This enables unit testing and simulation support')}
+      </span>
     </div>
   </div>
 {/if}
 
 <div class="wizard-navigation">
   <button id="back-to-step-2" type="button" class="vscode-button secondary" onclick={onBack}>
-    {t('Back')}
+    {l10n.t('Back')}
   </button>
   <button
     id="next-to-step-4"
@@ -107,6 +108,6 @@
     disabled={!form.valid}
     onclick={onNext}
   >
-    {t('Next')}
+    {l10n.t('Next')}
   </button>
 </div>

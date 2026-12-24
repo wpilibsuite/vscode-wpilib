@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import { type IErrorMessage, MessageType } from '../../../riolog/shared/message';
   import AnsiText from './AnsiText.svelte';
   import type { LogEntry } from './LogEntry.svelte';
@@ -56,7 +57,7 @@
       {#if entry.expanded}
         {#if location}
           <div class="location-info">
-            <div>&nbsp;&nbsp; from: {location}</div>
+            <div>&nbsp;&nbsp; {l10n.t('from: {0}', location)}</div>
           </div>
         {/if}
         {#if callStack}
@@ -64,7 +65,7 @@
             <!-- eslint-disable-next-line svelte/require-each-key -->
             {#each callStack.split('\n') as line}
               {#if line.trim() !== ''}
-                <div>&nbsp;&nbsp;&nbsp;&nbsp; at: {line}</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp; {l10n.t('at: {0}', line)}</div>
               {/if}
             {/each}
           </div>

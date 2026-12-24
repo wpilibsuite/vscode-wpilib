@@ -5,7 +5,6 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExampleTemplateAPI, IExampleTemplateCreator } from '../api';
 import { logger } from '../logger';
-import { localize as i18n } from '../locale';
 import { generateCopyCpp, generateCopyJava } from './generator';
 
 export interface ITemplateJsonLayout {
@@ -75,7 +74,7 @@ export async function registerProjectTemplates(
                 ))
               ) {
                 vscode.window.showErrorMessage(
-                  i18n('message', 'Cannot create into non empty folder')
+                  vscode.l10n.t('Cannot create into non empty folder')
                 );
                 return false;
               }
@@ -92,7 +91,7 @@ export async function registerProjectTemplates(
                 ))
               ) {
                 vscode.window.showErrorMessage(
-                  i18n('message', 'Cannot create into non empty folder')
+                  vscode.l10n.t('Cannot create into non empty folder')
                 );
                 return false;
               }

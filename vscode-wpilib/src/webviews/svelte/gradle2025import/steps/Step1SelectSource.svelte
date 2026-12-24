@@ -1,4 +1,6 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
+
   type Props = {
     sourcePath: string;
     onSelectSource: () => void;
@@ -11,13 +13,17 @@
 </script>
 
 <div class="step-header">
-  <h2>Step 1: Select Source Project</h2>
-  <p>Select the build.gradle file of your 2025-2026 WPILib project that you want to import.</p>
+  <h2>{l10n.t('Step 1: Select Source Project')}</h2>
+  <p>
+    {l10n.t(
+      'Select the build.gradle file of your 2025-2026 WPILib project that you want to import.'
+    )}
+  </p>
 </div>
 
 <div class="project-row">
-  <div class="project-label"><b>Gradle Project</b></div>
-  <span>Select the build.gradle file of the gradle project to import.</span>
+  <div class="project-label"><b>{l10n.t('Gradle Project')}</b></div>
+  <span>{l10n.t('Select the build.gradle file of the gradle project to import.')}</span>
 </div>
 
 <div class="project-row">
@@ -26,7 +32,7 @@
 
 <div class="project-row">
   <button id="gradle2025SelectButton" type="button" class="vscode-button" onclick={onSelectSource}>
-    Select Source Project
+    {l10n.t('Select Source Project')}
   </button>
 </div>
 
@@ -39,6 +45,6 @@
     disabled={!canProceed}
     onclick={onNext}
   >
-    Next
+    {l10n.t('Next')}
   </button>
 </div>

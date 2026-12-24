@@ -5,7 +5,6 @@ import { mkdir, readFile, writeFile } from 'fs/promises';
 import * as os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { localize as i18n } from '../locale';
 import { generateCopyCpp, generateCopyJava, setDesktopEnabled } from '../shared/generator';
 import { ImportUpdate } from '../shared/importupdater';
 import { IPreferencesJson } from '../shared/preferencesjson';
@@ -22,7 +21,12 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
   private onLoad?: () => Promise<void>;
 
   constructor(resourceRoot: string) {
-    super('wpilibgradle2025import', 'WPILib Gradle 2025 Import', resourceRoot, 'gradle2025import');
+    super(
+      'wpilibgradle2025import',
+      vscode.l10n.t('WPILib Gradle 2025 Import'),
+      resourceRoot,
+      'gradle2025import'
+    );
 
     this.disposables.push(
       vscode.commands.registerCommand('wpilibcore.importGradle2025Project', () => {
@@ -129,9 +133,9 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
       canSelectMany: false,
       defaultUri: vscode.Uri.file(path.join(os.homedir(), 'Documents')),
       filters: {
-        'Gradle 2025 Project': ['gradle'],
+        [vscode.l10n.t('Gradle 2025 Project')]: ['gradle'],
       },
-      openLabel: 'Select a Project',
+      openLabel: vscode.l10n.t('Select a Project'),
     });
 
     if (!oldProject || oldProject.length !== 1) {
@@ -147,7 +151,7 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
       canSelectFolders: true,
       canSelectMany: false,
       defaultUri: vscode.Uri.file(path.join(os.homedir(), 'Documents')),
-      openLabel: 'Select Folder',
+      openLabel: vscode.l10n.t('Select Folder'),
     };
     const result = await vscode.window.showOpenDialog(open);
 
@@ -165,7 +169,7 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
 
   private async handleImport(data: Gradle2025ImportData) {
     if (!path.isAbsolute(data.toFolder)) {
-      vscode.window.showErrorMessage('Can only extract to absolute path');
+      vscode.window.showErrorMessage(vscode.l10n.t('Can only extract to absolute path'));
       return;
     }
     const oldProjectPath = path.dirname(data.fromProps);
@@ -183,8 +187,7 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
         cpp = false;
       } else {
         await vscode.window.showErrorMessage(
-          i18n(
-            'message',
+          vscode.l10n.t(
             'Failed to detect project language. Check the .wpilib/wpilib_preferences.json file and be sure that the currentLanguage field is set to either "java" or "cpp".'
           ),
           {
@@ -196,8 +199,7 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
     } catch {
       // Error
       await vscode.window.showErrorMessage(
-        i18n(
-          'message',
+        vscode.l10n.t(
           'Failed to detect project type. Did you select the build.gradle file of a wpilib project?'
         ),
         {
@@ -213,8 +215,8 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
     if (!cpp) {
       try {
         const gradleContents = await readFile(gradleFile, 'utf8');
-        const mainClassRegex = 'def ROBOT_MAIN_CLASS = "(.+)"';
-        const regexRes = new RegExp(mainClassRegex, 'g').exec(gradleContents);
+        const MAIN_CLASS_REGEX = 'def ROBOT_MAIN_CLASS = "(.+)"';
+        const regexRes = new RegExp(MAIN_CLASS_REGEX, 'g').exec(gradleContents);
         if (regexRes !== null && regexRes.length === 2) {
           javaRobotPackage = regexRes[1];
         }
@@ -224,15 +226,15 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
 
       if (javaRobotPackage === '') {
         const res = await vscode.window.showInformationMessage(
-          i18n('message', 'Failed to determine robot class. Enter it manually?'),
+          vscode.l10n.t('Failed to determine robot class. Enter it manually?'),
           {
             modal: true,
           },
-          { title: 'Yes' },
-          { title: 'No', isCloseAffordance: true }
+          { title: vscode.l10n.t('Yes') },
+          { title: vscode.l10n.t('No'), isCloseAffordance: true }
         );
-        if (res?.title !== 'Yes') {
-          await vscode.window.showErrorMessage('Project Import Failed');
+        if (res?.title !== vscode.l10n.t('Yes')) {
+          await vscode.window.showErrorMessage(vscode.l10n.t('Project Import Failed'));
           return;
         }
       }
@@ -308,8 +310,7 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
 
     if (!success) {
       vscode.window.showErrorMessage(
-        i18n(
-          'message',
+        vscode.l10n.t(
           'Failed to update. Did you attempt to extract to the existing project folder?'
         ),
         {

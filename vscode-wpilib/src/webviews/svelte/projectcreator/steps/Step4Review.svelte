@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ProjectType } from '../../../types/projectcreator';
   import SummaryBox from '../../components/shared/SummaryBox.svelte';
-  import { createTranslator } from '../../lib/i18n';
+  import * as l10n from '@vscode/l10n';
 
   type Props = {
     projectType: ProjectType;
@@ -14,35 +14,34 @@
   };
 
   let { projectType, language, base, location, teamNumber, onBack, onCreate }: Props = $props();
-  const t = createTranslator('projectcreator');
 
   const projectTypeLabel = $derived(
-    projectType === ProjectType.Template ? t('Template') : t('Example')
+    projectType === ProjectType.Template ? l10n.t('Template') : l10n.t('Example')
   );
 </script>
 
 <div class="step-header">
-  <h2>{t('Step 4: Review & Create')}</h2>
-  <p>{t('Review your selections and create the project.')}</p>
+  <h2>{l10n.t('Step 4: Review & Create')}</h2>
+  <p>{l10n.t('Review your selections and create the project.')}</p>
 </div>
 
 <div class="project-row">
   <SummaryBox
     items={[
-      { label: t('Project Type'), value: projectTypeLabel },
-      { label: t('Language'), value: language },
-      { label: t('Project Base'), value: base },
-      { label: t('Location'), value: location },
-      { label: t('Team Number'), value: teamNumber || t('Not specified') },
+      { label: l10n.t('Project Type'), value: projectTypeLabel },
+      { label: l10n.t('Language'), value: language },
+      { label: l10n.t('Project Base'), value: base },
+      { label: l10n.t('Location'), value: location },
+      { label: l10n.t('Team Number'), value: teamNumber || l10n.t('Not specified') },
     ]}
   />
 </div>
 
 <div class="wizard-navigation">
   <button id="back-to-step-3" type="button" class="vscode-button secondary" onclick={onBack}>
-    {t('Back')}
+    {l10n.t('Back')}
   </button>
   <button id="generateProject" type="button" class="vscode-button" onclick={onCreate}>
-    {t('Create Project')}
+    {l10n.t('Create Project')}
   </button>
 </div>

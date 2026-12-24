@@ -39,7 +39,7 @@ export async function startSimulation(commands: ISimulateCommands): Promise<void
     cwd: commands.workspace.uri.fsPath,
     env,
     mainClass: commands.mainclass,
-    name: 'WPILib Java Simulate',
+    name: vscode.l10n.t('WPILib Java Simulate'),
     request: 'launch',
     stopOnEntry: commands.stopOnEntry,
     type: 'java',

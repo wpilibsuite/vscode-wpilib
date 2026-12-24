@@ -6,7 +6,7 @@
     ProjectType,
   } from '../../types/projectcreator';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
-  import { createTranslator } from '../lib/i18n';
+  import * as l10n from '@vscode/l10n';
   import { ProjectInformation } from '../lib/ProjectInformation.svelte';
   import { getResourceBase } from '../lib/webviewcontext';
   import Step1ProjectType from './steps/Step1ProjectType.svelte';
@@ -15,14 +15,13 @@
   import Step4Review from './steps/Step4Review.svelte';
 
   const vscode = acquireVsCodeApi<ProjectCreatorRequest>();
-  const t = createTranslator('projectcreator');
   const logoPath = `${getResourceBase()}/wpilib-generic.svg`;
 
   const steps = [
-    { step: 1, label: t('Project Type') },
-    { step: 2, label: t('Project Settings') },
-    { step: 3, label: t('Location & Config') },
-    { step: 4, label: t('Review & Create') },
+    { step: 1, label: l10n.t('Project Type') },
+    { step: 2, label: l10n.t('Project Settings') },
+    { step: 3, label: l10n.t('Location & Config') },
+    { step: 4, label: l10n.t('Review & Create') },
   ];
 
   let currentStep: 1 | 2 | 3 | 4 = $state(1);
@@ -31,7 +30,7 @@
   let selectedLanguage = $state('');
   let bases: ProjectBaseOption[] = $state([]);
   let selectedBase = $state('');
-  const form = new ProjectInformation(t);
+  const form = new ProjectInformation();
 
   const showDesktop = $derived(selectedLanguage === 'cpp' && !/romi|xrp/i.test(selectedBase));
 
@@ -89,7 +88,7 @@
 <div class="project-container">
   <img src={logoPath} alt="WPILib" height="75" />
 
-  <h1 class="project-title">{t('Welcome to WPILib New Project Creator')}</h1>
+  <h1 class="project-title">{l10n.t('Welcome to WPILib New Project Creator')}</h1>
 
   <WizardProgress {steps} {currentStep} />
 

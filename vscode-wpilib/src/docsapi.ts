@@ -5,7 +5,6 @@ import { mkdir, unlink } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { downloadFileToStream } from './fetchhelpers';
-import { localize as i18n } from './locale';
 import {
   constructDownloadUrl,
   getMavenMetadata,
@@ -23,14 +22,14 @@ export async function downloadDocs(
   let disposable: vscode.Disposable | undefined;
   try {
     const answer = await vscode.window.showInformationMessage(
-      i18n('message', 'Documentation not installed locally. Would you like to download it?'),
+      vscode.l10n.t('Documentation not installed locally. Would you like to download it?'),
       { modal: true },
-      { title: i18n('ui', 'Yes') },
-      { title: i18n('ui', 'No'), isCloseAffordance: true }
+      { title: vscode.l10n.t('Yes') },
+      { title: vscode.l10n.t('No'), isCloseAffordance: true }
     );
 
-    if (answer?.title === i18n('ui', 'Yes')) {
-      disposable = vscode.window.setStatusBarMessage(i18n('message', 'Downloading Maven MetaData'));
+    if (answer?.title === vscode.l10n.t('Yes')) {
+      disposable = vscode.window.setStatusBarMessage(vscode.l10n.t('Downloading Maven MetaData'));
       const metaDataFile = await getMavenMetadataContents(repoRoot);
       const metaData = await getMavenMetadata(metaDataFile);
       const versions = getMavenVersions(metaData);
@@ -51,7 +50,7 @@ export async function downloadDocs(
       }
 
       disposable.dispose();
-      disposable = vscode.window.setStatusBarMessage(i18n('message', 'Downloading API Docs'));
+      disposable = vscode.window.setStatusBarMessage(vscode.l10n.t('Downloading API Docs'));
 
       await downloadFileToStream(downloadUrl, outputFile);
 
@@ -59,7 +58,7 @@ export async function downloadDocs(
       await mkdir(outputDir, { recursive: true });
 
       disposable.dispose();
-      disposable = vscode.window.setStatusBarMessage(i18n('message', 'Extracting API Docs'));
+      disposable = vscode.window.setStatusBarMessage(vscode.l10n.t('Extracting API Docs'));
 
       await extract(outputFile, {
         dir: outputDir,
@@ -69,7 +68,7 @@ export async function downloadDocs(
     return undefined;
   } catch (err) {
     disposable?.dispose();
-    vscode.window.setStatusBarMessage(i18n('message', 'Error Downloading Docs'), 5000);
+    vscode.window.setStatusBarMessage(vscode.l10n.t('Error Downloading Docs'), 5000);
     throw err;
   } finally {
     disposable?.dispose();

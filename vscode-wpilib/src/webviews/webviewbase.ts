@@ -2,7 +2,6 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { loadLocaleFile } from '../locale';
 import { getWebviewHtml } from './webviewHtml';
 
 export abstract class WebViewBase<TMessage = unknown> {
@@ -13,8 +12,7 @@ export abstract class WebViewBase<TMessage = unknown> {
     protected readonly viewType: string,
     protected readonly title: string,
     protected readonly resourceRoot: string,
-    private readonly entry: string,
-    private readonly localeDomains: string[] = []
+    private readonly entry: string
   ) {}
 
   protected abstract onMessage(message: TMessage): void | Promise<void>;
@@ -37,8 +35,7 @@ export abstract class WebViewBase<TMessage = unknown> {
         this.webview.webview,
         vscode.Uri.file(this.resourceRoot),
         this.entry,
-        ['icons.css', 'vscode-elements.css', 'main.css'],
-        Object.fromEntries(this.localeDomains.map((domain) => [domain, loadLocaleFile(domain)]))
+        ['icons.css', 'vscode-elements.css', 'main.css']
       );
 
       this.webview.webview.onDidReceiveMessage((message: TMessage) => this.onMessage(message));

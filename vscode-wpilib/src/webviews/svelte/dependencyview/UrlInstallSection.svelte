@@ -1,4 +1,6 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
+
   type Props = {
     onInstall: (url: string) => void;
   };
@@ -28,17 +30,18 @@
       id="url-input"
       class="vscode-textfield"
       type="text"
-      placeholder="Enter vendordep URL..."
+      placeholder={l10n.t('Enter vendordep URL...')}
       bind:value={url}
       onkeydown={onKeyDown}
     />
     <button id="install-url-action" class="vscode-button" onclick={install}>
       <i class="codicon codicon-cloud-download"></i>
-      <span> Install</span>
+      <span> {l10n.t('Install')}</span>
     </button>
   </div>
   <div class="url-help-text">
-    Enter a vendor dependency JSON URL to install a library not listed in the available
-    dependencies.
+    {l10n.t(
+      'Enter a vendor dependency JSON URL to install a library not listed in the available dependencies.'
+    )}
   </div>
 </div>

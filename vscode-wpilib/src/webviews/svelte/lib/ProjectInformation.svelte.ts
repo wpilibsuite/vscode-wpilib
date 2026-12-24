@@ -1,27 +1,27 @@
-type Translate = (message: string) => string;
+import * as l10n from '@vscode/l10n';
 
-function validateFolder(value: string, t: Translate): string | null {
+function validateFolder(value: string): string | null {
   const trimmed = value.trim();
   if (trimmed === '') {
-    return t('Base folder is required');
+    return l10n.t('Base folder is required');
   }
   if (trimmed.includes('OneDrive')) {
-    return t("Invalid Base Folder - Folder can't be in OneDrive");
+    return l10n.t("Invalid Base Folder - Folder can't be in OneDrive");
   }
   return null;
 }
 
-function validateName(value: string, t: Translate): string | null {
-  return value.trim() === '' ? t('Project name is required') : null;
+function validateName(value: string): string | null {
+  return value.trim() === '' ? l10n.t('Project name is required') : null;
 }
 
-function validateTeamNumber(value: string, t: Translate): string | null {
+function validateTeamNumber(value: string): string | null {
   const trimmed = value.trim();
   if (trimmed === '') {
     return null;
   }
   const teamNumber = /^\d+$/.test(trimmed) ? Number.parseInt(trimmed, 10) : NaN;
-  return teamNumber >= 1 && teamNumber <= 25599 ? null : t('Invalid Team Number');
+  return teamNumber >= 1 && teamNumber <= 25599 ? l10n.t('Invalid Team Number') : null;
 }
 
 class ValidatedField {
@@ -42,7 +42,7 @@ class ValidatedField {
     return this.#validate(this.#value);
   }
 
-  /** Returns an error message if the field is invalid, or null if the field is either valid or has not been edited by the user yet. */
+  /** Returns the error message if the field is invalid, or null if the field is either valid or has not been edited by the user yet. */
   get shownError(): string | null {
     return this.#edited ? this.error : null;
   }
@@ -61,10 +61,10 @@ export class ProjectInformation {
   newFolder = $state(true);
   desktop = $state(false);
 
-  constructor(t: Translate = (message) => message) {
-    this.folder = new ValidatedField((value) => validateFolder(value, t));
-    this.name = new ValidatedField((value) => validateName(value, t));
-    this.teamNumber = new ValidatedField((value) => validateTeamNumber(value, t));
+  constructor() {
+    this.folder = new ValidatedField(validateFolder);
+    this.name = new ValidatedField(validateName);
+    this.teamNumber = new ValidatedField(validateTeamNumber);
   }
 
   get valid(): boolean {

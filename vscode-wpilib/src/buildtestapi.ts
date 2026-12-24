@@ -2,7 +2,6 @@
 
 import * as vscode from 'vscode';
 import { IBuildTestAPI, ICodeBuilder } from './api';
-import { localize as i18n } from './locale';
 import { PreferencesAPI } from './preferencesapi';
 
 interface ICodeBuilderQuickPick extends vscode.QuickPickItem {
@@ -74,7 +73,7 @@ export class BuildTestAPI implements IBuildTestAPI {
     args: string[]
   ): Promise<boolean> {
     if (builder.length <= 0) {
-      vscode.window.showInformationMessage(i18n('message', 'No registered deployers'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No registered deployers'));
       return false;
     }
 
@@ -90,16 +89,16 @@ export class BuildTestAPI implements IBuildTestAPI {
     let langSelection: ICodeBuilderQuickPick;
 
     if (validBuilders.length <= 0) {
-      vscode.window.showInformationMessage(i18n('message', 'No available builders'));
+      vscode.window.showInformationMessage(vscode.l10n.t('No available builders'));
       return false;
     } else if (validBuilders.length === 1) {
       langSelection = validBuilders[0];
     } else {
       const selection = await vscode.window.showQuickPick(validBuilders, {
-        placeHolder: i18n('ui', 'Pick a language'),
+        placeHolder: vscode.l10n.t('Pick a language'),
       });
       if (!selection) {
-        vscode.window.showInformationMessage(i18n('message', 'Selection exited. Cancelling'));
+        vscode.window.showInformationMessage(vscode.l10n.t('Selection exited. Cancelling'));
         return false;
       }
       langSelection = selection;

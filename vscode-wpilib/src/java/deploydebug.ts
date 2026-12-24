@@ -71,21 +71,21 @@ class DebugCodeDeployer implements ICodeDeployer {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    let command = 'deploy ' + args.join(' ') + ' -PdebugMode -PteamNumber=' + teamNumber;
+    let COMMAND = 'deploy ' + args.join(' ') + ' -PdebugMode -PteamNumber=' + teamNumber;
     if (this.preferences.getPreferences(workspace).getSkipTests()) {
-      command += ' -xcheck';
+      COMMAND += ' -xcheck';
     }
     const prefs = this.preferences.getPreferences(workspace);
     // If deploy offline, and builds online, set flags
     // Otherwise, build offline will be set later
     if (prefs.getDeployOffline() && !prefs.getOffline()) {
-      command += ' --offline';
+      COMMAND += ' --offline';
     }
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'Java Debug',
+      vscode.l10n.t('Java Debug'),
       this.executeApi,
       prefs
     );
@@ -100,7 +100,7 @@ class DebugCodeDeployer implements ICodeDeployer {
     const parsedDebugInfo: IJavaDebugInfo[] = jsonc.parse(debugInfo) as IJavaDebugInfo[];
     if (parsedDebugInfo.length === 0) {
       await vscode.window.showInformationMessage(
-        'No debug configurations found. Is this a robot project?',
+        vscode.l10n.t('No debug configurations found. Is this a robot project?'),
         {
           modal: true,
         }
@@ -114,10 +114,10 @@ class DebugCodeDeployer implements ICodeDeployer {
         arr.push(new JavaQuickPick<IJavaDebugInfo>(i, i.name));
       }
       const picked = await vscode.window.showQuickPick(arr, {
-        placeHolder: 'Select a target',
+        placeHolder: vscode.l10n.t('Select a target'),
       });
       if (!picked) {
-        vscode.window.showInformationMessage('Target cancelled');
+        vscode.window.showInformationMessage(vscode.l10n.t('Target cancelled'));
         return false;
       }
       targetDebugInfo = picked.debugInfo;
@@ -130,7 +130,7 @@ class DebugCodeDeployer implements ICodeDeployer {
 
     if (targetInfoArray.length === 0) {
       await vscode.window.showInformationMessage(
-        'No debug configurations found. Is this a robot project?',
+        vscode.l10n.t('No debug configurations found. Is this a robot project?'),
         {
           modal: true,
         }
@@ -146,10 +146,10 @@ class DebugCodeDeployer implements ICodeDeployer {
         arr.push(new JavaQuickPick<ITargetInfo>(i, i.name));
       }
       const picked = await vscode.window.showQuickPick(arr, {
-        placeHolder: 'Select an artifact',
+        placeHolder: vscode.l10n.t('Select an artifact'),
       });
       if (!picked) {
-        vscode.window.showInformationMessage('Artifact cancelled');
+        vscode.window.showInformationMessage(vscode.l10n.t('Artifact cancelled'));
         return false;
       }
       targetInfoParsed = picked.debugInfo;
@@ -169,7 +169,7 @@ class DebugCodeDeployer implements ICodeDeployer {
     return 'java';
   }
   public getDescription(): string {
-    return 'Java Debugging';
+    return vscode.l10n.t('Java Debugging');
   }
 }
 
@@ -193,21 +193,21 @@ class DeployCodeDeployer implements ICodeDeployer {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    let command = 'deploy ' + args.join(' ') + ' -PteamNumber=' + teamNumber;
+    let COMMAND = 'deploy ' + args.join(' ') + ' -PteamNumber=' + teamNumber;
     if (this.preferences.getPreferences(workspace).getSkipTests()) {
-      command += ' -xcheck';
+      COMMAND += ' -xcheck';
     }
     const prefs = this.preferences.getPreferences(workspace);
     // If deploy offline, and builds online, set flags
     // Otherwise, build offline will be set later
     if (prefs.getDeployOffline() && !prefs.getOffline()) {
-      command += ' --offline';
+      COMMAND += ' --offline';
     }
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'Java Deploy',
+      vscode.l10n.t('Java Deploy'),
       this.executeApi,
       prefs
     );
@@ -220,7 +220,7 @@ class DeployCodeDeployer implements ICodeDeployer {
     return 'java';
   }
   public getDescription(): string {
-    return 'Java Deploy';
+    return vscode.l10n.t('Java Deploy');
   }
 }
 
@@ -245,13 +245,13 @@ class SimulateCodeDeployer implements ICodeDeployer {
     ...args: string[]
   ): Promise<boolean> {
     // TODO Support debug JNI mode simulation
-    const command = 'simulateExternalJava ' + args.join(' ');
+    const COMMAND = 'simulateExternalJava ' + args.join(' ');
     const prefs = this.preferences.getPreferences(workspace);
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'Java Simulate',
+      vscode.l10n.t('Java Simulate'),
       this.executeApi,
       prefs
     );
@@ -268,7 +268,7 @@ class SimulateCodeDeployer implements ICodeDeployer {
     ) as IJavaSimulateInfo[];
     if (parsedSimulateInfo.length === 0) {
       await vscode.window.showInformationMessage(
-        'No debug configurations found. Do you have desktop builds enabled?',
+        vscode.l10n.t('No debug configurations found. Do you have desktop builds enabled?'),
         {
           modal: true,
         }
@@ -282,10 +282,10 @@ class SimulateCodeDeployer implements ICodeDeployer {
         arr.push(new JavaQuickPick<IJavaSimulateInfo>(i, i.name));
       }
       const picked = await vscode.window.showQuickPick(arr, {
-        placeHolder: 'Select an artifact',
+        placeHolder: vscode.l10n.t('Select an artifact'),
       });
       if (!picked) {
-        vscode.window.showInformationMessage('Artifact cancelled');
+        vscode.window.showInformationMessage(vscode.l10n.t('Artifact cancelled'));
         return false;
       }
       targetSimulateInfo = picked.debugInfo;
@@ -311,10 +311,10 @@ class SimulateCodeDeployer implements ICodeDeployer {
         }
         const quickPick = await vscode.window.showQuickPick(extList, {
           canPickMany: true,
-          placeHolder: 'Pick extensions to run',
+          placeHolder: vscode.l10n.t('Pick extensions to run'),
         });
         if (!quickPick) {
-          vscode.window.showInformationMessage('Simulation cancelled');
+          vscode.window.showInformationMessage(vscode.l10n.t('Simulation cancelled'));
           return false;
         }
         for (const qp of quickPick) {
@@ -341,7 +341,7 @@ class SimulateCodeDeployer implements ICodeDeployer {
     return 'java';
   }
   public getDescription(): string {
-    return 'Java Simulation';
+    return vscode.l10n.t('Java Simulation');
   }
 }
 
