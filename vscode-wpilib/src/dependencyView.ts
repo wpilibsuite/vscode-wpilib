@@ -293,6 +293,18 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   private async listToDependency(avail: AvailableDependency | undefined) {
     let dependency = undefined;
     if (avail && this.wp) {
+      // A local copy is listed with its jsonUrl as the path, which may serve a different
+      // version than the one selected, so install the copy on disk instead of fetching it.
+      const local = this.homeDeps.find(
+        (homdep) =>
+          homdep.uuid === avail.uuid &&
+          homdep.version === avail.version &&
+          homdep.jsonUrl === avail.path
+      );
+      if (local) {
+        return local;
+      }
+
       // Check to see if it is already a URL
       let url = avail.path;
       if (url.substring(0, 4) !== 'http') {
