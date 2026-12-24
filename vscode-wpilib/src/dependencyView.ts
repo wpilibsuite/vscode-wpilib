@@ -293,16 +293,12 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
   private async listToDependency(avail: AvailableDependency | undefined) {
     let dependency = undefined;
     if (avail && this.wp) {
-      // A local copy is listed with its jsonUrl as the path, which may serve a different
-      // version than the one selected, so install the copy on disk instead of fetching it.
-      const local = this.homeDeps.find(
-        (homdep) =>
-          homdep.uuid === avail.uuid &&
-          homdep.version === avail.version &&
-          homdep.jsonUrl === avail.path
+      const homeDep = this.homeDeps.find(
+        (dep) => dep.uuid === avail.uuid && dep.version === avail.version
       );
-      if (local) {
-        return local;
+      // The path of a local copy is its jsonUrl, which may serve a different version
+      if (avail.isLocal) {
+        return homeDep;
       }
 
       // Check to see if it is already a URL
@@ -313,9 +309,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       try {
         dependency = await this.vendorLibraries.getJsonDepURL(url);
       } catch {
-        dependency = this.homeDeps.find(
-          (homdep) => homdep.uuid === avail.uuid && homdep.version === avail.version
-        );
+        dependency = homeDep;
       }
     }
     return dependency;
@@ -590,6 +584,7 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
         uuid: i18n('ui', homedep.uuid),
         description: i18n('ui', 'Loaded from Local Copy'),
         website: i18n('ui', 'Loaded from Local Copy'),
+        isLocal: true,
       };
       const found = this.onlineDeps.find(
         (onlinedep) => onlinedep.uuid === depList.uuid && onlinedep.version === depList.version
