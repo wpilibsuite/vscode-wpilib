@@ -210,18 +210,18 @@ export class HeaderTreeProvider implements vscode.TreeDataProvider<Entry> {
         }
       }
 
-      let exeType = '';
+      let binaryName = bin.componentName;
       if (bin.executable) {
-        exeType = vscode.l10n.t(' (Exe)');
+        binaryName = vscode.l10n.t('{0} (Exe)', bin.componentName);
       } else if (bin.sharedLibrary) {
-        exeType = vscode.l10n.t(' (Shared)');
+        binaryName = vscode.l10n.t('{0} (Shared)', bin.componentName);
       } else if (bin.sharedLibrary !== undefined && bin.executable !== undefined) {
-        exeType = vscode.l10n.t(' (Static)');
+        binaryName = vscode.l10n.t('{0} (Static)', bin.componentName);
       }
 
       entries.push({
         binaryFiles: bin.libHeaders,
-        binaryName: bin.componentName + ` ${exeType}`,
+        binaryName,
         type: vscode.FileType.Unknown,
         uri: vscode.Uri.file(bin.componentName),
       });

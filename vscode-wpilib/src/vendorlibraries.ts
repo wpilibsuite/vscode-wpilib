@@ -34,7 +34,7 @@ class LibraryQuickPick implements vscode.QuickPickItem {
     this.label = dep.name;
     this.description = dep.version;
     if (oldVersion) {
-      this.description += ` (${vscode.l10n.t('Old Version: {0}', oldVersion)})`;
+      this.description = vscode.l10n.t('{0} (Old Version: {1})', dep.version, oldVersion);
     }
     this.dep = dep;
   }

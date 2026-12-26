@@ -216,7 +216,6 @@ export default defineConfig([
     'node_modules/',
     '.vscode-test/',
     '.vscode-test.mjs',
-    '.opencode/',
   ]),
   {
     files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
