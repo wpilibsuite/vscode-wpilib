@@ -425,7 +425,7 @@
         "watch": "rolldown -c rolldown.config.mjs -w --environment NODE_ENV:development",
         "test": "npm run build:test && vscode-test",
         "gulp": "gulp",
-        "l10n-extract": "gulp l10n-extract",
+        "l10n-extract": "gulp l10n-extract && npx prettier -w l10n/*.l10n.json package.nls.*.json",
         "vscePackage": "vsce package --no-dependencies"
     },
     "devDependencies": {

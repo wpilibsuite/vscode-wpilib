@@ -83,6 +83,9 @@ jobs:
       - name: Lint
         run: npm run lint
         working-directory: vscode-wpilib
+      - name: Check l10n bundle is up to date
+        run: npm run l10n-extract
+        working-directory: vscode-wpilib
       - name: Check output
         run: git --no-pager diff --exit-code HEAD
       - name: Generate diff
