@@ -14,6 +14,8 @@ interface IReplaceGroup {
 interface IToUpdate {
   fileMatcher: string;
   flags: string;
+  /** Leave the text of string literals as it is. */
+  skipStrings?: boolean;
   replacements: IReplaceGroup[];
 }
 
@@ -43,7 +45,11 @@ export async function ImportUpdate(srcDir: string, updateFile: string): Promise<
         if (!entry.isFile()) {
           continue;
         }
-        await processFile(path.join(entry.parentPath, entry.name), replacements);
+        await processFile(
+          path.join(entry.parentPath, entry.name),
+          replacements,
+          updater.skipStrings
+        );
       }
     }
 

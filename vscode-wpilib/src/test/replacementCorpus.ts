@@ -12,6 +12,7 @@ export interface IReplaceGroup {
 export interface IToUpdate {
   fileMatcher: string;
   flags: string;
+  skipStrings?: boolean;
   replacements: IReplaceGroup[];
 }
 

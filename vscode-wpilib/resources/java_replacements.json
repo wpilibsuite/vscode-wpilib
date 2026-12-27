@@ -2,6 +2,7 @@
   {
     "fileMatcher": "**/*.java",
     "flags": "g",
+    "skipStrings": true,
     "replacements": [
       {
         "from": "edu.wpi.first.util.ClassPreloader",

@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises';
 import { before } from 'mocha';
 import { tmpdir } from 'os';
 import * as path from 'path';
+import { applyReplacements } from '../shared/fileUtils';
 import { ImportUpdate } from '../shared/importupdater';
 import {
   configs,
@@ -21,10 +22,11 @@ import {
 function applyGroups(content: string, groupsToApply: IToUpdate[]): string {
   let updated = content;
   for (const group of groupsToApply) {
-    for (const entry of group.replacements) {
-      const pattern = new RegExp(entry.from, group.flags);
-      updated = updated.replace(pattern, entry.to);
-    }
+    updated = applyReplacements(
+      updated,
+      group.replacements.map((entry) => [new RegExp(entry.from, group.flags), entry.to]),
+      group.skipStrings
+    );
   }
   return updated;
 }
@@ -161,6 +163,53 @@ suite('Replacement idempotence', () => {
           `Applying all ${config.label} replacement groups twice must be stable`
         );
       });
+    });
+  }
+});
+
+suite('Replacement results', () => {
+  // Each case is 2026 code and what every rule together should turn it into.
+  const cases: Record<string, Array<[name: string, from: string, to: string]>> = {
+    Java: [
+      [
+        'text in strings',
+        'log("Drive/ChassisSpeeds", new ChassisSpeeds()); log("SwerveModuleState");',
+        'log("Drive/ChassisSpeeds", new ChassisVelocities()); log("SwerveModuleState");',
+      ],
+      [
+        'strings with quotes, text blocks and quotes outside strings',
+        'log("a \\" Timer.getFPGATimestamp()", \'"\', new ChassisSpeeds()); // don\'t "\nf("""\nChassisSpeeds "x"\n""", new ChassisSpeeds());',
+        'log("a \\" Timer.getFPGATimestamp()", \'"\', new ChassisVelocities()); // don\'t "\nf("""\nChassisSpeeds "x"\n""", new ChassisVelocities());',
+      ],
+    ],
+    'C++': [
+      [
+        'text in strings',
+        'Log("Pigeon Rotation2d", frc::Rotation2d{}); // Rotation2d',
+        'Log("Pigeon Rotation2d", wpi::math::Rotation2d{}); // wpi::math::Rotation2d',
+      ],
+      [
+        'raw strings, and includes are still updated',
+        '#include "frc/Timer.h"\nLog(R"(frc::Timer "Pose2d")", 1\'000, frc::Timer{});',
+        '#include "wpi/system/Timer.hpp"\nLog(R"(frc::Timer "Pose2d")", 1\'000, wpi::Timer{});',
+      ],
+    ],
+  };
+
+  for (const config of configs) {
+    suite(config.label, () => {
+      let groups: IToUpdate[];
+
+      before(async () => {
+        groups = await loadGroups(config.replacementsFile);
+      });
+
+      for (const [name, from, to] of cases[config.label]) {
+        test(name, () => {
+          assert.strictEqual(applyGroups(from, groups), to);
+          assert.strictEqual(applyGroups(to, groups), to, 'a second run must not change anything');
+        });
+      }
     });
   }
 });

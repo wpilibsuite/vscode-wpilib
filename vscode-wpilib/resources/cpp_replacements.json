@@ -290,6 +290,7 @@
   {
     "fileMatcher": "**/*{.cpp,.c,.cc,.h,.hh,.hpp}",
     "flags": "g",
+    "skipStrings": true,
     "replacements": [
       { "from": "(\\b)wpi::contains(\\b)", "to": "$1wpi::util::contains$2" },
       { "from": "(\\b)wpi::contains_lower(\\b)", "to": "$1wpi::util::contains_lower$2" },
