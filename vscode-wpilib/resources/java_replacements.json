@@ -84,8 +84,52 @@
       { "from": "edu.wpi.first.wpilibj.StructTestBase", "to": "org.wpilib.StructTestBase" },
       { "from": "edu.wpi.first.wpilibj.UtilityClassTest", "to": "org.wpilib.UtilityClassTest" },
       {
-        "from": "edu.wpi.first.wpilibj.DriverStation",
-        "to": "org.wpilib.driverstation.MatchState;\nimport org.wpilib.driverstation.RobotState;\nimport org.wpilib.driverstation.Alliance;\nimport org.wpilib.driverstation.MatchType;\nimport org.wpilib.driverstation.DriverStationErrors;\nimport org.wpilib.driverstation.DriverStation"
+        "from": "import edu.wpi.first.wpilibj.DriverStation;",
+        "to": "import org.wpilib.driverstation.MatchState;\nimport org.wpilib.driverstation.RobotState;\nimport org.wpilib.driverstation.Alliance;\nimport org.wpilib.driverstation.MatchType;\nimport org.wpilib.driverstation.DriverStationErrors;\nimport org.wpilib.driverstation.DriverStation;"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.DriverStation\\b",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)Alliance\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)MatchType\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)report(?:Error|Warning)\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)get(?:Alliance|MatchType|MatchNumber|EventName|ReplayNumber|Location|MatchTime|GameSpecificMessage)\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)is(?:Enabled|Disabled|Autonomous|Teleop|Test|AutonomousEnabled|TeleopEnabled|TestEnabled|FMSAttached|DSAttached)\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.Alliance;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.MatchType;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.DriverStationErrors;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.MatchState;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.RobotState;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)))",
+        "to": ""
       },
       { "from": "edu.wpi.first.wpilibj.GenericHID", "to": "org.wpilib.driverstation.GenericHID" },
       { "from": "edu.wpi.first.wpilibj.Joystick", "to": "org.wpilib.driverstation.Joystick" },
@@ -341,7 +385,18 @@
       },
       { "from": "edu.wpi.first.wpilibj.Preferences", "to": "org.wpilib.preferences.Preferences" },
       { "from": "org.wpilib.util.Preferences", "to": "org.wpilib.preferences.Preferences" },
+      { "from": "edu.wpi.first.util.datalog\\b", "to": "org.wpilib.datalog" },
+      { "from": "org.wpilib.util.datalog\\b", "to": "org.wpilib.datalog" },
+      { "from": "edu.wpi.first.util.FileLogger\\b", "to": "org.wpilib.datalog.FileLogger" },
       { "from": "edu.wpi.first.util", "to": "org.wpilib.util" },
+      {
+        "from": "edu.wpi.first.math.geometry.((?:struct\\.|proto\\.)?(?:Rectangle2d|Ellipse2d))",
+        "to": "org.wpilib.math.shape.$1"
+      },
+      {
+        "from": "edu.wpi.first.math.trajectory.(TrajectoryGenerator|TrajectoryParameterizer)\\b",
+        "to": "org.wpilib.math.trajectory.DrivetrainSpline$1"
+      },
       { "from": "edu.wpi.first.math", "to": "org.wpilib.math" },
       { "from": "edu.wpi.first.net", "to": "org.wpilib.net" },
       { "from": "edu.wpi.first.datalog", "to": "org.wpilib.datalog" },
@@ -349,6 +404,10 @@
       { "from": "org.wpilib.commands3", "to": "org.wpilib.command3" },
       { "from": "edu.wpi.first.networktables", "to": "org.wpilib.networktables" },
       { "from": "edu.wpi.first.fields", "to": "org.wpilib.fields" },
+      {
+        "from": "edu.wpi.first.hal.CANStreamMessage\\b",
+        "to": "org.wpilib.hardware.hal.can.CANStreamMessage"
+      },
       { "from": "edu.wpi.first.hal", "to": "org.wpilib.hardware.hal" },
       { "from": "edu.wpi.first.units", "to": "org.wpilib.units" },
       {
@@ -372,6 +431,10 @@
         "from": "org.wpilib.vision.apriltag.AprilTagFields",
         "to": "org.wpilib.fields.Fields"
       },
+      {
+        "from": "(?:edu\\.wpi\\.first|org\\.wpilib\\.vision)\\.apriltag\\.AprilTag\\b",
+        "to": "org.wpilib.fields.FieldTag"
+      },
       { "from": "edu.wpi.first.apriltag", "to": "org.wpilib.vision.apriltag" },
       { "from": "edu.wpi.first.epilogue.processor", "to": "org.wpilib.epilogue.processor" },
       { "from": "edu.wpi.first.epilogue", "to": "org.wpilib.epilogue" },
@@ -385,6 +448,30 @@
       { "from": "edu.wpi.first.wpilibj.examples", "to": "org.wpilib.examples" },
       { "from": "edu.wpi.first.wpilibj.snippets", "to": "org.wpilib.snippets" },
       { "from": "edu.wpi.first.wpilibj.templates", "to": "org.wpilib.templates" },
+      {
+        "from": "edu.wpi.first.wpilibj.util.WPILibVersion\\b",
+        "to": "org.wpilib.system.WPILibVersion"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.counter.(EdgeConfiguration|Tachometer)",
+        "to": "org.wpilib.hardware.counter.$1"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.simulation.PS4ControllerSim\\b",
+        "to": "org.wpilib.simulation.DualShock4ControllerSim"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.simulation.PS5ControllerSim\\b",
+        "to": "org.wpilib.simulation.DualSenseControllerSim"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.smartdashboard.SendableChooser\\b",
+        "to": "org.wpilib.tunable.Selectable"
+      },
+      {
+        "from": "org.wpilib.smartdashboard.SendableChooser\\b",
+        "to": "org.wpilib.tunable.Selectable"
+      },
       { "from": "edu.wpi.first.wpilibj", "to": "org.wpilib" },
       { "from": "AprilTagFieldLayout", "to": "Field" },
       { "from": "AprilTagFields", "to": "Fields" },
@@ -402,8 +489,11 @@
       { "from": "Fields.kDefaultField", "to": "Fields.DEFAULT_FIELD" },
       { "from": "Fields.kBaseResourceDir", "to": "Fields.BASE_RESOURCE_DIR" },
       { "from": "GradientType.kContinuous", "to": "GradientType.CONTINUOUS" },
-      { "from": "GradientType.kDiscrete", "to": "GradientType.DISCRETE" },
-      { "from": "Pose2d.kZero", "to": "Pose2d.ZERO" },
+      { "from": "\\bGradientType.kDiscontinuous\\b", "to": "GradientType.DISCONTINUOUS" },
+      { "from": "\\b((?:Pose|Rotation|Transform|Translation)[23]d)\\.kZero\\b", "to": "$1.ZERO" },
+      { "from": "\\bRotation2d\\.kPi\\b", "to": "Rotation2d.PI" },
+      { "from": "\\bRotation2d\\.k(CW|CCW)_Pi_2\\b", "to": "Rotation2d.$1_PI_2" },
+      { "from": "\\bRotation2d\\.k(CW|CCW)_90deg\\b", "to": "Rotation2d.$1_90DEG" },
       {
         "from": "DifferentialDriveWheelSpeeds",
         "to": "DifferentialDriveWheelVelocities"
@@ -414,9 +504,6 @@
       },
       { "from": "CTREPCM", "to": "CTRE_PCM" },
       { "from": "REVPH", "to": "REV_PH" },
-      { "from": "DoubleSolenoid.Value.kOff", "to": "DoubleSolenoid.Value.OFF" },
-      { "from": "DoubleSolenoid.Value.kForward", "to": "DoubleSolenoid.Value.FORWARD" },
-      { "from": "DoubleSolenoid.Value.kReverse", "to": "DoubleSolenoid.Value.REVERSE" },
       { "from": "ColorOrder.kRGB", "to": "ColorOrder.RGB" },
       { "from": "ColorOrder.kBGR", "to": "ColorOrder.BGR" },
       { "from": "ColorOrder.kGRB", "to": "ColorOrder.GRB" },
@@ -426,35 +513,264 @@
       { "from": "MountOrientation.kFlat", "to": "MountOrientation.FLAT" },
       { "from": "MountOrientation.kLandscape", "to": "MountOrientation.LANDSCAPE" },
       { "from": "MountOrientation.kPortrait", "to": "MountOrientation.PORTRAIT" },
+      { "from": "\\bDebounceType\\.kRising\\b", "to": "DebounceType.RISING" },
+      { "from": "\\bDebounceType\\.kFalling\\b", "to": "DebounceType.FALLING" },
+      { "from": "\\bDebounceType\\.kBoth\\b", "to": "DebounceType.BOTH" },
+      { "from": "\\bModuleType\\.kCTRE\\b", "to": "ModuleType.CTRE" },
+      { "from": "\\bModuleType\\.kRev\\b", "to": "ModuleType.REV" },
+      {
+        "from": "\\bInterruptionBehavior\\.kCancelSelf\\b",
+        "to": "InterruptionBehavior.CANCEL_SELF"
+      },
+      {
+        "from": "\\bInterruptionBehavior\\.kCancelIncoming\\b",
+        "to": "InterruptionBehavior.CANCEL_INCOMING"
+      },
+      { "from": "\\bAllianceStationID\\.Unknown\\b", "to": "AllianceStationID.UNKNOWN" },
+      { "from": "\\bAllianceStationID\\.Red([123])\\b", "to": "AllianceStationID.RED_$1" },
+      { "from": "\\bAllianceStationID\\.Blue([123])\\b", "to": "AllianceStationID.BLUE_$1" },
+      { "from": "\\bRumbleType\\.kLeftRumble\\b", "to": "RumbleType.LEFT_RUMBLE" },
+      { "from": "\\bRumbleType\\.kRightRumble\\b", "to": "RumbleType.RIGHT_RUMBLE" },
+      { "from": "\\bkBlueAllianceWallRightSide\\b", "to": "BLUE_ALLIANCE_WALL_RIGHT_SIDE" },
+      { "from": "\\bkRedAllianceWallRightSide\\b", "to": "RED_ALLIANCE_WALL_RIGHT_SIDE" },
+      { "from": "\\bHttpCameraKind\\.kMJPGStreamer\\b", "to": "HttpCameraKind.MJPG_STREAMER" },
+      { "from": "\\bHttpCameraKind\\.kCSCore\\b", "to": "HttpCameraKind.CS_CORE" },
+      { "from": "\\bLEDPattern\\.kOff\\b", "to": "LEDPattern.OFF" },
+      { "from": "\\bkDefaultPeriod\\b", "to": "DEFAULT_PERIOD" },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kImmediate\\b",
+        "to": "NetworkTableEvent.Kind.IMMEDIATE"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kConnected\\b",
+        "to": "NetworkTableEvent.Kind.CONNECTED"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kDisconnected\\b",
+        "to": "NetworkTableEvent.Kind.DISCONNECTED"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kConnection\\b",
+        "to": "NetworkTableEvent.Kind.CONNECTION"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kPublish\\b",
+        "to": "NetworkTableEvent.Kind.PUBLISH"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kUnpublish\\b",
+        "to": "NetworkTableEvent.Kind.UNPUBLISH"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kProperties\\b",
+        "to": "NetworkTableEvent.Kind.PROPERTIES"
+      },
+      { "from": "\\bNetworkTableEvent\\.Kind\\.kTopic\\b", "to": "NetworkTableEvent.Kind.TOPIC" },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kValueRemote\\b",
+        "to": "NetworkTableEvent.Kind.VALUE_REMOTE"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kValueLocal\\b",
+        "to": "NetworkTableEvent.Kind.VALUE_LOCAL"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kValueAll\\b",
+        "to": "NetworkTableEvent.Kind.VALUE_ALL"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kLogMessage\\b",
+        "to": "NetworkTableEvent.Kind.LOG_MESSAGE"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kTimeSync\\b",
+        "to": "NetworkTableEvent.Kind.TIME_SYNC"
+      },
+      {
+        "from": "\\bkA\\b(?<=\\bXboxController\\.Button(?:\\.kA|;[^]*\\bButton\\.kA|\\.(?:kA|\\*);[^]*))",
+        "to": "A"
+      },
+      {
+        "from": "\\bkB\\b(?<=\\bXboxController\\.Button(?:\\.kB|;[^]*\\bButton\\.kB|\\.(?:kB|\\*);[^]*))",
+        "to": "B"
+      },
+      {
+        "from": "\\bkX\\b(?<=\\bXboxController\\.Button(?:\\.kX|;[^]*\\bButton\\.kX|\\.(?:kX|\\*);[^]*))",
+        "to": "X"
+      },
+      {
+        "from": "\\bkY\\b(?<=\\bXboxController\\.Button(?:\\.kY|;[^]*\\bButton\\.kY|\\.(?:kY|\\*);[^]*))",
+        "to": "Y"
+      },
+      {
+        "from": "\\bkLeftBumper\\b(?<=\\bXboxController\\.Button(?:\\.kLeftBumper|;[^]*\\bButton\\.kLeftBumper|\\.(?:kLeftBumper|\\*);[^]*))",
+        "to": "LEFT_BUMPER"
+      },
+      {
+        "from": "\\bkRightBumper\\b(?<=\\bXboxController\\.Button(?:\\.kRightBumper|;[^]*\\bButton\\.kRightBumper|\\.(?:kRightBumper|\\*);[^]*))",
+        "to": "RIGHT_BUMPER"
+      },
+      {
+        "from": "\\bkBack\\b(?<=\\bXboxController\\.Button(?:\\.kBack|;[^]*\\bButton\\.kBack|\\.(?:kBack|\\*);[^]*))",
+        "to": "VIEW"
+      },
+      {
+        "from": "\\bkStart\\b(?<=\\bXboxController\\.Button(?:\\.kStart|;[^]*\\bButton\\.kStart|\\.(?:kStart|\\*);[^]*))",
+        "to": "MENU"
+      },
+      {
+        "from": "\\bkLeftStick\\b(?<=\\bXboxController\\.Button(?:\\.kLeftStick|;[^]*\\bButton\\.kLeftStick|\\.(?:kLeftStick|\\*);[^]*))",
+        "to": "LEFT_STICK"
+      },
+      {
+        "from": "\\bkRightStick\\b(?<=\\bXboxController\\.Button(?:\\.kRightStick|;[^]*\\bButton\\.kRightStick|\\.(?:kRightStick|\\*);[^]*))",
+        "to": "RIGHT_STICK"
+      },
+      {
+        "from": "\\bkLeftX\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kLeftX|;[^]*\\bAxis\\.kLeftX|\\.(?:kLeftX|\\*);[^]*))",
+        "to": "LEFT_X"
+      },
+      {
+        "from": "\\bkLeftY\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kLeftY|;[^]*\\bAxis\\.kLeftY|\\.(?:kLeftY|\\*);[^]*))",
+        "to": "LEFT_Y"
+      },
+      {
+        "from": "\\bkRightX\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kRightX|;[^]*\\bAxis\\.kRightX|\\.(?:kRightX|\\*);[^]*))",
+        "to": "RIGHT_X"
+      },
+      {
+        "from": "\\bkRightY\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kRightY|;[^]*\\bAxis\\.kRightY|\\.(?:kRightY|\\*);[^]*))",
+        "to": "RIGHT_Y"
+      },
+      {
+        "from": "\\bkLeftTrigger\\b(?<=\\bXboxController\\.Axis(?:\\.kLeftTrigger|;[^]*\\bAxis\\.kLeftTrigger|\\.(?:kLeftTrigger|\\*);[^]*))",
+        "to": "LEFT_TRIGGER"
+      },
+      {
+        "from": "\\bkRightTrigger\\b(?<=\\bXboxController\\.Axis(?:\\.kRightTrigger|;[^]*\\bAxis\\.kRightTrigger|\\.(?:kRightTrigger|\\*);[^]*))",
+        "to": "RIGHT_TRIGGER"
+      },
+      {
+        "from": "\\bkL2\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kL2|;[^]*\\bAxis\\.kL2|\\.(?:kL2|\\*);[^]*))",
+        "to": "L2"
+      },
+      {
+        "from": "\\bkR2\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kR2|;[^]*\\bAxis\\.kR2|\\.(?:kR2|\\*);[^]*))",
+        "to": "R2"
+      },
+      {
+        "from": "\\bkSquare\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kSquare|;[^]*\\bButton\\.kSquare|\\.(?:kSquare|\\*);[^]*))",
+        "to": "SQUARE"
+      },
+      {
+        "from": "\\bkCross\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kCross|;[^]*\\bButton\\.kCross|\\.(?:kCross|\\*);[^]*))",
+        "to": "CROSS"
+      },
+      {
+        "from": "\\bkCircle\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kCircle|;[^]*\\bButton\\.kCircle|\\.(?:kCircle|\\*);[^]*))",
+        "to": "CIRCLE"
+      },
+      {
+        "from": "\\bkTriangle\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kTriangle|;[^]*\\bButton\\.kTriangle|\\.(?:kTriangle|\\*);[^]*))",
+        "to": "TRIANGLE"
+      },
+      {
+        "from": "\\bkL1\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kL1|;[^]*\\bButton\\.kL1|\\.(?:kL1|\\*);[^]*))",
+        "to": "L1"
+      },
+      {
+        "from": "\\bkR1\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kR1|;[^]*\\bButton\\.kR1|\\.(?:kR1|\\*);[^]*))",
+        "to": "R1"
+      },
+      {
+        "from": "\\bkShare\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kShare|;[^]*\\bButton\\.kShare|\\.(?:kShare|\\*);[^]*))",
+        "to": "SHARE"
+      },
+      {
+        "from": "\\bkCreate\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kCreate|;[^]*\\bButton\\.kCreate|\\.(?:kCreate|\\*);[^]*))",
+        "to": "CREATE"
+      },
+      {
+        "from": "\\bkOptions\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kOptions|;[^]*\\bButton\\.kOptions|\\.(?:kOptions|\\*);[^]*))",
+        "to": "OPTIONS"
+      },
+      {
+        "from": "\\bkL3\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kL3|;[^]*\\bButton\\.kL3|\\.(?:kL3|\\*);[^]*))",
+        "to": "L3"
+      },
+      {
+        "from": "\\bkR3\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kR3|;[^]*\\bButton\\.kR3|\\.(?:kR3|\\*);[^]*))",
+        "to": "R3"
+      },
+      {
+        "from": "\\bkPS\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kPS|;[^]*\\bButton\\.kPS|\\.(?:kPS|\\*);[^]*))",
+        "to": "PS"
+      },
+      {
+        "from": "\\bkTouchpad\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kTouchpad|;[^]*\\bButton\\.kTouchpad|\\.(?:kTouchpad|\\*);[^]*))",
+        "to": "TOUCHPAD"
+      },
+      {
+        "from": "\\bkOff\\b(?<=\\bDoubleSolenoid\\.Value(?:\\.kOff|;[^]*\\bValue\\.kOff|\\.(?:kOff|\\*);[^]*))",
+        "to": "OFF"
+      },
+      {
+        "from": "\\bkForward\\b(?<=\\bDoubleSolenoid\\.Value(?:\\.kForward|;[^]*\\bValue\\.kForward|\\.(?:kForward|\\*);[^]*))",
+        "to": "FORWARD"
+      },
+      {
+        "from": "\\bkReverse\\b(?<=\\bDoubleSolenoid\\.Value(?:\\.kReverse|;[^]*\\bValue\\.kReverse|\\.(?:kReverse|\\*);[^]*))",
+        "to": "REVERSE"
+      },
       { "from": "DriverStation.Alliance", "to": "Alliance" },
       { "from": "DriverStation.MatchType", "to": "MatchType" },
-      { "from": "DriverStation.getAlliance\\(\\)", "to": "MatchState.getAlliance()" },
-      { "from": "DriverStation.getMatchType\\(\\)", "to": "MatchState.getMatchType()" },
-      { "from": "DriverStation.getMatchNumber\\(\\)", "to": "MatchState.getMatchNumber()" },
-      { "from": "DriverStation.getEventName\\(\\)", "to": "MatchState.getEventName()" },
-      { "from": "DriverStation.getReplayNumber\\(\\)", "to": "MatchState.getReplayNumber()" },
-      { "from": "DriverStation.getLocation\\(\\)", "to": "MatchState.getLocation()" },
-      { "from": "DriverStation.getMatchTime\\(\\)", "to": "MatchState.getMatchTime()" },
-      { "from": "DriverStation.getGameSpecificMessage\\(\\)", "to": "MatchState.getGameData()" },
+      { "from": "\\bDriverStation(\\.|::|#)getAlliance\\b", "to": "MatchState$1getAlliance" },
+      { "from": "\\bDriverStation(\\.|::|#)getMatchType\\b", "to": "MatchState$1getMatchType" },
+      { "from": "\\bDriverStation(\\.|::|#)getMatchNumber\\b", "to": "MatchState$1getMatchNumber" },
+      { "from": "\\bDriverStation(\\.|::|#)getEventName\\b", "to": "MatchState$1getEventName" },
+      {
+        "from": "\\bDriverStation(\\.|::|#)getReplayNumber\\b",
+        "to": "MatchState$1getReplayNumber"
+      },
+      { "from": "\\bDriverStation(\\.|::|#)getLocation\\b", "to": "MatchState$1getLocation" },
+      { "from": "\\bDriverStation(\\.|::|#)getMatchTime\\b", "to": "MatchState$1getMatchTime" },
+      {
+        "from": "\\bDriverStation(\\.|::|#)getGameSpecificMessage\\b",
+        "to": "MatchState$1getGameData"
+      },
       { "from": "Alliance.Red", "to": "Alliance.RED" },
       { "from": "Alliance.Blue", "to": "Alliance.BLUE" },
+      {
+        "from": "\\bcase Red\\b(?<=\\bswitch\\b[^{}]*[aA]lliance[^{}]*\\{(?:(?!\\bswitch\\b)[^])*)",
+        "to": "case RED"
+      },
+      {
+        "from": "\\bcase Blue\\b(?<=\\bswitch\\b[^{}]*[aA]lliance[^{}]*\\{(?:(?!\\bswitch\\b)[^])*)",
+        "to": "case BLUE"
+      },
       { "from": "MatchType.None", "to": "MatchType.NONE" },
       { "from": "MatchType.Practice", "to": "MatchType.PRACTICE" },
       { "from": "MatchType.Qualification", "to": "MatchType.QUALIFICATION" },
       { "from": "MatchType.Elimination", "to": "MatchType.ELIMINATION" },
-      { "from": "DriverStation.isEnabled\\(\\)", "to": "RobotState.isEnabled()" },
-      { "from": "DriverStation.isDisabled\\(\\)", "to": "RobotState.isDisabled()" },
-      { "from": "DriverStation.isAutonomous\\(\\)", "to": "RobotState.isAutonomous()" },
-      { "from": "DriverStation.isTeleop\\(\\)", "to": "RobotState.isTeleop()" },
-      { "from": "DriverStation.isTest\\(\\)", "to": "RobotState.isUtility()" },
+      { "from": "\\bDriverStation(\\.|::|#)isEnabled\\b", "to": "RobotState$1isEnabled" },
+      { "from": "\\bDriverStation(\\.|::|#)isDisabled\\b", "to": "RobotState$1isDisabled" },
+      { "from": "\\bDriverStation(\\.|::|#)isAutonomous\\b", "to": "RobotState$1isAutonomous" },
+      { "from": "\\bDriverStation(\\.|::|#)isTeleop\\b", "to": "RobotState$1isTeleop" },
+      { "from": "\\bDriverStation(\\.|::|#)isTest\\b", "to": "RobotState$1isUtility" },
       {
-        "from": "DriverStation.isAutonomousEnabled\\(\\)",
-        "to": "RobotState.isAutonomousEnabled()"
+        "from": "\\bDriverStation(\\.|::|#)isAutonomousEnabled\\b",
+        "to": "RobotState$1isAutonomousEnabled"
       },
-      { "from": "DriverStation.isTeleopEnabled\\(\\)", "to": "RobotState.isTeleopEnabled()" },
-      { "from": "DriverStation.isTestEnabled\\(\\)", "to": "RobotState.isUtilityEnabled()" },
-      { "from": "DriverStation.isFMSAttached\\(\\)", "to": "RobotState.isFMSAttached()" },
-      { "from": "DriverStation.isDSAttached\\(\\)", "to": "RobotState.isDSAttached()" },
+      {
+        "from": "\\bDriverStation(\\.|::|#)isTeleopEnabled\\b",
+        "to": "RobotState$1isTeleopEnabled"
+      },
+      {
+        "from": "\\bDriverStation(\\.|::|#)isTestEnabled\\b",
+        "to": "RobotState$1isUtilityEnabled"
+      },
+      { "from": "\\bDriverStation(\\.|::|#)isFMSAttached\\b", "to": "RobotState$1isFMSAttached" },
+      { "from": "\\bDriverStation(\\.|::|#)isDSAttached\\b", "to": "RobotState$1isDSAttached" },
       { "from": "testInit\\(\\)", "to": "utilityStart()" },
       { "from": "testPeriodic\\(\\)", "to": "utilityPeriodic()" },
       { "from": "testExit\\(\\)", "to": "utilityEnd()" },
@@ -480,23 +796,126 @@
         "from": "org.wpilib.drivers.motor.PWMMotorController",
         "to": "org.wpilib.hardware.motor.PWMMotorController"
       },
-      {
-        "from": "org.wpilib.math.kinematics.ChassisSpeeds",
-        "to": "org.wpilib.math.kinematics.ChassisVelocities"
-      },
       { "from": "ChassisSpeeds", "to": "ChassisVelocities" },
+      { "from": "\\bSwerveModuleState(Struct|Proto)?\\b", "to": "SwerveModuleVelocity$1" },
+      { "from": "\\btoSwerveModuleStates\\b", "to": "toSwerveModuleVelocities" },
+      { "from": "\\btoWheelSpeeds\\b", "to": "toWheelVelocities" },
+      { "from": "\\bdesaturateWheelSpeeds\\b", "to": "desaturateWheelVelocities" },
+      {
+        "from": "\\bChassisVelocities\\.fromFieldRelativeSpeeds\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "new ChassisVelocities($1).toRobotRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromFieldRelativeSpeeds\\(\\s*([\\w.]+(?:\\(\\))?),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "$1.toRobotRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromFieldRelativeSpeeds\\(\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "($1).toRobotRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromRobotRelativeSpeeds\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "new ChassisVelocities($1).toFieldRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromRobotRelativeSpeeds\\(\\s*([\\w.]+(?:\\(\\))?),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "$1.toFieldRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromRobotRelativeSpeeds\\(\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "($1).toFieldRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.discretize\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "new ChassisVelocities($1).discretize($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.discretize\\(\\s*([\\w.]+(?:\\(\\))?),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "$1.discretize($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.discretize\\(\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "($1).discretize($2)"
+      },
       { "from": "DriverStation.reportError", "to": "DriverStationErrors.reportError" },
       { "from": "DriverStation.reportWarning", "to": "DriverStationErrors.reportWarning" },
-      { "from": "\\.vxMetersPerSecond", "to": ".vx" },
-      { "from": "\\.vyMetersPerSecond", "to": ".vy" },
-      { "from": "\\.omegaRadiansPerSecond", "to": ".omega" },
-      { "from": "\\.speedMetersPerSecond", "to": ".velocity" },
-      { "from": "getVelocityRadPerSec\\(\\)", "to": "getVelocity()" },
+      { "from": "\\.vxMetersPerSecond\\b(?!\\s*\\()", "to": ".vx" },
+      { "from": "\\.vyMetersPerSecond\\b(?!\\s*\\()", "to": ".vy" },
+      { "from": "\\.omegaRadiansPerSecond\\b(?!\\s*\\()", "to": ".omega" },
+      { "from": "\\.speedMetersPerSecond\\b(?!\\s*\\()", "to": ".velocity" },
       {
-        "from": "getAngularVelocityRadPerSec\\(\\)",
-        "to": "getAngularVelocity()"
+        "from": "\\.distanceMeters\\b(?!\\s*\\()(?<=\\bSwerveModulePosition\\b[^]*)",
+        "to": ".distance"
       },
-      { "from": "getAngularPositionRotations\\(\\)", "to": "getAngularPosition()" },
+      {
+        "from": "\\.(front|rear)(Left|Right)Meters(?:PerSecond)?\\b(?!\\s*\\()(?<=\\bMecanumDriveWheel(?:Velocities|Positions)\\b[^]*)",
+        "to": ".$1$2"
+      },
+      {
+        "from": "\\.(left|right)Meters(?:PerSecond)?\\b(?!\\s*\\()(?<=\\bDifferentialDriveWheel(?:Velocities|Positions)\\b[^]*)",
+        "to": ".$1"
+      },
+      { "from": "(\\.|::)getPoseMeters\\b", "to": "$1getPose" },
+      { "from": "\\.nominalVoltageVolts\\b(?!\\s*\\()", "to": ".nominalVoltage" },
+      { "from": "\\.stallTorqueNewtonMeters\\b(?!\\s*\\()", "to": ".stallTorque" },
+      { "from": "\\.stallCurrentAmps\\b(?!\\s*\\()", "to": ".stallCurrent" },
+      { "from": "\\.freeCurrentAmps\\b(?!\\s*\\()", "to": ".freeCurrent" },
+      { "from": "\\.freeSpeedRadPerSec\\b(?!\\s*\\()", "to": ".freeSpeed" },
+      { "from": "\\.rOhms\\b(?!\\s*\\()", "to": ".R" },
+      { "from": "\\.KvRadPerSecPerVolt\\b(?!\\s*\\()", "to": ".Kv" },
+      { "from": "\\.KtNMPerAmp\\b(?!\\s*\\()", "to": ".Kt" },
+      {
+        "from": "\\b(\\w+)\\.getVelocityRadPerSec\\(\\)(?<=\\b(?:SingleJointedArmSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getVelocity()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularVelocityRadPerSec\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngularVelocity()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularPositionRotations\\(\\)(?<=\\b(?:DCMotorSim)\\s+\\1\\b[^]*)",
+        "to": "($1.getAngularPosition() / (2 * Math.PI))"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularVelocityRPM\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "($1.getAngularVelocity() * 60 / (2 * Math.PI))"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularPositionRad\\(\\)(?<=\\b(?:DCMotorSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngularPosition()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularAccelerationRadPerSecSq\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngularAcceleration()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getTorqueNewtonMeters\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getTorque()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getJKgMetersSquared\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getJ()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngleRads\\(\\)(?<=\\b(?:SingleJointedArmSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngle()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getPositionMeters\\(\\)(?<=\\b(?:ElevatorSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getPosition()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getVelocityMetersPerSecond\\(\\)(?<=\\b(?:ElevatorSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getVelocity()"
+      },
+      {
+        "from": "\\b(\\w+)\\.get(Left|Right)PositionMeters\\(\\)(?<=\\b(?:DifferentialDrivetrainSim)\\s+\\1\\b[^]*)",
+        "to": "$1.get$2Position()"
+      },
+      {
+        "from": "\\b(\\w+)\\.get(Left|Right)VelocityMetersPerSecond\\(\\)(?<=\\b(?:DifferentialDrivetrainSim)\\s+\\1\\b[^]*)",
+        "to": "$1.get$2Velocity()"
+      },
       { "from": "getNEO550\\(", "to": "getNeo550(" },
       { "from": "getNEO\\(", "to": "getNeo(" },
       { "from": "scrollAtRelativeSpeed\\(", "to": "scrollAtRelativeVelocity(" },
@@ -598,7 +1017,7 @@
       { "from": "Color.kMediumTurquoise", "to": "Color.MEDIUM_TURQUOISE" },
       { "from": "Color.kMediumVioletRed", "to": "Color.MEDIUM_VIOLET_RED" },
       { "from": "Color.kMidnightBlue", "to": "Color.MIDNIGHT_BLUE" },
-      { "from": "Color.kMintcream", "to": "Color.MINT_CREAM" },
+      { "from": "\\bColor\\.kMintcream\\b", "to": "Color.MINTCREAM" },
       { "from": "Color.kMistyRose", "to": "Color.MISTY_ROSE" },
       { "from": "Color.kMoccasin", "to": "Color.MOCCASIN" },
       { "from": "Color.kNavajoWhite", "to": "Color.NAVAJO_WHITE" },
@@ -650,30 +1069,40 @@
       { "from": "MathUtil.clamp\\(", "to": "Math.clamp(" },
       { "from": "MathUtil.interpolate\\(", "to": "MathUtil.lerp(" },
       { "from": "MathUtil.inverseInterpolate\\(", "to": "MathUtil.inverseLerp(" },
+      { "from": "\\bTimer(\\.|::)getFPGATimestamp\\b", "to": "Timer$1getMonotonicTimestamp" },
       {
-        "from": "Timer.getFPGATimestamp\\(\\)",
-        "to": "Timer.getMonotonicTimestamp()"
+        "from": "\\bRobotController(\\.|::)getMeasureInputVoltage\\b",
+        "to": "RobotController$1getMeasureBatteryVoltage"
       },
       {
-        "from": "RobotController.getMeasureInputVoltage\\(\\)",
-        "to": "RobotController.getMeasureBatteryVoltage()"
-      },
-      {
-        "from": "RobotController.getInputVoltage\\(\\)",
-        "to": "RobotController.getBatteryVoltage()"
+        "from": "\\bRobotController(\\.|::)getInputVoltage\\b",
+        "to": "RobotController$1getBatteryVoltage"
       },
       { "from": "org.wpilib.driverstation.Alert", "to": "org.wpilib.util.Alert" },
       { "from": "org.wpilib.driverstation.Alert.Level", "to": "org.wpilib.util.Alert.Level" },
-      { "from": "SmartDashboard.putNumber", "to": "Telemetry.log" },
-      { "from": "SmartDashboard.putString", "to": "Telemetry.log" },
-      { "from": "SmartDashboard.putBoolean", "to": "Telemetry.log" },
+      { "from": "\\bSmartDashboard\\.putNumber(?:Array)?\\b", "to": "Telemetry.log" },
+      { "from": "\\bSmartDashboard\\.putString(?:Array)?\\b", "to": "Telemetry.log" },
+      { "from": "\\bSmartDashboard\\.putBoolean(?:Array)?\\b", "to": "Telemetry.log" },
+      { "from": "\\bSendableChooser\\b", "to": "Selectable" },
+      {
+        "from": "\\b(\\w+)\\.setDefaultOption\\((?<=\\bSelectable<[^;=()]*>\\s+\\1\\b[^]*)",
+        "to": "$1.addDefault("
+      },
+      {
+        "from": "\\b(\\w+)\\.addOption\\((?<=\\bSelectable<[^;=()]*>\\s+\\1\\b[^]*)",
+        "to": "$1.add("
+      },
+      {
+        "from": "\\bSmartDashboard\\.putData\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),(\\s*(?:this\\.)?)(\\w+)\\s*\\)(?<=\\bSelectable<[^;=()]*>\\s+\\3\\b[^]*)",
+        "to": "Tunables.publish($1,$2$3)"
+      },
       {
         "from": "edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;",
-        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;"
+        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;\nimport org.wpilib.tunable.Tunables;"
       },
       {
         "from": "org.wpilib.smartdashboard.SmartDashboard;",
-        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;"
+        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;\nimport org.wpilib.tunable.Tunables;"
       },
       { "from": "org.wpilib.math.util.Units", "to": "org.wpilib.math.util.UnitConversions" },
       { "from": "Units\\.metersToFeet\\(", "to": "UnitConversions.metersToFeet(" },
@@ -712,8 +1141,14 @@
       },
       { "from": "Units\\.kilogramsToLbs\\(", "to": "UnitConversions.kilogramsToLbs(" },
       { "from": "Units\\.lbsToKilograms\\(", "to": "UnitConversions.lbsToKilograms(" },
-      { "from": "SysIdRoutine.Direction.kForward", "to": "SysIdRoutine.Direction.FORWARD" },
-      { "from": "SysIdRoutine.Direction.kReverse", "to": "SysIdRoutine.Direction.REVERSE" },
+      {
+        "from": "\\bkForward\\b(?<=\\bSysIdRoutine\\.Direction(?:\\.kForward|;[^]*\\bDirection\\.kForward|\\.(?:kForward|\\*);[^]*))",
+        "to": "FORWARD"
+      },
+      {
+        "from": "\\bkReverse\\b(?<=\\bSysIdRoutine\\.Direction(?:\\.kReverse|;[^]*\\bDirection\\.kReverse|\\.(?:kReverse|\\*);[^]*))",
+        "to": "REVERSE"
+      },
       {
         "from": "edu.wpi.first.wpilibj2.command.button.CommandPS4Controller",
         "to": "org.wpilib.command2.button.CommandDualShock4Controller"
@@ -724,6 +1159,25 @@
       },
       { "from": "CommandPS4Controller", "to": "CommandDualShock4Controller" },
       { "from": "CommandPS5Controller", "to": "CommandDualSenseController" },
+      { "from": "\\bPS4Controller(Sim)?\\b", "to": "DualShock4Controller$1" },
+      { "from": "\\bPS5Controller(Sim)?\\b", "to": "DualSenseController$1" },
+      { "from": "\\b(get|set)(Left|Right)TriggerAxis\\b", "to": "$1$2Trigger" },
+      { "from": "\\b(get|set)([LR]2)Axis\\b", "to": "$1$2" },
+      { "from": "\\b(get|set)BackButton(Pressed|Released)?\\b", "to": "$1ViewButton$2" },
+      { "from": "\\b(get|set)StartButton(Pressed|Released)?\\b", "to": "$1MenuButton$2" },
+      { "from": "\\bget(Left|Right)Bumper(Pressed|Released)?\\b", "to": "get$1BumperButton$2" },
+      {
+        "from": "\\b(\\w+)\\.back\\(\\)(?<=\\b(?:CommandXboxController)\\s+\\1\\b[^]*)",
+        "to": "$1.view()"
+      },
+      {
+        "from": "\\b(\\w+)\\.start\\(\\)(?<=\\b(?:CommandXboxController)\\s+\\1\\b[^]*)",
+        "to": "$1.menu()"
+      },
+      {
+        "from": "\\b(\\w+)\\.pov(Up|Down|Left|Right)\\(\\)(?<=\\b(?:Command(?:Xbox|DualShock4|DualSense)Controller)\\s+\\1\\b[^]*)",
+        "to": "$1.dpad$2()"
+      },
       { "from": "EncodingType.k4X", "to": "EncodingType.X4" },
       { "from": "EncodingType.k2X", "to": "EncodingType.X2" },
       { "from": "EncodingType.k1X", "to": "EncodingType.X1" },
@@ -744,6 +1198,10 @@
         "to": "Models.angularVelocityFromSysId"
       },
       {
+        "from": "\\bLinearSystemId\\.identifyPositionSystem\\b",
+        "to": "Models.angularPositionFromSysId"
+      },
+      {
         "from": "LinearSystemId.createDrivetrainVelocitySystem",
         "to": "Models.differentialDriveFromPhysicalConstants"
       },
@@ -752,8 +1210,12 @@
         "to": "Models.differentialDriveFromSysId"
       },
       {
-        "from": "LinearSystemId\\.createDCMotorSystem\\(\\s*([^,]+),",
-        "to": "Models.angularPositionFromPhysicalConstants($1,"
+        "from": "\\bLinearSystemId\\.createDCMotorSystem\\((?=(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+\\))",
+        "to": "Models.angularPositionFromSysId("
+      },
+      {
+        "from": "\\bLinearSystemId\\.createDCMotorSystem\\(",
+        "to": "Models.angularPositionFromPhysicalConstants("
       },
       {
         "from": "Models.singleJointedArmFromPhysicalConstants",
@@ -781,10 +1243,52 @@
         "to": "org.wpilib.simulation.QuadratureEncoderSim"
       },
       { "from": "\\bEncoderSim\\b", "to": "QuadratureEncoderSim" },
-      { "from": "\\bEncoder\\b", "to": "QuadratureEncoder" },
+      {
+        "from": "\\bEncoder\\b(?<=\\bimport org\\.wpilib\\.(?:hardware\\.rotation\\.QuadratureEncoder|\\*);[^]*)",
+        "to": "QuadratureEncoder"
+      },
       {
         "from": "org.wpilib.hardware.rotation.DutyCycle\\b",
         "to": "org.wpilib.hardware.discrete.DutyCycle"
+      },
+      {
+        "from": "\\btest\\b(?=\\s*(?:\\(\\)|;))(?<=\\bRobotModeTriggers\\.(?:test|(?:test|\\*);[^]*[^.\\w]test))",
+        "to": "utility"
+      },
+      { "from": "\\bTrajectory(Generator|Parameterizer)\\b", "to": "DrivetrainSplineTrajectory$1" },
+      {
+        "from": "\\bDrivetrainSplineTrajectoryGenerator\\.generateTrajectory\\b",
+        "to": "DrivetrainSplineTrajectoryGenerator.generate"
+      },
+      {
+        "from": "(?<![^\\n])(import org\\.wpilib\\.[\\w.]+;)\\r?\\n(?<=(?<![^\\n])\\1(?:(?!\\/\\*|\\*\\/)[^])*\\1\\r?\\n)",
+        "to": ""
+      },
+      {
+        "from": "\\bThreads\\.setCurrentThreadPriority\\(\\s*true,\\s*",
+        "to": "Threads.setCurrentThreadPriority("
+      },
+      {
+        "from": "\\bThreads\\.setCurrentThreadPriority\\(\\s*false,\\s*\\d+\\s*\\)",
+        "to": "Threads.setCurrentThreadPriority(0)"
+      },
+      { "from": "\\bstartClient4\\b", "to": "startClient" },
+      {
+        "from": "(?<!\\bthis)\\.back\\(\\)(?=\\s*\\.(?:and|debounce|getAsBoolean|multiPress|negate|onChange|onFalse|onTrue|or|toggleOnFalse|toggleOnTrue|whileFalse|whileTrue)\\()",
+        "to": ".view()"
+      },
+      {
+        "from": "(?<!\\bthis)\\.start\\(\\)(?=\\s*\\.(?:and|debounce|getAsBoolean|multiPress|negate|onChange|onFalse|onTrue|or|toggleOnFalse|toggleOnTrue|whileFalse|whileTrue)\\()",
+        "to": ".menu()"
+      },
+      {
+        "from": "\\bAprilTag\\b(?<=(?<![^\\n])import org\\.wpilib\\.fields\\.FieldTag;[^]*)",
+        "to": "FieldTag"
+      },
+      { "from": "\\b(\\w+)\\.ID\\b(?<=\\bFieldTag\\s+\\1\\b[^]*)", "to": "$1.getID()" },
+      {
+        "from": "\\b(\\w+)\\.pose\\b(?!\\s*\\()(?<=\\bFieldTag\\s+\\1\\b[^]*)",
+        "to": "$1.getPose()"
       }
     ]
   }

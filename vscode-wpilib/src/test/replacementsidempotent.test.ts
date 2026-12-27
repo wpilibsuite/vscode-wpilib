@@ -172,6 +172,82 @@ suite('Replacement results', () => {
   const cases: Record<string, Array<[name: string, from: string, to: string]>> = {
     Java: [
       [
+        'data log package',
+        'import edu.wpi.first.util.datalog.DataLog;',
+        'import org.wpilib.datalog.DataLog;',
+      ],
+      [
+        'nested DriverStation import does not add the whole import block',
+        'import edu.wpi.first.wpilibj.DriverStation.Alliance;',
+        'import org.wpilib.driverstation.Alliance;',
+      ],
+      [
+        'only live duplicate imports are removed',
+        '// import edu.wpi.first.units.Units;\n/*\nimport edu.wpi.first.units.Units;\n*/\nimport edu.wpi.first.units.Units;\nimport edu.wpi.first.units.Units;\n',
+        '// import org.wpilib.units.Units;\n/*\nimport org.wpilib.units.Units;\n*/\nimport org.wpilib.units.Units;\n',
+      ],
+      [
+        'moved shapes',
+        'import edu.wpi.first.math.geometry.Rectangle2d;',
+        'import org.wpilib.math.shape.Rectangle2d;',
+      ],
+      [
+        'constants',
+        'f(Rotation2d.kZero, DebounceType.kBoth, ModuleType.kRev, AllianceStationID.Blue1);',
+        'f(Rotation2d.ZERO, DebounceType.BOTH, ModuleType.REV, AllianceStationID.BLUE_1);',
+      ],
+      [
+        'alliance cases',
+        'switch (alliance) { case Red: a(); case Blue: b(); } switch (mode) { case Red: c(); }',
+        'switch (alliance) { case RED: a(); case BLUE: b(); } switch (mode) { case Red: c(); }',
+      ],
+      [
+        'imported button constants',
+        'import edu.wpi.first.wpilibj.XboxController.Button;\nf(Button.kBack.value, Other.kBack);',
+        'import org.wpilib.driverstation.XboxController.Button;\nf(Button.VIEW.value, Other.kBack);',
+      ],
+      [
+        'method references',
+        'f(DriverStation::getAlliance, DriverStation::isTest, Timer::getFPGATimestamp);',
+        'f(MatchState::getAlliance, RobotState::isUtility, Timer::getMonotonicTimestamp);',
+      ],
+      [
+        'swerve names',
+        'SwerveModuleState[] s = k.toSwerveModuleStates(v); f(k::toWheelSpeeds, k.toWheelSpeeds(v));',
+        'SwerveModuleVelocity[] s = k.toSwerveModuleVelocities(v); f(k::toWheelVelocities, k.toWheelVelocities(v));',
+      ],
+      [
+        'field relative speeds',
+        'ChassisSpeeds.fromFieldRelativeSpeeds(f(a, b), c, d, Rotation2d.fromDegrees(g(e)));',
+        'new ChassisVelocities(f(a, b), c, d).toRobotRelative(Rotation2d.fromDegrees(g(e)));',
+      ],
+      ['discretize', 'ChassisSpeeds.discretize(speeds, 0.02);', 'speeds.discretize(0.02);'],
+      [
+        'field names with units',
+        'SwerveModulePosition p; f(p.distanceMeters, odometry.getPoseMeters());',
+        'SwerveModulePosition p; f(p.distance, odometry.getPose());',
+      ],
+      [
+        'record accessors are not WPILib fields',
+        'f(params.speedMetersPerSecond(), inputs.distanceMeters);',
+        'f(params.speedMetersPerSecond(), inputs.distanceMeters);',
+      ],
+      [
+        'simulation getters keep their units',
+        'DCMotorSim sim; f(sim.getAngularPositionRotations(), other.getAngularPositionRotations());',
+        'DCMotorSim sim; f((sim.getAngularPosition() / (2 * Math.PI)), other.getAngularPositionRotations());',
+      ],
+      [
+        'command controller triggers',
+        'CommandXboxController c; Timer t; c.start().or(c.povUp()); t.start();',
+        'CommandXboxController c; Timer t; c.menu().or(c.dpadUp()); t.start();',
+      ],
+      [
+        'chooser',
+        'SendableChooser<Command> c; c.addOption("A", a); SmartDashboard.putData("Auto", c); logged.addOption("B", b);',
+        'Selectable<Command> c; c.add("A", a); Tunables.publish("Auto", c); logged.addOption("B", b);',
+      ],
+      [
         'text in strings',
         'log("Drive/ChassisSpeeds", new ChassisSpeeds()); log("SwerveModuleState");',
         'log("Drive/ChassisSpeeds", new ChassisVelocities()); log("SwerveModuleState");',
@@ -181,8 +257,108 @@ suite('Replacement results', () => {
         'log("a \\" Timer.getFPGATimestamp()", \'"\', new ChassisSpeeds()); // don\'t "\nf("""\nChassisSpeeds "x"\n""", new ChassisSpeeds());',
         'log("a \\" Timer.getFPGATimestamp()", \'"\', new ChassisVelocities()); // don\'t "\nf("""\nChassisSpeeds "x"\n""", new ChassisVelocities());',
       ],
+      [
+        'WPILib encoder',
+        'import edu.wpi.first.wpilibj.Encoder;\nEncoder e = new Encoder(0, 1); log("Encoder");',
+        'import org.wpilib.hardware.rotation.QuadratureEncoder;\nQuadratureEncoder e = new QuadratureEncoder(0, 1); log("Encoder");',
+      ],
+      [
+        'other encoders',
+        'import frc.lib.Encoder;\nEncoder e = module.encoder();',
+        'import frc.lib.Encoder;\nEncoder e = module.encoder();',
+      ],
+      [
+        'command controller buttons',
+        'm_driver.back().onTrue(a); m_driver.start().onTrue(b); m_thread.start();',
+        'm_driver.view().onTrue(a); m_driver.menu().onTrue(b); m_thread.start();',
+      ],
+      [
+        'thread priority no longer takes a real-time flag',
+        'Threads.setCurrentThreadPriority(true, 99); Threads.setCurrentThreadPriority(false, 10);',
+        'Threads.setCurrentThreadPriority(99); Threads.setCurrentThreadPriority(0);',
+      ],
+      [
+        "a team's own RobotState",
+        'import frc.lib.RobotState;\nimport edu.wpi.first.wpilibj.DriverStation;\nRobotState s; if (DriverStation.isTest()) s.update(DriverStation.getAlliance());',
+        'import frc.lib.RobotState;\nimport org.wpilib.driverstation.MatchState;\nimport org.wpilib.driverstation.Alliance;\nimport org.wpilib.driverstation.MatchType;\nimport org.wpilib.driverstation.DriverStationErrors;\nimport org.wpilib.driverstation.DriverStation;\nRobotState s; if (org.wpilib.driverstation.RobotState.isUtility()) s.update(MatchState.getAlliance());',
+      ],
+      [
+        "a team's own Alliance",
+        'import edu.wpi.first.wpilibj.DriverStation;\npublic class Alliance { boolean red(DriverStation.Alliance a) { return a == DriverStation.Alliance.Red; } }',
+        'import org.wpilib.driverstation.MatchState;\nimport org.wpilib.driverstation.RobotState;\nimport org.wpilib.driverstation.MatchType;\nimport org.wpilib.driverstation.DriverStationErrors;\nimport org.wpilib.driverstation.DriverStation;\npublic class Alliance { boolean red(org.wpilib.driverstation.Alliance a) { return a == org.wpilib.driverstation.Alliance.RED; } }',
+      ],
+      [
+        'arrays on the dashboard',
+        'SmartDashboard.putNumberArray("a", b);',
+        'Telemetry.log("a", b);',
+      ],
+      [
+        'AprilTag',
+        'import edu.wpi.first.apriltag.AprilTag;\nfor (AprilTag tag : tags) f(tag.ID, tag.pose, robot.pose);',
+        'import org.wpilib.fields.FieldTag;\nfor (FieldTag tag : tags) f(tag.getID(), tag.getPose(), robot.pose);',
+      ],
+      [
+        "a team's own AprilTag",
+        'import frc.robot.AprilTag;\nAprilTag tag; f(tag.pose);',
+        'import frc.robot.AprilTag;\nAprilTag tag; f(tag.pose);',
+      ],
     ],
     'C++': [
+      [
+        'headers',
+        '#include <networktables/DoubleTopic.h>\n#include "wpi/json.h"\n#include <wpi/DataLog.h>\n#include <wpinet/WebServer.h>',
+        '#include <wpi/nt/DoubleTopic.hpp>\n#include "wpi/util/json.hpp"\n#include <wpi/datalog/DataLog.hpp>\n#include <wpi/net/WebServer.hpp>',
+      ],
+      [
+        'math headers',
+        '#include <frc/kinematics/SwerveModuleState.h>\n#include <frc/kinematics/ChassisSpeeds.h>\n#include <frc/interpolation/TimeInterpolatableBuffer.h>',
+        '#include <wpi/math/kinematics/SwerveModuleVelocity.hpp>\n#include <wpi/math/kinematics/ChassisVelocities.hpp>\n#include <wpi/math/interpolation/TimeInterpolatableBuffer.hpp>',
+      ],
+      [
+        'the field layout header no longer includes the list of fields',
+        '#include <frc/apriltag/AprilTagFieldLayout.h>',
+        '#include <wpi/fields/Field.hpp>\n#include <wpi/fields/fields.hpp>',
+      ],
+      [
+        'namespaces',
+        'using namespace frc2::cmd; std::vector<nt::DoublePublisher> p; frc::Twist2d t; wpi::WebServer& w;',
+        'using namespace wpi::cmd; std::vector<wpi::nt::DoublePublisher> p; wpi::math::Twist2d t; wpi::net::WebServer& w;',
+      ],
+      [
+        'alliance',
+        'frc::DriverStation::Alliance a = frc::DriverStation::Alliance::kRed; b = frc::DriverStation::kBlue;',
+        'wpi::Alliance a = wpi::Alliance::RED; b = wpi::Alliance::BLUE;',
+      ],
+      [
+        'swerve names',
+        'frc::SwerveModuleState s = k.ToSwerveModuleStates(v)[0]; auto w = d.ToWheelSpeeds(v);',
+        'wpi::math::SwerveModuleVelocity s = k.ToSwerveModuleVelocities(v)[0]; auto w = d.ToWheelVelocities(v);',
+      ],
+      [
+        'module speeds',
+        'std::array<frc::SwerveModuleState, 4> states; f(states[i].speed, motors[i].speed);',
+        'std::array<wpi::math::SwerveModuleVelocity, 4> states; f(states[i].velocity, motors[i].speed);',
+      ],
+      [
+        'alerts',
+        'frc::Alert a{"text", frc::Alert::AlertType::kWarning};',
+        'wpi::util::Alert a{"text", wpi::util::Alert::Level::MEDIUM};',
+      ],
+      [
+        'field relative speeds',
+        'frc::ChassisSpeeds::FromFieldRelativeSpeeds(x, y * f(a, b), 0_rad_per_s, frc::Rotation2d{h});',
+        'wpi::math::ChassisVelocities{x, y * f(a, b), 0_rad_per_s}.ToRobotRelative(wpi::math::Rotation2d{h});',
+      ],
+      [
+        'discretize',
+        'auto s = frc::ChassisSpeeds::Discretize(speeds, 20_ms);',
+        'auto s = speeds.Discretize(20_ms);',
+      ],
+      [
+        'joystick counts are not bit masks',
+        'for (int i = 1; i <= hid.GetButtonCount(); i++) {}',
+        'for (int i = 1; i <= hid.GetButtonsMaximumIndex(); i++) {}',
+      ],
       [
         'text in strings',
         'Log("Pigeon Rotation2d", frc::Rotation2d{}); // Rotation2d',
@@ -192,6 +368,77 @@ suite('Replacement results', () => {
         'raw strings, and includes are still updated',
         '#include "frc/Timer.h"\nLog(R"(frc::Timer "Pose2d")", 1\'000, frc::Timer{});',
         '#include "wpi/system/Timer.hpp"\nLog(R"(frc::Timer "Pose2d")", 1\'000, wpi::Timer{});',
+      ],
+      [
+        'team functions',
+        'inline double ApplyDeadband(double value) { return frc::ApplyDeadband(value, 0.1); }',
+        'inline double ApplyDeadband(double value) { return wpi::math::ApplyDeadband(value, 0.1); }',
+      ],
+      [
+        "a team's own hal folder",
+        '#include <hal/HAL.h>\n#include "hal/IntakeHAL.h"',
+        '#include <wpi/hal/HAL.h>\n#include "hal/IntakeHAL.h"',
+      ],
+      [
+        'fmt is replaced by the standard library',
+        '#include <fmt/format.h>\nauto s = fmt::format("{}", 1);',
+        '#include <format>\n#include <print>\nauto s = std::format("{}", 1);',
+      ],
+      [
+        'controller buttons and axes',
+        'm_xbox.GetStartButtonPressed(); m_driver.Back().OnTrue(a); m_timer.Start(); frc::XboxController::Axis::kLeftX;',
+        'm_xbox.GetMenuButtonPressed(); m_driver.View().OnTrue(a); m_timer.Start(); wpi::XboxController::Axis::LEFT_X;',
+      ],
+      [
+        'thread priority no longer takes a real-time flag',
+        'frc::SetCurrentThreadPriority(true, 15);',
+        'wpi::SetCurrentThreadPriority(15);',
+      ],
+      [
+        'LED pattern speeds',
+        'm_rainbow.ScrollAtAbsoluteSpeed(1_mps, kSpacing);',
+        'm_rainbow.ScrollAtAbsoluteVelocity(1_mps, kSpacing);',
+      ],
+      [
+        'using namespace frc',
+        '#include <frc/geometry/Pose2d.h>\nusing namespace frc;\nPose2d p;',
+        '#include <wpi/math/geometry/Pose2d.hpp>\nusing namespace wpi;\nusing namespace wpi::math;\nPose2d p;',
+      ],
+      [
+        'using namespace frc with a quoted include',
+        '#include "frc/MathUtil.h"\nvoid f() {\n  using namespace frc;\n  InputModulus(1, 0, 2);\n}',
+        '#include "wpi/math/util/MathUtil.hpp"\nvoid f() {\n  using namespace wpi;\n  using namespace wpi::math;\n  wpi::math::InputModulus(1, 0, 2);\n}',
+      ],
+      [
+        'commented using namespace frc',
+        '#include <frc/geometry/Pose2d.h>\n// using namespace frc;\nint x;',
+        '#include <wpi/math/geometry/Pose2d.hpp>\n// using namespace wpi;\nint x;',
+      ],
+      [
+        'forward declarations',
+        'namespace frc {\nclass Joystick;\n}\nnamespace frc { class Pose2d; }\nnamespace frc { void TeamCode(); }',
+        'namespace wpi {\nclass Joystick;\n}\nnamespace wpi::math { class Pose2d; }\nnamespace frc { void TeamCode(); }',
+      ],
+      ['warnings', 'FRC_ReportWarning("low {}", volts);', 'WPILIB_ReportWarning("low {}", volts);'],
+      [
+        'copied module states',
+        'void Set(const frc::SwerveModuleState& ref) { auto state = ref; state.speed *= 2; motor.speed = 1; }',
+        'void Set(const wpi::math::SwerveModuleVelocity& ref) { auto state = ref; state.velocity *= 2; motor.speed = 1; }',
+      ],
+      [
+        'arrays on the dashboard',
+        'frc::SmartDashboard::PutNumberArray("a", b);',
+        'wpi::telemetry::Log("a", b);',
+      ],
+      [
+        'AprilTag',
+        '#include <frc/apriltag/AprilTag.h>\nstd::vector<frc::AprilTag> tags;',
+        '#include <wpi/fields/FieldTag.hpp>\nstd::vector<wpi::fields::FieldTag> tags;',
+      ],
+      [
+        'module states passed by reference',
+        'void Log(const std::array<frc::SwerveModuleState, 4> &value, frc::SwerveModuleState &s) { f(value[i].speed, s.speed, motor.speed); }',
+        'void Log(const std::array<wpi::math::SwerveModuleVelocity, 4> &value, wpi::math::SwerveModuleVelocity &s) { f(value[i].velocity, s.velocity, motor.speed); }',
       ],
     ],
   };
