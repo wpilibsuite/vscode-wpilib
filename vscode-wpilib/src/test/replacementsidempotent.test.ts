@@ -197,6 +197,26 @@ suite('Replacement results', () => {
         'f(Rotation2d.ZERO, DebounceType.BOTH, ModuleType.REV, AllianceStationID.BLUE_1);',
       ],
       [
+        'color names that start with another color name',
+        'f(Color.kOrange, Color.kOrangeRed, Color.kLimeGreen);',
+        'f(Color.ORANGE, Color.ORANGE_RED, Color.LIME_GREEN);',
+      ],
+      [
+        'constants of other classes are not colors',
+        'RGBWColor kWhite = RGBWColor.kWhite;',
+        'RGBWColor kWhite = RGBWColor.kWhite;',
+      ],
+      [
+        'team names that contain a WPILib name',
+        'f(LEDColorOrder.kRGB, MatchType.NoneSelected, MyMathUtil.clamp(1), MyUnits.metersToInches(1), mytestInit(), new CommandPS4ControllerIO());',
+        'f(LEDColorOrder.kRGB, MatchType.NoneSelected, MyMathUtil.clamp(1), MyUnits.metersToInches(1), mytestInit(), new CommandPS4ControllerIO());',
+      ],
+      [
+        'motors',
+        'f(DCMotor.getNEO(1), getNEO550(2), MyDCMotor.getNEO(1), motors.getNEO550(2));',
+        'f(DCMotor.getNeo(1), getNeo550(2), MyDCMotor.getNEO(1), motors.getNEO550(2));',
+      ],
+      [
         'alliance cases',
         'switch (alliance) { case Red: a(); case Blue: b(); } switch (mode) { case Red: c(); }',
         'switch (alliance) { case RED: a(); case BLUE: b(); } switch (mode) { case Red: c(); }',
@@ -256,6 +276,16 @@ suite('Replacement results', () => {
         'strings with quotes, text blocks and quotes outside strings',
         'log("a \\" Timer.getFPGATimestamp()", \'"\', new ChassisSpeeds()); // don\'t "\nf("""\nChassisSpeeds "x"\n""", new ChassisSpeeds());',
         'log("a \\" Timer.getFPGATimestamp()", \'"\', new ChassisVelocities()); // don\'t "\nf("""\nChassisSpeeds "x"\n""", new ChassisVelocities());',
+      ],
+      [
+        'names that contain ChassisSpeeds',
+        'sample.getChassisSpeeds(); class ChassisSpeedsLimiter {}',
+        'sample.getChassisSpeeds(); class ChassisSpeedsLimiter {}',
+      ],
+      [
+        'names that contain other WPILib names',
+        'kAprilTagFieldLayout = loadAprilTagFieldLayout(); log("forAlliance(Red)");',
+        'kAprilTagFieldLayout = loadAprilTagFieldLayout(); log("forAlliance(Red)");',
       ],
       [
         'WPILib encoder',
@@ -320,6 +350,21 @@ suite('Replacement results', () => {
         '#include <wpi/fields/Field.hpp>\n#include <wpi/fields/fields.hpp>',
       ],
       [
+        'team headers that contain a WPILib name',
+        '#include "RobotXRP.h"\n#include "myunits/foo.h"\n#include "units/foo.hpp"\n#include "team_ntcore.h"',
+        '#include "RobotXRP.h"\n#include "myunits/foo.h"\n#include "units/foo.hpp"\n#include "team_ntcore.h"',
+      ],
+      [
+        'team names that contain a WPILib name',
+        'f(RGBWColor::kWhite, LEDColorOrder::kRGB, MyDCMotor::NEO(1), MyDriverStation::IsEnabled(), myfrc::Foo());',
+        'f(RGBWColor::kWhite, LEDColorOrder::kRGB, MyDCMotor::NEO(1), MyDriverStation::IsEnabled(), myfrc::Foo());',
+      ],
+      [
+        'classes that share a prefix',
+        'frc::RomiGyro g; frc::XRPServo s; frc::AprilTagDetector d; frc::AprilTagField f = frc::AprilTagField::k2024Crescendo;',
+        'wpi::romi::RomiGyro g; wpi::xrp::XRPServo s; wpi::apriltag::AprilTagDetector d; wpi::fields::FieldId f = wpi::fields::FieldId::FRC_2024_CRESCENDO;',
+      ],
+      [
         'namespaces',
         'using namespace frc2::cmd; std::vector<nt::DoublePublisher> p; frc::Twist2d t; wpi::WebServer& w;',
         'using namespace wpi::cmd; std::vector<wpi::nt::DoublePublisher> p; wpi::math::Twist2d t; wpi::net::WebServer& w;',
@@ -368,6 +413,11 @@ suite('Replacement results', () => {
         'raw strings, and includes are still updated',
         '#include "frc/Timer.h"\nLog(R"(frc::Timer "Pose2d")", 1\'000, frc::Timer{});',
         '#include "wpi/system/Timer.hpp"\nLog(R"(frc::Timer "Pose2d")", 1\'000, wpi::Timer{});',
+      ],
+      [
+        'names that contain other WPILib names',
+        'void Robot::AutonomousInit() { m_tracker.OnAutonomousInit(); }',
+        'void Robot::AutonomousStart() { m_tracker.OnAutonomousInit(); }',
       ],
       [
         'team functions',
