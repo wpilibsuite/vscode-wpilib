@@ -5,21 +5,13 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import path from 'path';
 import tseslint from 'typescript-eslint';
 
-// Require user-facing strings to be wrapped in vscode.l10n.t() (host) or
-// l10n.t() from @vscode/l10n (webviews). The exclude lists below cover
-// strings that are not displayed to users: log messages, file paths,
-// command/extension/configuration identifiers, DOM class names and
-// event names, string operations, and similar internal plumbing.
-// Note: providing these options replaces the plugin defaults wholesale,
-// so the default patterns are repeated first in each list.
+// Providing these options replaces the plugin defaults wholesale, so the
+// defaults are repeated first in each list. See TRANSLATING.md for usage.
 const noLiteralStringRule = [
   'error',
   {
     mode: 'all',
-    // Template literals are not validated: they are used pervasively
-    // for HTML markup and code generation, whose non-display text the
-    // rule cannot distinguish. Plain strings are fully enforced, and
-    // template-built display strings are wrapped manually.
+    // Templates not validated (HTML/codegen); see TRANSLATING.md.
     'should-validate-template': false,
     words: {
       exclude: [
@@ -27,10 +19,8 @@ const noLiteralStringRule = [
         '[A-Z][A-Z0-9_-]*',
         'use strict',
         'WPILib',
-        // Lowercase-first machine tokens: identifiers (including
-        // camelCase), language/team codes, file names and extensions,
-        // CLI flags, and paths. Display strings are sentences or
-        // capitalized titles, so they are still enforced.
+        // Lowercase-first machine tokens (identifiers, paths, CLI flags).
+        // Display strings are sentences/capitalized titles, so still enforced.
         '[-/a-z0-9][a-zA-Z0-9._/\\-:]*',
         // Hex colors
         '#[0-9a-fA-F]{3,8}',
@@ -100,8 +90,7 @@ const noLiteralStringRule = [
         'emit',
         'on',
         // string operations and constructors with internal arguments
-        // Multiline chained calls have newlines in the callee text,
-        // which the dotted-prefix string patterns cannot match.
+        // Multiline chained callees contain newlines the string patterns can't match.
         /\.replace$/,
         /\.replaceAll$/,
         'replace',
@@ -187,8 +176,7 @@ const noLiteralStringRule = [
         'warning',
         'error',
         'info',
-        // DOM/style assignments and dialog file-type extensions:
-        // values are CSS class names and style values, not display text
+        // DOM/style values are not display text
         'className',
         'display',
         'accept',
@@ -281,13 +269,6 @@ export default defineConfig([
       '@typescript-eslint/restrict-template-expressions': 'off',
       curly: 'error',
       eqeqeq: 'error',
-      // Require user-facing strings to be wrapped in vscode.l10n.t() (host) or
-      // l10n.t() from @vscode/l10n (webviews). The exclude lists below cover
-      // strings that are not displayed to users: log messages, file paths,
-      // command/extension/configuration identifiers, DOM class names and
-      // event names, string operations, and similar internal plumbing.
-      // Note: providing these options replaces the plugin defaults wholesale,
-      // so the default patterns are repeated first in each list.
       'i18next/no-literal-string': noLiteralStringRule,
       'no-throw-literal': 'error',
       'no-case-declarations': 'off',
@@ -299,7 +280,6 @@ export default defineConfig([
     extends: [tseslint.configs.recommended, 'js/recommended'],
   },
   {
-    // Test names and test data are not user-facing and are not localized.
     files: ['src/test/**/*.ts'],
     rules: {
       'i18next/no-literal-string': 'off',

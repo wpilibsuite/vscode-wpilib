@@ -20,8 +20,6 @@ export function getWebviewHtml(
 
   const stylesheets = css.map((file) => `<link rel="stylesheet" href="${uri('media', file)}" />`);
 
-  // Inject the active localization bundle so webview scripts can configure
-  // @vscode/l10n with it (vscode.l10n.t itself is only available in the host).
   // Escape '<' so bundle contents cannot break out of the script tag.
   const l10nBundle = JSON.stringify(vscode.l10n.bundle ?? {}).replace(/</g, '\\u003c');
 

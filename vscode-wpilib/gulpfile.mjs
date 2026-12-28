@@ -13,9 +13,8 @@ import gulp from 'gulp';
 
 const execFileAsync = promisify(execFile);
 
-// Resolve the @vscode/l10n-dev CLI entry point so it can be run with the
-// current Node executable, without going through a platform-specific
-// npx/bin shim.
+// Resolve the l10n-dev CLI so it runs with the current Node executable,
+// avoiding platform-specific bin shims.
 const require = createRequire(import.meta.url);
 const l10nDevCli = path.join(
   path.dirname(require.resolve('@vscode/l10n-dev/package.json')),
@@ -23,9 +22,6 @@ const l10nDevCli = path.join(
   'cli.js'
 );
 
-// The @vscode/l10n-dev extractor only understands TypeScript/JavaScript
-// files, so l10n.t("...") string literals in Svelte components are collected
-// separately and merged into the exported bundle.
 function decodeStringLiteral(literal) {
   const body = literal.slice(1, -1);
   return body.replace(/\\(u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)/g, (match, esc) => {
@@ -99,8 +95,7 @@ gulp.task('l10n-extract', async () => {
 gulp.task('clean', async () => {
   await rm('out/', { force: true, recursive: true });
   await rm('resources/dist/', { force: true, recursive: true });
-  // Note: package.nls.*.json files are source files now (translations are
-  // committed as JSON bundles), so they must not be deleted here.
+  // package.nls.*.json are committed sources, not generated files.
   await Promise.all(globSync(['*.vsix']).map(async (file) => await rm(file)));
 });
 

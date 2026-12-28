@@ -1,10 +1,7 @@
 import * as l10n from '@vscode/l10n';
 
-// The extension host injects the active localization bundle (vscode.l10n.bundle)
-// as window.__wpilibL10nBundle before the webview script runs (see
-// webviewHtml.ts); config() picks it up so l10n.t() resolves translations the
-// same way vscode.l10n.t() does in the host. Each webview entry point
-// (main.ts) imports this module for its side effect.
+// Configures @vscode/l10n from the host-injected bundle.
+// Imported for side effects by each entry point.
 declare global {
   interface Window {
     __wpilibL10nBundle?: l10n.l10nJsonFormat;
