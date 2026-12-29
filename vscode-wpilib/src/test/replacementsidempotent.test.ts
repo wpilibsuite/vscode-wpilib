@@ -299,8 +299,28 @@ suite('Replacement results', () => {
       ],
       [
         'command controller buttons',
-        'm_driver.back().onTrue(a); m_driver.start().onTrue(b); m_thread.start();',
-        'm_driver.view().onTrue(a); m_driver.menu().onTrue(b); m_thread.start();',
+        'f(m_driver\n.start()\n.and(m_driver.back())); m_thread.start(); CommandXboxController m_driver;',
+        'f(m_driver\n.menu()\n.and(m_driver.view())); m_thread.start(); CommandXboxController m_driver;',
+      ],
+      [
+        'only Xbox controllers rename back and start',
+        'CommandXboxController a; CommandGamepad b; Panel c; a.back().onTrue(x); b.back().onTrue(x); b.start().onTrue(x); c.start().onTrue(x); d.start().onTrue(x);',
+        'CommandXboxController a; CommandGamepad b; Panel c; a.view().onTrue(x); b.back().onTrue(x); b.start().onTrue(x); c.start().onTrue(x); d.start().onTrue(x);',
+      ],
+      [
+        'only Xbox controllers rename the back and start button getters',
+        'XboxController a; Gamepad b; f(a.getBackButton(), a::getStartButtonPressed, b.getBackButton(), b::getStartButtonPressed);',
+        'XboxController a; Gamepad b; f(a.getViewButton(), a::getMenuButtonPressed, b.getBackButton(), b::getStartButtonPressed);',
+      ],
+      [
+        'buttons read through getHID',
+        'var a = new CommandXboxController(0); CommandGamepad b; f(a.getHID().getBackButton(), b.getHID().getBackButton());',
+        'var a = new CommandXboxController(0); CommandGamepad b; f(a.getHID().getViewButton(), b.getHID().getBackButton());',
+      ],
+      [
+        'simulated controllers',
+        'XboxControllerSim a; GamepadSim b; a.setLeftTriggerAxis(1); b.setLeftTriggerAxis(1); a.setStartButton(true); b.setStartButton(true);',
+        'XboxControllerSim a; GamepadSim b; a.setLeftTrigger(1); b.setLeftTriggerAxis(1); a.setMenuButton(true); b.setStartButton(true);',
       ],
       [
         'thread priority no longer takes a real-time flag',
@@ -436,8 +456,13 @@ suite('Replacement results', () => {
       ],
       [
         'controller buttons and axes',
-        'm_xbox.GetStartButtonPressed(); m_driver.Back().OnTrue(a); m_timer.Start(); frc::XboxController::Axis::kLeftX;',
-        'm_xbox.GetMenuButtonPressed(); m_driver.View().OnTrue(a); m_timer.Start(); wpi::XboxController::Axis::LEFT_X;',
+        'm_xbox->GetStartButtonPressed(); m_driver.Back().OnTrue(a); m_timer.Start(); frc::XboxController::Axis::kLeftX; frc::XboxController* m_xbox; frc2::CommandXboxController m_driver{0};',
+        'm_xbox->GetMenuButtonPressed(); m_driver.View().OnTrue(a); m_timer.Start(); wpi::XboxController::Axis::LEFT_X; wpi::XboxController* m_xbox; wpi::cmd::CommandXboxController m_driver{0};',
+      ],
+      [
+        'only Xbox controllers rename back and start',
+        'wpi::cmd::CommandGamepad a{0}; wpi::Gamepad b{1}; a.Start().OnTrue(x); b.GetBackButton(); wpi::cmd::Trigger t = a.Back(); c.Start().OnTrue(x);',
+        'wpi::cmd::CommandGamepad a{0}; wpi::Gamepad b{1}; a.Start().OnTrue(x); b.GetBackButton(); wpi::cmd::Trigger t = a.Back(); c.Start().OnTrue(x);',
       ],
       [
         'thread priority no longer takes a real-time flag',

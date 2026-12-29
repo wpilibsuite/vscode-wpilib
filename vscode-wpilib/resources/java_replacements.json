@@ -1189,18 +1189,28 @@
       { "from": "\\bCommandPS5Controller\\b", "to": "CommandDualSenseController" },
       { "from": "\\bPS4Controller(Sim)?\\b", "to": "DualShock4Controller$1" },
       { "from": "\\bPS5Controller(Sim)?\\b", "to": "DualSenseController$1" },
-      { "from": "\\b(get|set)(Left|Right)TriggerAxis\\b", "to": "$1$2Trigger" },
-      { "from": "\\b(get|set)([LR]2)Axis\\b", "to": "$1$2" },
-      { "from": "\\b(get|set)BackButton(Pressed|Released)?\\b", "to": "$1ViewButton$2" },
-      { "from": "\\b(get|set)StartButton(Pressed|Released)?\\b", "to": "$1MenuButton$2" },
-      { "from": "\\bget(Left|Right)Bumper(Pressed|Released)?\\b", "to": "get$1BumperButton$2" },
+      { "from": "\\bget(Left|Right)TriggerAxis\\b", "to": "get$1Trigger" },
       {
-        "from": "\\b(\\w+)\\.back\\(\\)(?<=\\b(?:CommandXboxController)\\s+\\1\\b[^]*)",
-        "to": "$1.view()"
+        "from": "\\b(\\w+)(\\s*\\.\\s*)set(Left|Right)TriggerAxis\\b(?:(?<=(?:\\bXboxControllerSim\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+XboxControllerSim\\b)[^]*)|(?=[^]*(?:\\bXboxControllerSim\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+XboxControllerSim\\b)))",
+        "to": "$1$2set$3Trigger"
+      },
+      { "from": "\\b(get|set)([LR]2)Axis\\b", "to": "$1$2" },
+      {
+        "from": "\\b(\\w+)((?:\\s*\\.\\s*getHID\\(\\))?\\s*(?:\\.|::)\\s*)(get|set)BackButton(Pressed|Released)?\\b(?:(?<=(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)[^]*)|(?=[^]*(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)))",
+        "to": "$1$2$3ViewButton$4"
       },
       {
-        "from": "\\b(\\w+)\\.start\\(\\)(?<=\\b(?:CommandXboxController)\\s+\\1\\b[^]*)",
-        "to": "$1.menu()"
+        "from": "\\b(\\w+)((?:\\s*\\.\\s*getHID\\(\\))?\\s*(?:\\.|::)\\s*)(get|set)StartButton(Pressed|Released)?\\b(?:(?<=(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)[^]*)|(?=[^]*(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)))",
+        "to": "$1$2$3MenuButton$4"
+      },
+      { "from": "\\bget(Left|Right)Bumper(Pressed|Released)?\\b", "to": "get$1BumperButton$2" },
+      {
+        "from": "\\b(\\w+)(\\s*\\.\\s*)back\\(\\)(?:(?<=(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)[^]*)|(?=[^]*(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)))",
+        "to": "$1$2view()"
+      },
+      {
+        "from": "\\b(\\w+)(\\s*\\.\\s*)start\\(\\)(?:(?<=(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)[^]*)|(?=[^]*(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)))",
+        "to": "$1$2menu()"
       },
       {
         "from": "\\b(\\w+)\\.pov(Up|Down|Left|Right)\\(\\)(?<=\\b(?:Command(?:Xbox|DualShock4|DualSense)Controller)\\s+\\1\\b[^]*)",
@@ -1304,14 +1314,6 @@
         "to": "Threads.setCurrentThreadPriority(0)"
       },
       { "from": "\\bstartClient4\\b", "to": "startClient" },
-      {
-        "from": "(?<!\\bthis)\\.back\\(\\)(?=\\s*\\.(?:and|debounce|getAsBoolean|multiPress|negate|onChange|onFalse|onTrue|or|toggleOnFalse|toggleOnTrue|whileFalse|whileTrue)\\()",
-        "to": ".view()"
-      },
-      {
-        "from": "(?<!\\bthis)\\.start\\(\\)(?=\\s*\\.(?:and|debounce|getAsBoolean|multiPress|negate|onChange|onFalse|onTrue|or|toggleOnFalse|toggleOnTrue|whileFalse|whileTrue)\\()",
-        "to": ".menu()"
-      },
       {
         "from": "\\bAprilTag\\b(?<=(?<![^\\n])import org\\.wpilib\\.fields\\.FieldTag;[^]*)",
         "to": "FieldTag"

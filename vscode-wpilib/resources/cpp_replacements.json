@@ -1532,8 +1532,14 @@
       { "from": "\\bwpi::sim::EncoderSim\\b", "to": "wpi::sim::QuadratureEncoderSim" },
       { "from": "\\bScrollAt(Absolute|Relative)Speed\\b", "to": "ScrollAt$1Velocity" },
       { "from": "\\bStartClient4\\b", "to": "StartClient" },
-      { "from": "\\b(Get|Set)BackButton(Pressed|Released)?\\b", "to": "$1ViewButton$2" },
-      { "from": "\\b(Get|Set)StartButton(Pressed|Released)?\\b", "to": "$1MenuButton$2" },
+      {
+        "from": "\\b(\\w+)((?:\\s*(?:\\.|->)\\s*GetHID\\(\\))?\\s*(?:\\.|->)\\s*)(Get|Set)BackButton(Pressed|Released)?\\b(?:(?<=\\b(?:Command)?XboxController(?:Sim)?>?[\\s&*]+\\1\\b[^]*)|(?=[^]*\\b(?:Command)?XboxController(?:Sim)?>?[\\s&*]+\\1\\b))",
+        "to": "$1$2$3ViewButton$4"
+      },
+      {
+        "from": "\\b(\\w+)((?:\\s*(?:\\.|->)\\s*GetHID\\(\\))?\\s*(?:\\.|->)\\s*)(Get|Set)StartButton(Pressed|Released)?\\b(?:(?<=\\b(?:Command)?XboxController(?:Sim)?>?[\\s&*]+\\1\\b[^]*)|(?=[^]*\\b(?:Command)?XboxController(?:Sim)?>?[\\s&*]+\\1\\b))",
+        "to": "$1$2$3MenuButton$4"
+      },
       { "from": "\\bGet(Left|Right)Bumper(Pressed|Released)?\\(", "to": "Get$1BumperButton$2(" },
       { "from": "\\bXboxController::Axis::kLeftX\\b", "to": "XboxController::Axis::LEFT_X" },
       { "from": "\\bXboxController::Axis::kLeftY\\b", "to": "XboxController::Axis::LEFT_Y" },
@@ -1548,20 +1554,12 @@
         "to": "XboxController::Axis::RIGHT_TRIGGER"
       },
       {
-        "from": "\\.Back\\(\\)(?=\\s*(?:&&|\\|\\||\\.(?:AndThen|Debounce|Get|MultiPress|Negate|OnChange|OnFalse|OnTrue|ToggleOnFalse|ToggleOnTrue|WhileFalse|WhileTrue)\\())",
-        "to": ".View()"
+        "from": "\\b(\\w+)(\\s*(?:\\.|->)\\s*)Back\\(\\)(?:(?<=\\bCommandXboxController>?[\\s&*]+\\1\\b[^]*)|(?=[^]*\\bCommandXboxController>?[\\s&*]+\\1\\b))",
+        "to": "$1$2View()"
       },
       {
-        "from": "\\.Start\\(\\)(?=\\s*(?:&&|\\|\\||\\.(?:AndThen|Debounce|Get|MultiPress|Negate|OnChange|OnFalse|OnTrue|ToggleOnFalse|ToggleOnTrue|WhileFalse|WhileTrue)\\())",
-        "to": ".Menu()"
-      },
-      {
-        "from": "\\b(\\w+)\\.Back\\(\\)(?<=\\bCommandXboxController&?\\s+\\1\\b[^]*)",
-        "to": "$1.View()"
-      },
-      {
-        "from": "\\b(\\w+)\\.Start\\(\\)(?<=\\bCommandXboxController&?\\s+\\1\\b[^]*)",
-        "to": "$1.Menu()"
+        "from": "\\b(\\w+)(\\s*(?:\\.|->)\\s*)Start\\(\\)(?:(?<=\\bCommandXboxController>?[\\s&*]+\\1\\b[^]*)|(?=[^]*\\bCommandXboxController>?[\\s&*]+\\1\\b))",
+        "to": "$1$2Menu()"
       },
       {
         "from": "\\b(\\w+)\\.POV(Up|Down|Left|Right)\\(\\)(?<=\\bCommandXboxController&?\\s+\\1\\b[^]*)",
@@ -1589,14 +1587,6 @@
       {
         "from": "\\bFRC_(Assert|AssertMessage|CheckErrorStatus|MakeError|ReportError|ReportWarning)\\b",
         "to": "WPILIB_$1"
-      },
-      {
-        "from": "\\b(Trigger\\s+\\w+(?:\\s*=\\s*|\\{|\\()[\\w.]+)\\.Back\\(\\)",
-        "to": "$1.View()"
-      },
-      {
-        "from": "\\b(Trigger\\s+\\w+(?:\\s*=\\s*|\\{|\\()[\\w.]+)\\.Start\\(\\)",
-        "to": "$1.Menu()"
       },
       {
         "from": "\\b(\\w+)\\.speed\\b(?!\\s*\\()(?<=\\bSwerveModuleVelocity(?:\\s*&\\s*|\\s+)\\2\\b[^]*\\bauto&?\\s+\\1\\s*=\\s*(\\w+);[^]*)",
