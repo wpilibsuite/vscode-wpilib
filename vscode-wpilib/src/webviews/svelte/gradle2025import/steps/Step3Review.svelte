@@ -5,11 +5,12 @@
     sourcePath: string;
     destinationPath: string;
     teamNumber: string;
+    importing: boolean;
     onBack: () => void;
     onImport: () => void;
   };
 
-  let { sourcePath, destinationPath, teamNumber, onBack, onImport }: Props = $props();
+  let { sourcePath, destinationPath, teamNumber, importing, onBack, onImport }: Props = $props();
 </script>
 
 <div class="step-header">
@@ -50,7 +51,13 @@
   <button id="back-to-step-2" type="button" class="vscode-button secondary" onclick={onBack}>
     Back
   </button>
-  <button id="importProject" type="button" class="vscode-button" onclick={onImport}>
-    Import Project
+  <button
+    id="importProject"
+    type="button"
+    class="vscode-button"
+    disabled={importing}
+    onclick={onImport}
+  >
+    {importing ? 'Importing...' : 'Import Project'}
   </button>
 </div>

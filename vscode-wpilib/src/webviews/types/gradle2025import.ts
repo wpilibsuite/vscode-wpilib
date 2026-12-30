@@ -20,7 +20,9 @@ export type Gradle2025Request =
     }
   | Gradle2025ProjectImportRequest;
 
-export type Gradle2025Response = {
-  type: 'gradle2025' | 'projectname' | 'newproject' | 'teamnumber';
-  data: string;
-};
+export type Gradle2025Response =
+  | {
+      type: 'gradle2025' | 'projectname' | 'newproject' | 'teamnumber';
+      data: string;
+    }
+  | { type: 'importfinished' };
