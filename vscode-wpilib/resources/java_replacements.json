@@ -2,788 +2,1326 @@
   {
     "fileMatcher": "**/*.java",
     "flags": "g",
+    "skipStrings": true,
     "replacements": [
       {
-        "from": "edu.wpi.first.util.ClassPreloader",
+        "from": "edu.wpi.first.util.ClassPreloader\\b",
         "to": "org.wpilib.util.runtime.ClassPreloader"
       },
       {
-        "from": "edu.wpi.first.util.CombinedRuntimeLoader",
+        "from": "edu.wpi.first.util.CombinedRuntimeLoader\\b",
         "to": "org.wpilib.util.runtime.CombinedRuntimeLoader"
       },
       {
-        "from": "edu.wpi.first.util.MsvcRuntimeException",
+        "from": "edu.wpi.first.util.MsvcRuntimeException\\b",
         "to": "org.wpilib.util.runtime.MsvcRuntimeException"
       },
       {
-        "from": "edu.wpi.first.util.RuntimeDetector",
+        "from": "edu.wpi.first.util.RuntimeDetector\\b",
         "to": "org.wpilib.util.runtime.RuntimeDetector"
       },
-      { "from": "edu.wpi.first.util.RuntimeLoader", "to": "org.wpilib.util.runtime.RuntimeLoader" },
       {
-        "from": "edu.wpi.first.util.DoubleCircularBuffer",
+        "from": "edu.wpi.first.util.RuntimeLoader\\b",
+        "to": "org.wpilib.util.runtime.RuntimeLoader"
+      },
+      {
+        "from": "edu.wpi.first.util.DoubleCircularBuffer\\b",
         "to": "org.wpilib.util.container.DoubleCircularBuffer"
       },
       {
-        "from": "edu.wpi.first.util.CircularBuffer",
+        "from": "edu.wpi.first.util.CircularBuffer\\b",
         "to": "org.wpilib.util.container.CircularBuffer"
       },
-      { "from": "edu.wpi.first.util.WPICleaner", "to": "org.wpilib.util.cleanup.WPICleaner" },
-      { "from": "edu.wpi.first.util.EventVector", "to": "org.wpilib.util.concurrent.EventVector" },
-      { "from": "edu.wpi.first.wpilibj2.commands.DevMain", "to": "org.wpilib.commands2.DevMain" },
+      { "from": "edu.wpi.first.util.WPICleaner\\b", "to": "org.wpilib.util.cleanup.WPICleaner" },
       {
-        "from": "edu.wpi.first.wpilibj2.MockHardwareExtension",
+        "from": "edu.wpi.first.util.EventVector\\b",
+        "to": "org.wpilib.util.concurrent.EventVector"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj2.commands.DevMain\\b",
+        "to": "org.wpilib.commands2.DevMain"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj2.MockHardwareExtension\\b",
         "to": "org.wpilib.MockHardwareExtension"
       },
-      { "from": "edu.wpi.first.math.DARE", "to": "org.wpilib.math.linalg.DARE" },
-      { "from": "edu.wpi.first.math.VecBuilder", "to": "org.wpilib.math.linalg.VecBuilder" },
-      { "from": "edu.wpi.first.math.Vector", "to": "org.wpilib.math.linalg.Vector" },
-      { "from": "edu.wpi.first.math.Matrix", "to": "org.wpilib.math.linalg.Matrix" },
-      { "from": "edu.wpi.first.math.MatBuilder", "to": "org.wpilib.math.linalg.MatBuilder" },
+      { "from": "edu.wpi.first.math.DARE\\b", "to": "org.wpilib.math.linalg.DARE" },
+      { "from": "edu.wpi.first.math.VecBuilder\\b", "to": "org.wpilib.math.linalg.VecBuilder" },
+      { "from": "edu.wpi.first.math.Vector\\b", "to": "org.wpilib.math.linalg.Vector" },
+      { "from": "edu.wpi.first.math.Matrix\\b", "to": "org.wpilib.math.linalg.Matrix" },
+      { "from": "edu.wpi.first.math.MatBuilder\\b", "to": "org.wpilib.math.linalg.MatBuilder" },
       {
-        "from": "edu.wpi.first.math.proto.VectorProto",
+        "from": "edu.wpi.first.math.proto.VectorProto\\b",
         "to": "org.wpilib.math.linalg.proto.VectorProto"
       },
       {
-        "from": "edu.wpi.first.math.proto.MatrixProto",
+        "from": "edu.wpi.first.math.proto.MatrixProto\\b",
         "to": "org.wpilib.math.linalg.proto.MatrixProto"
       },
       {
-        "from": "edu.wpi.first.math.struct.VectorStruct",
+        "from": "edu.wpi.first.math.struct.VectorStruct\\b",
         "to": "org.wpilib.math.linalg.struct.VectorStruct"
       },
       {
-        "from": "edu.wpi.first.math.struct.MatrixStruct",
+        "from": "edu.wpi.first.math.struct.MatrixStruct\\b",
         "to": "org.wpilib.math.linalg.struct.MatrixStruct"
       },
-      { "from": "edu.wpi.first.math.MathUtil", "to": "org.wpilib.math.util.MathUtil" },
-      { "from": "edu.wpi.first.math.StateSpaceUtil", "to": "org.wpilib.math.util.StateSpaceUtil" },
+      { "from": "edu.wpi.first.math.MathUtil\\b", "to": "org.wpilib.math.util.MathUtil" },
       {
-        "from": "edu.wpi.first.math.ComputerVisionUtil",
+        "from": "edu.wpi.first.math.StateSpaceUtil\\b",
+        "to": "org.wpilib.math.util.StateSpaceUtil"
+      },
+      {
+        "from": "edu.wpi.first.math.ComputerVisionUtil\\b",
         "to": "org.wpilib.math.util.ComputerVisionUtil"
       },
-      { "from": "edu.wpi.first.math.MathShared", "to": "org.wpilib.math.util.MathShared" },
+      { "from": "edu.wpi.first.math.MathShared\\b", "to": "org.wpilib.math.util.MathShared" },
       {
-        "from": "edu.wpi.first.math.MathSharedStore",
+        "from": "edu.wpi.first.math.MathSharedStore\\b",
         "to": "org.wpilib.math.util.MathSharedStore"
       },
-      { "from": "edu.wpi.first.math.Pair", "to": "org.wpilib.util.Pair" },
-      { "from": "edu.wpi.first.math.Num", "to": "org.wpilib.math.util.Num" },
-      { "from": "edu.wpi.first.math.Nat", "to": "org.wpilib.math.util.Nat" },
+      { "from": "edu.wpi.first.math.Pair\\b", "to": "org.wpilib.util.Pair" },
+      { "from": "edu.wpi.first.math.Num\\b", "to": "org.wpilib.math.util.Num" },
+      { "from": "edu.wpi.first.math.Nat\\b", "to": "org.wpilib.math.util.Nat" },
       {
-        "from": "edu.wpi.first.math.InterpolatingMatrixTreeMap",
+        "from": "edu.wpi.first.math.InterpolatingMatrixTreeMap\\b",
         "to": "org.wpilib.math.interpolation.InterpolatingMatrixTreeMap"
       },
       {
-        "from": "edu.wpi.first.math.system.plant.LinearSystemId",
+        "from": "edu.wpi.first.math.system.plant.LinearSystemId\\b",
         "to": "org.wpilib.math.system.Models"
       },
-      { "from": "edu.wpi.first.math.system.plant", "to": "org.wpilib.math.system" },
-      { "from": "edu.wpi.first.wpilibj.ProtoTestBase", "to": "org.wpilib.ProtoTestBase" },
-      { "from": "edu.wpi.first.wpilibj.StructTestBase", "to": "org.wpilib.StructTestBase" },
-      { "from": "edu.wpi.first.wpilibj.UtilityClassTest", "to": "org.wpilib.UtilityClassTest" },
+      { "from": "edu.wpi.first.math.system.plant\\b", "to": "org.wpilib.math.system" },
+      { "from": "edu.wpi.first.wpilibj.ProtoTestBase\\b", "to": "org.wpilib.ProtoTestBase" },
+      { "from": "edu.wpi.first.wpilibj.StructTestBase\\b", "to": "org.wpilib.StructTestBase" },
+      { "from": "edu.wpi.first.wpilibj.UtilityClassTest\\b", "to": "org.wpilib.UtilityClassTest" },
       {
-        "from": "edu.wpi.first.wpilibj.DriverStation",
-        "to": "org.wpilib.driverstation.MatchState;\nimport org.wpilib.driverstation.RobotState;\nimport org.wpilib.driverstation.Alliance;\nimport org.wpilib.driverstation.MatchType;\nimport org.wpilib.driverstation.DriverStationErrors;\nimport org.wpilib.driverstation.DriverStation"
+        "from": "import edu.wpi.first.wpilibj.DriverStation;",
+        "to": "import org.wpilib.driverstation.MatchState;\nimport org.wpilib.driverstation.RobotState;\nimport org.wpilib.driverstation.Alliance;\nimport org.wpilib.driverstation.MatchType;\nimport org.wpilib.driverstation.DriverStationErrors;\nimport org.wpilib.driverstation.DriverStation;"
       },
-      { "from": "edu.wpi.first.wpilibj.GenericHID", "to": "org.wpilib.driverstation.GenericHID" },
-      { "from": "edu.wpi.first.wpilibj.Joystick", "to": "org.wpilib.driverstation.Joystick" },
-      { "from": "edu.wpi.first.wpilibj.Gamepad", "to": "org.wpilib.driverstation.Gamepad" },
       {
-        "from": "edu.wpi.first.wpilibj.PS4Controller",
+        "from": "edu.wpi.first.wpilibj.DriverStation\\b",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)Alliance\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)MatchType\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)report(?:Error|Warning)\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)get(?:Alliance|MatchType|MatchNumber|EventName|ReplayNumber|Location|MatchTime|GameSpecificMessage)\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<!org\\.wpilib\\.driverstation\\.)\\bDriverStation(?=(?:\\.|::|#)is(?:Enabled|Disabled|Autonomous|Teleop|Test|AutonomousEnabled|TeleopEnabled|TestEnabled|FMSAttached|DSAttached)\\b)(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)))",
+        "to": "org.wpilib.driverstation.DriverStation"
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.Alliance;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.Alliance;|\\b(?:class|enum|interface|record) Alliance\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.MatchType;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchType;|\\b(?:class|enum|interface|record) MatchType\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.DriverStationErrors;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.DriverStationErrors;|\\b(?:class|enum|interface|record) DriverStationErrors\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.MatchState;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.MatchState;|\\b(?:class|enum|interface|record) MatchState\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "(?<![^\\n])import org\\.wpilib\\.driverstation\\.RobotState;\\r?\\n(?:(?<=(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)[^]*)|(?=[^]*(?:(?<![^\\n])import (?!org\\.wpilib\\.driverstation\\.)[\\w.]+\\.RobotState;|\\b(?:class|enum|interface|record) RobotState\\b[^;\\n]*\\{)))",
+        "to": ""
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.GenericHID\\b",
+        "to": "org.wpilib.driverstation.GenericHID"
+      },
+      { "from": "edu.wpi.first.wpilibj.Joystick\\b", "to": "org.wpilib.driverstation.Joystick" },
+      { "from": "edu.wpi.first.wpilibj.Gamepad\\b", "to": "org.wpilib.driverstation.Gamepad" },
+      {
+        "from": "edu.wpi.first.wpilibj.PS4Controller\\b",
         "to": "org.wpilib.driverstation.DualShock4Controller"
       },
       {
-        "from": "edu.wpi.first.wpilibj.PS5Controller",
+        "from": "edu.wpi.first.wpilibj.PS5Controller\\b",
         "to": "org.wpilib.driverstation.DualSenseController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.StadiaController",
+        "from": "edu.wpi.first.wpilibj.StadiaController\\b",
         "to": "org.wpilib.driverstation.StadiaController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.XboxController",
+        "from": "edu.wpi.first.wpilibj.XboxController\\b",
         "to": "org.wpilib.driverstation.XboxController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.DSControlWord",
+        "from": "edu.wpi.first.wpilibj.DSControlWord\\b",
         "to": "org.wpilib.driverstation.DSControlWord"
       },
-      { "from": "edu.wpi.first.wpilibj.CAN", "to": "org.wpilib.hardware.bus.CAN" },
-      { "from": "edu.wpi.first.wpilibj.I2C", "to": "org.wpilib.hardware.bus.I2C" },
-      { "from": "edu.wpi.first.wpilibj.SerialPort", "to": "org.wpilib.hardware.bus.SerialPort" },
+      { "from": "edu.wpi.first.wpilibj.CAN\\b", "to": "org.wpilib.hardware.bus.CAN" },
+      { "from": "edu.wpi.first.wpilibj.I2C\\b", "to": "org.wpilib.hardware.bus.I2C" },
+      { "from": "edu.wpi.first.wpilibj.SerialPort\\b", "to": "org.wpilib.hardware.bus.SerialPort" },
       {
-        "from": "edu.wpi.first.wpilibj.ADXL345_I2C",
+        "from": "edu.wpi.first.wpilibj.ADXL345_I2C\\b",
         "to": "org.wpilib.hardware.accelerometer.ADXL345_I2C"
       },
       {
-        "from": "edu.wpi.first.wpilibj.AnalogAccelerometer",
+        "from": "edu.wpi.first.wpilibj.AnalogAccelerometer\\b",
         "to": "org.wpilib.hardware.accelerometer.AnalogAccelerometer"
       },
       {
-        "from": "edu.wpi.first.wpilibj.AnalogInput",
+        "from": "edu.wpi.first.wpilibj.AnalogInput\\b",
         "to": "org.wpilib.hardware.discrete.AnalogInput"
       },
       {
-        "from": "edu.wpi.first.wpilibj.CounterBase",
+        "from": "edu.wpi.first.wpilibj.CounterBase\\b",
         "to": "org.wpilib.hardware.discrete.CounterBase"
       },
       {
-        "from": "edu.wpi.first.wpilibj.DigitalInput",
+        "from": "edu.wpi.first.wpilibj.DigitalInput\\b",
         "to": "org.wpilib.hardware.discrete.DigitalInput"
       },
       {
-        "from": "edu.wpi.first.wpilibj.DigitalOutput",
+        "from": "edu.wpi.first.wpilibj.DigitalOutput\\b",
         "to": "org.wpilib.hardware.discrete.DigitalOutput"
       },
-      { "from": "edu.wpi.first.wpilibj.PWM", "to": "org.wpilib.hardware.discrete.PWM" },
-      { "from": "edu.wpi.first.wpilibj.OnboardIMU", "to": "org.wpilib.hardware.imu.OnboardIMU" },
+      { "from": "edu.wpi.first.wpilibj.PWM\\b", "to": "org.wpilib.hardware.discrete.PWM" },
+      { "from": "edu.wpi.first.wpilibj.OnboardIMU\\b", "to": "org.wpilib.hardware.imu.OnboardIMU" },
       {
-        "from": "edu.wpi.first.wpilibj.AddressableLED",
+        "from": "edu.wpi.first.wpilibj.AddressableLED\\b",
         "to": "org.wpilib.hardware.led.AddressableLED"
       },
       {
-        "from": "edu.wpi.first.wpilibj.AddressableLEDBuffer",
+        "from": "edu.wpi.first.wpilibj.AddressableLEDBuffer\\b",
         "to": "org.wpilib.hardware.led.AddressableLEDBuffer"
       },
       {
-        "from": "edu.wpi.first.wpilibj.AddressableLEDBufferView",
+        "from": "edu.wpi.first.wpilibj.AddressableLEDBufferView\\b",
         "to": "org.wpilib.hardware.led.AddressableLEDBufferView"
       },
-      { "from": "edu.wpi.first.wpilibj.LEDPattern", "to": "org.wpilib.hardware.led.LEDPattern" },
-      { "from": "edu.wpi.first.wpilibj.LEDReader", "to": "org.wpilib.hardware.led.LEDReader" },
-      { "from": "edu.wpi.first.wpilibj.LEDWriter", "to": "org.wpilib.hardware.led.LEDWriter" },
+      { "from": "edu.wpi.first.wpilibj.LEDPattern\\b", "to": "org.wpilib.hardware.led.LEDPattern" },
+      { "from": "edu.wpi.first.wpilibj.LEDReader\\b", "to": "org.wpilib.hardware.led.LEDReader" },
+      { "from": "edu.wpi.first.wpilibj.LEDWriter\\b", "to": "org.wpilib.hardware.led.LEDWriter" },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.MotorController",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.MotorController\\b",
         "to": "org.wpilib.hardware.motor.MotorController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.MotorControllerGroup",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.MotorControllerGroup\\b",
         "to": "org.wpilib.hardware.motor.MotorControllerGroup"
       },
       {
-        "from": "edu.wpi.first.wpilibj.MotorSafety",
+        "from": "edu.wpi.first.wpilibj.MotorSafety\\b",
         "to": "org.wpilib.hardware.motor.MotorSafety"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMMotorController",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMMotorController\\b",
         "to": "org.wpilib.hardware.motor.PWMMotorController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.MotorSafety",
+        "from": "edu.wpi.first.wpilibj.MotorSafety\\b",
         "to": "org.wpilib.hardware.motor.MotorSafety"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.DMC60",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.DMC60\\b",
         "to": "org.wpilib.hardware.motor.DMC60"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.Jaguar",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.Jaguar\\b",
         "to": "org.wpilib.hardware.motor.Jaguar"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.Koors40",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.Koors40\\b",
         "to": "org.wpilib.hardware.motor.Koors40"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMSparkFlex",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMSparkFlex\\b",
         "to": "org.wpilib.hardware.motor.PWMSparkFlex"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax\\b",
         "to": "org.wpilib.hardware.motor.PWMSparkMax"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMTalonFX",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMTalonFX\\b",
         "to": "org.wpilib.hardware.motor.PWMTalonFX"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMTalonSRX",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMTalonSRX\\b",
         "to": "org.wpilib.hardware.motor.PWMTalonSRX"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMVenom",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMVenom\\b",
         "to": "org.wpilib.hardware.motor.PWMVenom"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMVictorSPX",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.PWMVictorSPX\\b",
         "to": "org.wpilib.hardware.motor.PWMVictorSPX"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.SD540",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.SD540\\b",
         "to": "org.wpilib.hardware.motor.SD540"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.Spark",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.Spark\\b",
         "to": "org.wpilib.hardware.motor.Spark"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.SparkMini",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.SparkMini\\b",
         "to": "org.wpilib.hardware.motor.SparkMini"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.Talon",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.Talon\\b",
         "to": "org.wpilib.hardware.motor.Talon"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.Victor",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.Victor\\b",
         "to": "org.wpilib.hardware.motor.Victor"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.VictorSP",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.VictorSP\\b",
         "to": "org.wpilib.hardware.motor.VictorSP"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.MockPWMMotorController",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.MockPWMMotorController\\b",
         "to": "org.wpilib.hardware.motor.MockPWMMotorController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.motorcontrol.MockMotorController",
+        "from": "edu.wpi.first.wpilibj.motorcontrol.MockMotorController\\b",
         "to": "org.wpilib.hardware.motor.MockMotorController"
       },
       {
-        "from": "edu.wpi.first.wpilibj.Compressor",
+        "from": "edu.wpi.first.wpilibj.Compressor\\b",
         "to": "org.wpilib.hardware.pneumatic.Compressor"
       },
       {
-        "from": "edu.wpi.first.wpilibj.CompressorConfigType",
+        "from": "edu.wpi.first.wpilibj.CompressorConfigType\\b",
         "to": "org.wpilib.hardware.pneumatic.CompressorConfigType"
       },
       {
-        "from": "edu.wpi.first.wpilibj.DoubleSolenoid",
+        "from": "edu.wpi.first.wpilibj.DoubleSolenoid\\b",
         "to": "org.wpilib.hardware.pneumatic.DoubleSolenoid"
       },
       {
-        "from": "edu.wpi.first.wpilibj.PneumaticHub",
+        "from": "edu.wpi.first.wpilibj.PneumaticHub\\b",
         "to": "org.wpilib.hardware.pneumatic.PneumaticHub"
       },
       {
-        "from": "edu.wpi.first.wpilibj.PneumaticsBase",
+        "from": "edu.wpi.first.wpilibj.PneumaticsBase\\b",
         "to": "org.wpilib.hardware.pneumatic.PneumaticsBase"
       },
       {
-        "from": "edu.wpi.first.wpilibj.PneumaticsControlModule",
+        "from": "edu.wpi.first.wpilibj.PneumaticsControlModule\\b",
         "to": "org.wpilib.hardware.pneumatic.PneumaticsControlModule"
       },
       {
-        "from": "edu.wpi.first.wpilibj.PneumaticsModuleType",
+        "from": "edu.wpi.first.wpilibj.PneumaticsModuleType\\b",
         "to": "org.wpilib.hardware.pneumatic.PneumaticsModuleType"
       },
-      { "from": "edu.wpi.first.wpilibj.Solenoid", "to": "org.wpilib.hardware.pneumatic.Solenoid" },
       {
-        "from": "edu.wpi.first.wpilibj.DoubleSolenoidTestCTRE",
+        "from": "edu.wpi.first.wpilibj.Solenoid\\b",
+        "to": "org.wpilib.hardware.pneumatic.Solenoid"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.DoubleSolenoidTestCTRE\\b",
         "to": "org.wpilib.hardware.pneumatic.DoubleSolenoidTestCTRE"
       },
       {
-        "from": "edu.wpi.first.wpilibj.DoubleSolenoidTestREV",
+        "from": "edu.wpi.first.wpilibj.DoubleSolenoidTestREV\\b",
         "to": "org.wpilib.hardware.pneumatic.DoubleSolenoidTestREV"
       },
       {
-        "from": "edu.wpi.first.wpilibj.SolenoidTestCTRE",
+        "from": "edu.wpi.first.wpilibj.SolenoidTestCTRE\\b",
         "to": "org.wpilib.hardware.pneumatic.SolenoidTestCTRE"
       },
       {
-        "from": "edu.wpi.first.wpilibj.SolenoidTestREV",
+        "from": "edu.wpi.first.wpilibj.SolenoidTestREV\\b",
         "to": "org.wpilib.hardware.pneumatic.SolenoidTestREV"
       },
       {
-        "from": "edu.wpi.first.wpilibj.PowerDistribution",
+        "from": "edu.wpi.first.wpilibj.PowerDistribution\\b",
         "to": "org.wpilib.hardware.power.PowerDistribution"
       },
-      { "from": "edu.wpi.first.wpilibj.SharpIR", "to": "org.wpilib.hardware.range.SharpIR" },
+      { "from": "edu.wpi.first.wpilibj.SharpIR\\b", "to": "org.wpilib.hardware.range.SharpIR" },
       {
-        "from": "edu.wpi.first.wpilibj.AnalogEncoder",
+        "from": "edu.wpi.first.wpilibj.AnalogEncoder\\b",
         "to": "org.wpilib.hardware.rotation.AnalogEncoder"
       },
       {
-        "from": "edu.wpi.first.wpilibj.AnalogPotentiometer",
+        "from": "edu.wpi.first.wpilibj.AnalogPotentiometer\\b",
         "to": "org.wpilib.hardware.rotation.AnalogPotentiometer"
       },
-      { "from": "edu.wpi.first.wpilibj.DutyCycle", "to": "org.wpilib.hardware.rotation.DutyCycle" },
       {
-        "from": "edu.wpi.first.wpilibj.DutyCycleEncoder",
+        "from": "edu.wpi.first.wpilibj.DutyCycle\\b",
+        "to": "org.wpilib.hardware.rotation.DutyCycle"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.DutyCycleEncoder\\b",
         "to": "org.wpilib.hardware.rotation.DutyCycleEncoder"
       },
-      { "from": "edu.wpi.first.wpilibj.Encoder", "to": "org.wpilib.hardware.rotation.Encoder" },
-      { "from": "edu.wpi.first.wpilibj.Servo", "to": "org.wpilib.hardware.servo.Servo" },
+      { "from": "edu.wpi.first.wpilibj.Encoder\\b", "to": "org.wpilib.hardware.rotation.Encoder" },
+      { "from": "edu.wpi.first.wpilibj.Servo\\b", "to": "org.wpilib.hardware.servo.Servo" },
       {
-        "from": "edu.wpi.first.wpilibj.IterativeRobotBase",
+        "from": "edu.wpi.first.wpilibj.IterativeRobotBase\\b",
         "to": "org.wpilib.framework.IterativeRobotBase"
       },
-      { "from": "edu.wpi.first.wpilibj.RobotBase", "to": "org.wpilib.framework.RobotBase" },
-      { "from": "edu.wpi.first.wpilibj.RobotState", "to": "org.wpilib.driverstation.RobotState" },
-      { "from": "edu.wpi.first.wpilibj.TimedRobot", "to": "org.wpilib.framework.TimedRobot" },
+      { "from": "edu.wpi.first.wpilibj.RobotBase\\b", "to": "org.wpilib.framework.RobotBase" },
       {
-        "from": "edu.wpi.first.wpilibj.TimesliceRobot",
+        "from": "edu.wpi.first.wpilibj.RobotState\\b",
+        "to": "org.wpilib.driverstation.RobotState"
+      },
+      { "from": "edu.wpi.first.wpilibj.TimedRobot\\b", "to": "org.wpilib.framework.TimedRobot" },
+      {
+        "from": "edu.wpi.first.wpilibj.TimesliceRobot\\b",
         "to": "org.wpilib.framework.TimesliceRobot"
       },
-      { "from": "edu.wpi.first.wpilibj.DataLogManager", "to": "org.wpilib.system.DataLogManager" },
-      { "from": "edu.wpi.first.wpilibj.Filesystem", "to": "org.wpilib.system.Filesystem" },
-      { "from": "edu.wpi.first.wpilibj.Notifier", "to": "org.wpilib.system.Notifier" },
-      { "from": "edu.wpi.first.wpilibj.Resource", "to": "org.wpilib.system.Resource" },
       {
-        "from": "edu.wpi.first.wpilibj.RobotController",
+        "from": "edu.wpi.first.wpilibj.DataLogManager\\b",
+        "to": "org.wpilib.system.DataLogManager"
+      },
+      { "from": "edu.wpi.first.wpilibj.Filesystem\\b", "to": "org.wpilib.system.Filesystem" },
+      { "from": "edu.wpi.first.wpilibj.Notifier\\b", "to": "org.wpilib.system.Notifier" },
+      { "from": "edu.wpi.first.wpilibj.Resource\\b", "to": "org.wpilib.system.Resource" },
+      {
+        "from": "edu.wpi.first.wpilibj.RobotController\\b",
         "to": "org.wpilib.system.RobotController"
       },
-      { "from": "edu.wpi.first.wpilibj.RuntimeType", "to": "org.wpilib.system.RuntimeType" },
-      { "from": "edu.wpi.first.wpilibj.SensorUtil", "to": "org.wpilib.system.SensorUtil" },
-      { "from": "edu.wpi.first.wpilibj.SystemServer", "to": "org.wpilib.system.SystemServer" },
-      { "from": "edu.wpi.first.wpilibj.Threads", "to": "org.wpilib.system.Threads" },
-      { "from": "edu.wpi.first.wpilibj.Timer", "to": "org.wpilib.system.Timer" },
-      { "from": "edu.wpi.first.wpilibj.Tracer", "to": "org.wpilib.system.Tracer" },
-      { "from": "edu.wpi.first.wpilibj.Watchdog", "to": "org.wpilib.system.Watchdog" },
-      { "from": "edu.wpi.first.wpilibj.AlertType", "to": "org.wpilib.driverstation.Alert.Level" },
-      { "from": "edu.wpi.first.wpilibj.Alert", "to": "org.wpilib.driverstation.Alert" },
+      { "from": "edu.wpi.first.wpilibj.RuntimeType\\b", "to": "org.wpilib.system.RuntimeType" },
+      { "from": "edu.wpi.first.wpilibj.SensorUtil\\b", "to": "org.wpilib.system.SensorUtil" },
+      { "from": "edu.wpi.first.wpilibj.SystemServer\\b", "to": "org.wpilib.system.SystemServer" },
+      { "from": "edu.wpi.first.wpilibj.Threads\\b", "to": "org.wpilib.system.Threads" },
+      { "from": "edu.wpi.first.wpilibj.Timer\\b", "to": "org.wpilib.system.Timer" },
+      { "from": "edu.wpi.first.wpilibj.Tracer\\b", "to": "org.wpilib.system.Tracer" },
+      { "from": "edu.wpi.first.wpilibj.Watchdog\\b", "to": "org.wpilib.system.Watchdog" },
       {
-        "from": "org.wpilib.driverstation.Alert.AlertType",
+        "from": "edu.wpi.first.wpilibj.AlertType\\b",
         "to": "org.wpilib.driverstation.Alert.Level"
       },
-      { "from": "edu.wpi.first.wpilibj.Preferences", "to": "org.wpilib.preferences.Preferences" },
-      { "from": "org.wpilib.util.Preferences", "to": "org.wpilib.preferences.Preferences" },
-      { "from": "edu.wpi.first.util", "to": "org.wpilib.util" },
-      { "from": "edu.wpi.first.math", "to": "org.wpilib.math" },
-      { "from": "edu.wpi.first.net", "to": "org.wpilib.net" },
-      { "from": "edu.wpi.first.datalog", "to": "org.wpilib.datalog" },
-      { "from": "edu.wpi.first.wpilibj2.command", "to": "org.wpilib.command2" },
-      { "from": "org.wpilib.commands3", "to": "org.wpilib.command3" },
-      { "from": "edu.wpi.first.networktables", "to": "org.wpilib.networktables" },
-      { "from": "edu.wpi.first.fields", "to": "org.wpilib.fields" },
-      { "from": "edu.wpi.first.hal", "to": "org.wpilib.hardware.hal" },
-      { "from": "edu.wpi.first.units", "to": "org.wpilib.units" },
+      { "from": "edu.wpi.first.wpilibj.Alert\\b", "to": "org.wpilib.driverstation.Alert" },
       {
-        "from": "edu.wpi.first.apriltag.AprilTagFieldLayout",
-        "to": "org.wpilib.fields.Field"
+        "from": "org.wpilib.driverstation.Alert.AlertType\\b",
+        "to": "org.wpilib.driverstation.Alert.Level"
       },
+      {
+        "from": "edu.wpi.first.wpilibj.Preferences\\b",
+        "to": "org.wpilib.preferences.Preferences"
+      },
+      { "from": "org.wpilib.util.Preferences\\b", "to": "org.wpilib.preferences.Preferences" },
+      { "from": "edu.wpi.first.util.datalog\\b", "to": "org.wpilib.datalog" },
+      { "from": "org.wpilib.util.datalog\\b", "to": "org.wpilib.datalog" },
+      { "from": "edu.wpi.first.util.FileLogger\\b", "to": "org.wpilib.datalog.FileLogger" },
+      { "from": "edu.wpi.first.util\\b", "to": "org.wpilib.util" },
+      {
+        "from": "edu.wpi.first.math.geometry.((?:struct\\.|proto\\.)?(?:Rectangle2d|Ellipse2d))",
+        "to": "org.wpilib.math.shape.$1"
+      },
+      {
+        "from": "edu.wpi.first.math.trajectory.(TrajectoryGenerator|TrajectoryParameterizer)\\b",
+        "to": "org.wpilib.math.trajectory.DrivetrainSpline$1"
+      },
+      { "from": "edu.wpi.first.math\\b", "to": "org.wpilib.math" },
+      { "from": "edu.wpi.first.net\\b", "to": "org.wpilib.net" },
+      { "from": "edu.wpi.first.datalog\\b", "to": "org.wpilib.datalog" },
+      { "from": "edu.wpi.first.wpilibj2.command\\b", "to": "org.wpilib.command2" },
+      { "from": "org.wpilib.commands3\\b", "to": "org.wpilib.command3" },
+      { "from": "edu.wpi.first.networktables\\b", "to": "org.wpilib.networktables" },
+      { "from": "edu.wpi.first.fields\\b", "to": "org.wpilib.fields" },
+      {
+        "from": "edu.wpi.first.hal.CANStreamMessage\\b",
+        "to": "org.wpilib.hardware.hal.can.CANStreamMessage"
+      },
+      { "from": "edu.wpi.first.hal\\b", "to": "org.wpilib.hardware.hal" },
+      { "from": "edu.wpi.first.units\\b", "to": "org.wpilib.units" },
+      { "from": "edu.wpi.first.apriltag.AprilTagFieldLayout\\b", "to": "org.wpilib.fields.Field" },
       {
         "from": "edu.wpi.first.apriltag.AprilTagFields\\.",
         "to": "org.wpilib.fields.Fields."
       },
-      { "from": "edu.wpi.first.apriltag.AprilTagFields", "to": "org.wpilib.fields.Fields" },
+      { "from": "edu.wpi.first.apriltag.AprilTagFields\\b", "to": "org.wpilib.fields.Fields" },
       {
-        "from": "org.wpilib.vision.apriltag.AprilTagFieldLayout",
+        "from": "org.wpilib.vision.apriltag.AprilTagFieldLayout\\b",
         "to": "org.wpilib.fields.Field"
       },
       {
         "from": "org.wpilib.vision.apriltag.AprilTagFields\\.",
         "to": "org.wpilib.fields.Fields."
       },
+      { "from": "org.wpilib.vision.apriltag.AprilTagFields\\b", "to": "org.wpilib.fields.Fields" },
       {
-        "from": "org.wpilib.vision.apriltag.AprilTagFields",
-        "to": "org.wpilib.fields.Fields"
+        "from": "(?:edu\\.wpi\\.first|org\\.wpilib\\.vision)\\.apriltag\\.AprilTag\\b",
+        "to": "org.wpilib.fields.FieldTag"
       },
-      { "from": "edu.wpi.first.apriltag", "to": "org.wpilib.vision.apriltag" },
-      { "from": "edu.wpi.first.epilogue.processor", "to": "org.wpilib.epilogue.processor" },
-      { "from": "edu.wpi.first.epilogue", "to": "org.wpilib.epilogue" },
-      { "from": "edu.wpi.first.epilogue.logging", "to": "org.wpilib.epilogue.logging" },
-      { "from": "edu.wpi.first.cscore", "to": "org.wpilib.vision.camera" },
-      { "from": "edu.wpi.first.vision", "to": "org.wpilib.vision.process" },
-      { "from": "edu.wpi.first.cameraserver", "to": "org.wpilib.vision.stream" },
-      { "from": "edu.wpi.first.wpilibj.xrp", "to": "org.wpilib.xrp" },
-      { "from": "edu.wpi.first.wpilibj.romi", "to": "org.wpilib.romi" },
-      { "from": "edu.wpi.first.wpilibj.commands", "to": "org.wpilib.commands" },
-      { "from": "edu.wpi.first.wpilibj.examples", "to": "org.wpilib.examples" },
-      { "from": "edu.wpi.first.wpilibj.snippets", "to": "org.wpilib.snippets" },
-      { "from": "edu.wpi.first.wpilibj.templates", "to": "org.wpilib.templates" },
-      { "from": "edu.wpi.first.wpilibj", "to": "org.wpilib" },
-      { "from": "AprilTagFieldLayout", "to": "Field" },
-      { "from": "AprilTagFields", "to": "Fields" },
-      { "from": "Fields.k2022RapidReact", "to": "Fields.FRC_2022_RAPID_REACT" },
-      { "from": "Fields.k2023ChargedUp", "to": "Fields.FRC_2023_CHARGED_UP" },
-      { "from": "Fields.k2024Crescendo", "to": "Fields.FRC_2024_CRESCENDO" },
+      { "from": "edu.wpi.first.apriltag\\b", "to": "org.wpilib.vision.apriltag" },
+      { "from": "edu.wpi.first.epilogue.processor\\b", "to": "org.wpilib.epilogue.processor" },
+      { "from": "edu.wpi.first.epilogue\\b", "to": "org.wpilib.epilogue" },
+      { "from": "edu.wpi.first.epilogue.logging\\b", "to": "org.wpilib.epilogue.logging" },
+      { "from": "edu.wpi.first.cscore\\b", "to": "org.wpilib.vision.camera" },
+      { "from": "edu.wpi.first.vision\\b", "to": "org.wpilib.vision.process" },
+      { "from": "edu.wpi.first.cameraserver\\b", "to": "org.wpilib.vision.stream" },
+      { "from": "edu.wpi.first.wpilibj.xrp\\b", "to": "org.wpilib.xrp" },
+      { "from": "edu.wpi.first.wpilibj.romi\\b", "to": "org.wpilib.romi" },
+      { "from": "edu.wpi.first.wpilibj.commands\\b", "to": "org.wpilib.commands" },
+      { "from": "edu.wpi.first.wpilibj.examples\\b", "to": "org.wpilib.examples" },
+      { "from": "edu.wpi.first.wpilibj.snippets\\b", "to": "org.wpilib.snippets" },
+      { "from": "edu.wpi.first.wpilibj.templates\\b", "to": "org.wpilib.templates" },
       {
-        "from": "Fields.k2025ReefscapeAndyMark",
+        "from": "edu.wpi.first.wpilibj.util.WPILibVersion\\b",
+        "to": "org.wpilib.system.WPILibVersion"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.counter.(EdgeConfiguration|Tachometer)",
+        "to": "org.wpilib.hardware.counter.$1"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.simulation.PS4ControllerSim\\b",
+        "to": "org.wpilib.simulation.DualShock4ControllerSim"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.simulation.PS5ControllerSim\\b",
+        "to": "org.wpilib.simulation.DualSenseControllerSim"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj.smartdashboard.SendableChooser\\b",
+        "to": "org.wpilib.tunable.Selectable"
+      },
+      {
+        "from": "org.wpilib.smartdashboard.SendableChooser\\b",
+        "to": "org.wpilib.tunable.Selectable"
+      },
+      { "from": "edu.wpi.first.wpilibj\\b", "to": "org.wpilib" },
+      { "from": "\\bAprilTagFieldLayout\\b", "to": "Field" },
+      { "from": "\\bAprilTagFields\\b", "to": "Fields" },
+      { "from": "\\bFields.k2022RapidReact\\b", "to": "Fields.FRC_2022_RAPID_REACT" },
+      { "from": "\\bFields.k2023ChargedUp\\b", "to": "Fields.FRC_2023_CHARGED_UP" },
+      { "from": "\\bFields.k2024Crescendo\\b", "to": "Fields.FRC_2024_CRESCENDO" },
+      {
+        "from": "\\bFields.k2025ReefscapeAndyMark\\b",
         "to": "Fields.FRC_2025_REEFSCAPE_ANDY_MARK"
       },
-      { "from": "Fields.k2025ReefscapeWelded", "to": "Fields.FRC_2025_REEFSCAPE_WELDED" },
-      { "from": "Fields.k2026RebuiltAndymark", "to": "Fields.FRC_2026_REBUILT_ANDY_MARK" },
-      { "from": "Fields.k2026RebuiltAndyMark", "to": "Fields.FRC_2026_REBUILT_ANDY_MARK" },
-      { "from": "Fields.k2026RebuiltWelded", "to": "Fields.FRC_2026_REBUILT_WELDED" },
-      { "from": "Fields.kDefaultField", "to": "Fields.DEFAULT_FIELD" },
-      { "from": "Fields.kBaseResourceDir", "to": "Fields.BASE_RESOURCE_DIR" },
-      { "from": "GradientType.kContinuous", "to": "GradientType.CONTINUOUS" },
-      { "from": "GradientType.kDiscrete", "to": "GradientType.DISCRETE" },
-      { "from": "Pose2d.kZero", "to": "Pose2d.ZERO" },
+      { "from": "\\bFields.k2025ReefscapeWelded\\b", "to": "Fields.FRC_2025_REEFSCAPE_WELDED" },
+      { "from": "\\bFields.k2026RebuiltAndymark\\b", "to": "Fields.FRC_2026_REBUILT_ANDY_MARK" },
+      { "from": "\\bFields.k2026RebuiltAndyMark\\b", "to": "Fields.FRC_2026_REBUILT_ANDY_MARK" },
+      { "from": "\\bFields.k2026RebuiltWelded\\b", "to": "Fields.FRC_2026_REBUILT_WELDED" },
+      { "from": "\\bFields.kDefaultField\\b", "to": "Fields.DEFAULT_FIELD" },
+      { "from": "\\bFields.kBaseResourceDir\\b", "to": "Fields.BASE_RESOURCE_DIR" },
+      { "from": "\\bGradientType.kContinuous\\b", "to": "GradientType.CONTINUOUS" },
+      { "from": "\\bGradientType.kDiscontinuous\\b", "to": "GradientType.DISCONTINUOUS" },
+      { "from": "\\b((?:Pose|Rotation|Transform|Translation)[23]d)\\.kZero\\b", "to": "$1.ZERO" },
+      { "from": "\\bRotation2d\\.kPi\\b", "to": "Rotation2d.PI" },
+      { "from": "\\bRotation2d\\.k(CW|CCW)_Pi_2\\b", "to": "Rotation2d.$1_PI_2" },
+      { "from": "\\bRotation2d\\.k(CW|CCW)_90deg\\b", "to": "Rotation2d.$1_90DEG" },
       {
-        "from": "DifferentialDriveWheelSpeeds",
-        "to": "DifferentialDriveWheelVelocities"
+        "from": "\\b(Protobuf)?DifferentialDriveWheelSpeeds(Struct|Proto)?\\b",
+        "to": "$1DifferentialDriveWheelVelocities$2"
       },
       {
-        "from": "MecanumDriveWheelSpeeds",
-        "to": "MecanumDriveWheelVelocities"
+        "from": "\\b(Protobuf)?MecanumDriveWheelSpeeds(Struct|Proto)?\\b",
+        "to": "$1MecanumDriveWheelVelocities$2"
       },
-      { "from": "CTREPCM", "to": "CTRE_PCM" },
-      { "from": "REVPH", "to": "REV_PH" },
-      { "from": "DoubleSolenoid.Value.kOff", "to": "DoubleSolenoid.Value.OFF" },
-      { "from": "DoubleSolenoid.Value.kForward", "to": "DoubleSolenoid.Value.FORWARD" },
-      { "from": "DoubleSolenoid.Value.kReverse", "to": "DoubleSolenoid.Value.REVERSE" },
-      { "from": "ColorOrder.kRGB", "to": "ColorOrder.RGB" },
-      { "from": "ColorOrder.kBGR", "to": "ColorOrder.BGR" },
-      { "from": "ColorOrder.kGRB", "to": "ColorOrder.GRB" },
-      { "from": "ColorOrder.kBRG", "to": "ColorOrder.BRG" },
-      { "from": "ColorOrder.kRBG", "to": "ColorOrder.RBG" },
-      { "from": "ColorOrder.kGBR", "to": "ColorOrder.GBR" },
-      { "from": "MountOrientation.kFlat", "to": "MountOrientation.FLAT" },
-      { "from": "MountOrientation.kLandscape", "to": "MountOrientation.LANDSCAPE" },
-      { "from": "MountOrientation.kPortrait", "to": "MountOrientation.PORTRAIT" },
-      { "from": "DriverStation.Alliance", "to": "Alliance" },
-      { "from": "DriverStation.MatchType", "to": "MatchType" },
-      { "from": "DriverStation.getAlliance\\(\\)", "to": "MatchState.getAlliance()" },
-      { "from": "DriverStation.getMatchType\\(\\)", "to": "MatchState.getMatchType()" },
-      { "from": "DriverStation.getMatchNumber\\(\\)", "to": "MatchState.getMatchNumber()" },
-      { "from": "DriverStation.getEventName\\(\\)", "to": "MatchState.getEventName()" },
-      { "from": "DriverStation.getReplayNumber\\(\\)", "to": "MatchState.getReplayNumber()" },
-      { "from": "DriverStation.getLocation\\(\\)", "to": "MatchState.getLocation()" },
-      { "from": "DriverStation.getMatchTime\\(\\)", "to": "MatchState.getMatchTime()" },
-      { "from": "DriverStation.getGameSpecificMessage\\(\\)", "to": "MatchState.getGameData()" },
-      { "from": "Alliance.Red", "to": "Alliance.RED" },
-      { "from": "Alliance.Blue", "to": "Alliance.BLUE" },
-      { "from": "MatchType.None", "to": "MatchType.NONE" },
-      { "from": "MatchType.Practice", "to": "MatchType.PRACTICE" },
-      { "from": "MatchType.Qualification", "to": "MatchType.QUALIFICATION" },
-      { "from": "MatchType.Elimination", "to": "MatchType.ELIMINATION" },
-      { "from": "DriverStation.isEnabled\\(\\)", "to": "RobotState.isEnabled()" },
-      { "from": "DriverStation.isDisabled\\(\\)", "to": "RobotState.isDisabled()" },
-      { "from": "DriverStation.isAutonomous\\(\\)", "to": "RobotState.isAutonomous()" },
-      { "from": "DriverStation.isTeleop\\(\\)", "to": "RobotState.isTeleop()" },
-      { "from": "DriverStation.isTest\\(\\)", "to": "RobotState.isUtility()" },
+      { "from": "\\bCTREPCM\\b", "to": "CTRE_PCM" },
+      { "from": "\\bREVPH\\b", "to": "REV_PH" },
+      { "from": "\\bColorOrder.kRGB\\b", "to": "ColorOrder.RGB" },
+      { "from": "\\bColorOrder.kBGR\\b", "to": "ColorOrder.BGR" },
+      { "from": "\\bColorOrder.kGRB\\b", "to": "ColorOrder.GRB" },
+      { "from": "\\bColorOrder.kBRG\\b", "to": "ColorOrder.BRG" },
+      { "from": "\\bColorOrder.kRBG\\b", "to": "ColorOrder.RBG" },
+      { "from": "\\bColorOrder.kGBR\\b", "to": "ColorOrder.GBR" },
+      { "from": "\\bMountOrientation.kFlat\\b", "to": "MountOrientation.FLAT" },
+      { "from": "\\bMountOrientation.kLandscape\\b", "to": "MountOrientation.LANDSCAPE" },
+      { "from": "\\bMountOrientation.kPortrait\\b", "to": "MountOrientation.PORTRAIT" },
+      { "from": "\\bDebounceType\\.kRising\\b", "to": "DebounceType.RISING" },
+      { "from": "\\bDebounceType\\.kFalling\\b", "to": "DebounceType.FALLING" },
+      { "from": "\\bDebounceType\\.kBoth\\b", "to": "DebounceType.BOTH" },
+      { "from": "\\bModuleType\\.kCTRE\\b", "to": "ModuleType.CTRE" },
+      { "from": "\\bModuleType\\.kRev\\b", "to": "ModuleType.REV" },
       {
-        "from": "DriverStation.isAutonomousEnabled\\(\\)",
-        "to": "RobotState.isAutonomousEnabled()"
+        "from": "\\bInterruptionBehavior\\.kCancelSelf\\b",
+        "to": "InterruptionBehavior.CANCEL_SELF"
       },
-      { "from": "DriverStation.isTeleopEnabled\\(\\)", "to": "RobotState.isTeleopEnabled()" },
-      { "from": "DriverStation.isTestEnabled\\(\\)", "to": "RobotState.isUtilityEnabled()" },
-      { "from": "DriverStation.isFMSAttached\\(\\)", "to": "RobotState.isFMSAttached()" },
-      { "from": "DriverStation.isDSAttached\\(\\)", "to": "RobotState.isDSAttached()" },
-      { "from": "testInit\\(\\)", "to": "utilityStart()" },
-      { "from": "testPeriodic\\(\\)", "to": "utilityPeriodic()" },
-      { "from": "testExit\\(\\)", "to": "utilityEnd()" },
-      { "from": "disabledInit\\(\\)", "to": "disabledStart()" },
-      { "from": "disabledExit\\(\\)", "to": "disabledEnd()" },
-      { "from": "autonomousInit\\(\\)", "to": "autonomousStart()" },
-      { "from": "autonomousExit\\(\\)", "to": "autonomousEnd()" },
-      { "from": "teleopInit\\(\\)", "to": "teleopStart()" },
-      { "from": "teleopExit\\(\\)", "to": "teleopEnd()" },
-      { "from": "utilityInit\\(\\)", "to": "utilityStart()" },
-      { "from": "utilityExit\\(\\)", "to": "utilityEnd()" },
-      { "from": "simulationInit\\(\\)", "to": "simulationStart()" },
+      {
+        "from": "\\bInterruptionBehavior\\.kCancelIncoming\\b",
+        "to": "InterruptionBehavior.CANCEL_INCOMING"
+      },
+      { "from": "\\bAllianceStationID\\.Unknown\\b", "to": "AllianceStationID.UNKNOWN" },
+      { "from": "\\bAllianceStationID\\.Red([123])\\b", "to": "AllianceStationID.RED_$1" },
+      { "from": "\\bAllianceStationID\\.Blue([123])\\b", "to": "AllianceStationID.BLUE_$1" },
+      { "from": "\\bRumbleType\\.kLeftRumble\\b", "to": "RumbleType.LEFT_RUMBLE" },
+      { "from": "\\bRumbleType\\.kRightRumble\\b", "to": "RumbleType.RIGHT_RUMBLE" },
+      { "from": "\\bkBlueAllianceWallRightSide\\b", "to": "BLUE_ALLIANCE_WALL_RIGHT_SIDE" },
+      { "from": "\\bkRedAllianceWallRightSide\\b", "to": "RED_ALLIANCE_WALL_RIGHT_SIDE" },
+      { "from": "\\bHttpCameraKind\\.kMJPGStreamer\\b", "to": "HttpCameraKind.MJPG_STREAMER" },
+      { "from": "\\bHttpCameraKind\\.kCSCore\\b", "to": "HttpCameraKind.CS_CORE" },
+      { "from": "\\bLEDPattern\\.kOff\\b", "to": "LEDPattern.OFF" },
+      { "from": "\\bkDefaultPeriod\\b", "to": "DEFAULT_PERIOD" },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kImmediate\\b",
+        "to": "NetworkTableEvent.Kind.IMMEDIATE"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kConnected\\b",
+        "to": "NetworkTableEvent.Kind.CONNECTED"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kDisconnected\\b",
+        "to": "NetworkTableEvent.Kind.DISCONNECTED"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kConnection\\b",
+        "to": "NetworkTableEvent.Kind.CONNECTION"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kPublish\\b",
+        "to": "NetworkTableEvent.Kind.PUBLISH"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kUnpublish\\b",
+        "to": "NetworkTableEvent.Kind.UNPUBLISH"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kProperties\\b",
+        "to": "NetworkTableEvent.Kind.PROPERTIES"
+      },
+      { "from": "\\bNetworkTableEvent\\.Kind\\.kTopic\\b", "to": "NetworkTableEvent.Kind.TOPIC" },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kValueRemote\\b",
+        "to": "NetworkTableEvent.Kind.VALUE_REMOTE"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kValueLocal\\b",
+        "to": "NetworkTableEvent.Kind.VALUE_LOCAL"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kValueAll\\b",
+        "to": "NetworkTableEvent.Kind.VALUE_ALL"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kLogMessage\\b",
+        "to": "NetworkTableEvent.Kind.LOG_MESSAGE"
+      },
+      {
+        "from": "\\bNetworkTableEvent\\.Kind\\.kTimeSync\\b",
+        "to": "NetworkTableEvent.Kind.TIME_SYNC"
+      },
+      {
+        "from": "\\bkA\\b(?<=\\bXboxController\\.Button(?:\\.kA|;[^]*\\bButton\\.kA|\\.(?:kA|\\*);[^]*))",
+        "to": "A"
+      },
+      {
+        "from": "\\bkB\\b(?<=\\bXboxController\\.Button(?:\\.kB|;[^]*\\bButton\\.kB|\\.(?:kB|\\*);[^]*))",
+        "to": "B"
+      },
+      {
+        "from": "\\bkX\\b(?<=\\bXboxController\\.Button(?:\\.kX|;[^]*\\bButton\\.kX|\\.(?:kX|\\*);[^]*))",
+        "to": "X"
+      },
+      {
+        "from": "\\bkY\\b(?<=\\bXboxController\\.Button(?:\\.kY|;[^]*\\bButton\\.kY|\\.(?:kY|\\*);[^]*))",
+        "to": "Y"
+      },
+      {
+        "from": "\\bkLeftBumper\\b(?<=\\bXboxController\\.Button(?:\\.kLeftBumper|;[^]*\\bButton\\.kLeftBumper|\\.(?:kLeftBumper|\\*);[^]*))",
+        "to": "LEFT_BUMPER"
+      },
+      {
+        "from": "\\bkRightBumper\\b(?<=\\bXboxController\\.Button(?:\\.kRightBumper|;[^]*\\bButton\\.kRightBumper|\\.(?:kRightBumper|\\*);[^]*))",
+        "to": "RIGHT_BUMPER"
+      },
+      {
+        "from": "\\bkBack\\b(?<=\\bXboxController\\.Button(?:\\.kBack|;[^]*\\bButton\\.kBack|\\.(?:kBack|\\*);[^]*))",
+        "to": "VIEW"
+      },
+      {
+        "from": "\\bkStart\\b(?<=\\bXboxController\\.Button(?:\\.kStart|;[^]*\\bButton\\.kStart|\\.(?:kStart|\\*);[^]*))",
+        "to": "MENU"
+      },
+      {
+        "from": "\\bkLeftStick\\b(?<=\\bXboxController\\.Button(?:\\.kLeftStick|;[^]*\\bButton\\.kLeftStick|\\.(?:kLeftStick|\\*);[^]*))",
+        "to": "LEFT_STICK"
+      },
+      {
+        "from": "\\bkRightStick\\b(?<=\\bXboxController\\.Button(?:\\.kRightStick|;[^]*\\bButton\\.kRightStick|\\.(?:kRightStick|\\*);[^]*))",
+        "to": "RIGHT_STICK"
+      },
+      {
+        "from": "\\bkLeftX\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kLeftX|;[^]*\\bAxis\\.kLeftX|\\.(?:kLeftX|\\*);[^]*))",
+        "to": "LEFT_X"
+      },
+      {
+        "from": "\\bkLeftY\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kLeftY|;[^]*\\bAxis\\.kLeftY|\\.(?:kLeftY|\\*);[^]*))",
+        "to": "LEFT_Y"
+      },
+      {
+        "from": "\\bkRightX\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kRightX|;[^]*\\bAxis\\.kRightX|\\.(?:kRightX|\\*);[^]*))",
+        "to": "RIGHT_X"
+      },
+      {
+        "from": "\\bkRightY\\b(?<=\\b(?:XboxController|PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kRightY|;[^]*\\bAxis\\.kRightY|\\.(?:kRightY|\\*);[^]*))",
+        "to": "RIGHT_Y"
+      },
+      {
+        "from": "\\bkLeftTrigger\\b(?<=\\bXboxController\\.Axis(?:\\.kLeftTrigger|;[^]*\\bAxis\\.kLeftTrigger|\\.(?:kLeftTrigger|\\*);[^]*))",
+        "to": "LEFT_TRIGGER"
+      },
+      {
+        "from": "\\bkRightTrigger\\b(?<=\\bXboxController\\.Axis(?:\\.kRightTrigger|;[^]*\\bAxis\\.kRightTrigger|\\.(?:kRightTrigger|\\*);[^]*))",
+        "to": "RIGHT_TRIGGER"
+      },
+      {
+        "from": "\\bkL2\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kL2|;[^]*\\bAxis\\.kL2|\\.(?:kL2|\\*);[^]*))",
+        "to": "L2"
+      },
+      {
+        "from": "\\bkR2\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Axis(?:\\.kR2|;[^]*\\bAxis\\.kR2|\\.(?:kR2|\\*);[^]*))",
+        "to": "R2"
+      },
+      {
+        "from": "\\bkSquare\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kSquare|;[^]*\\bButton\\.kSquare|\\.(?:kSquare|\\*);[^]*))",
+        "to": "SQUARE"
+      },
+      {
+        "from": "\\bkCross\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kCross|;[^]*\\bButton\\.kCross|\\.(?:kCross|\\*);[^]*))",
+        "to": "CROSS"
+      },
+      {
+        "from": "\\bkCircle\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kCircle|;[^]*\\bButton\\.kCircle|\\.(?:kCircle|\\*);[^]*))",
+        "to": "CIRCLE"
+      },
+      {
+        "from": "\\bkTriangle\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kTriangle|;[^]*\\bButton\\.kTriangle|\\.(?:kTriangle|\\*);[^]*))",
+        "to": "TRIANGLE"
+      },
+      {
+        "from": "\\bkL1\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kL1|;[^]*\\bButton\\.kL1|\\.(?:kL1|\\*);[^]*))",
+        "to": "L1"
+      },
+      {
+        "from": "\\bkR1\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kR1|;[^]*\\bButton\\.kR1|\\.(?:kR1|\\*);[^]*))",
+        "to": "R1"
+      },
+      {
+        "from": "\\bkShare\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kShare|;[^]*\\bButton\\.kShare|\\.(?:kShare|\\*);[^]*))",
+        "to": "SHARE"
+      },
+      {
+        "from": "\\bkCreate\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kCreate|;[^]*\\bButton\\.kCreate|\\.(?:kCreate|\\*);[^]*))",
+        "to": "CREATE"
+      },
+      {
+        "from": "\\bkOptions\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kOptions|;[^]*\\bButton\\.kOptions|\\.(?:kOptions|\\*);[^]*))",
+        "to": "OPTIONS"
+      },
+      {
+        "from": "\\bkL3\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kL3|;[^]*\\bButton\\.kL3|\\.(?:kL3|\\*);[^]*))",
+        "to": "L3"
+      },
+      {
+        "from": "\\bkR3\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kR3|;[^]*\\bButton\\.kR3|\\.(?:kR3|\\*);[^]*))",
+        "to": "R3"
+      },
+      {
+        "from": "\\bkPS\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kPS|;[^]*\\bButton\\.kPS|\\.(?:kPS|\\*);[^]*))",
+        "to": "PS"
+      },
+      {
+        "from": "\\bkTouchpad\\b(?<=\\b(?:PS[45]Controller|DualShock4Controller|DualSenseController)\\.Button(?:\\.kTouchpad|;[^]*\\bButton\\.kTouchpad|\\.(?:kTouchpad|\\*);[^]*))",
+        "to": "TOUCHPAD"
+      },
+      {
+        "from": "\\bkOff\\b(?<=\\bDoubleSolenoid\\.Value(?:\\.kOff|;[^]*\\bValue\\.kOff|\\.(?:kOff|\\*);[^]*))",
+        "to": "OFF"
+      },
+      {
+        "from": "\\bkForward\\b(?<=\\bDoubleSolenoid\\.Value(?:\\.kForward|;[^]*\\bValue\\.kForward|\\.(?:kForward|\\*);[^]*))",
+        "to": "FORWARD"
+      },
+      {
+        "from": "\\bkReverse\\b(?<=\\bDoubleSolenoid\\.Value(?:\\.kReverse|;[^]*\\bValue\\.kReverse|\\.(?:kReverse|\\*);[^]*))",
+        "to": "REVERSE"
+      },
+      { "from": "\\bDriverStation\\.Alliance\\b", "to": "Alliance" },
+      { "from": "\\bDriverStation\\.MatchType\\b", "to": "MatchType" },
+      { "from": "\\bDriverStation(\\.|::|#)getAlliance\\b", "to": "MatchState$1getAlliance" },
+      { "from": "\\bDriverStation(\\.|::|#)getMatchType\\b", "to": "MatchState$1getMatchType" },
+      { "from": "\\bDriverStation(\\.|::|#)getMatchNumber\\b", "to": "MatchState$1getMatchNumber" },
+      { "from": "\\bDriverStation(\\.|::|#)getEventName\\b", "to": "MatchState$1getEventName" },
+      {
+        "from": "\\bDriverStation(\\.|::|#)getReplayNumber\\b",
+        "to": "MatchState$1getReplayNumber"
+      },
+      { "from": "\\bDriverStation(\\.|::|#)getLocation\\b", "to": "MatchState$1getLocation" },
+      { "from": "\\bDriverStation(\\.|::|#)getMatchTime\\b", "to": "MatchState$1getMatchTime" },
+      {
+        "from": "\\bDriverStation(\\.|::|#)getGameSpecificMessage\\b",
+        "to": "MatchState$1getGameData"
+      },
+      { "from": "\\bAlliance\\.Red\\b", "to": "Alliance.RED" },
+      { "from": "\\bAlliance\\.Blue\\b", "to": "Alliance.BLUE" },
+      {
+        "from": "\\bcase Red\\b(?<=\\bswitch\\b[^{}]*[aA]lliance[^{}]*\\{(?:(?!\\bswitch\\b)[^])*)",
+        "to": "case RED"
+      },
+      {
+        "from": "\\bcase Blue\\b(?<=\\bswitch\\b[^{}]*[aA]lliance[^{}]*\\{(?:(?!\\bswitch\\b)[^])*)",
+        "to": "case BLUE"
+      },
+      { "from": "\\bMatchType.None\\b", "to": "MatchType.NONE" },
+      { "from": "\\bMatchType.Practice\\b", "to": "MatchType.PRACTICE" },
+      { "from": "\\bMatchType.Qualification\\b", "to": "MatchType.QUALIFICATION" },
+      { "from": "\\bMatchType.Elimination\\b", "to": "MatchType.ELIMINATION" },
+      { "from": "\\bDriverStation(\\.|::|#)isEnabled\\b", "to": "RobotState$1isEnabled" },
+      { "from": "\\bDriverStation(\\.|::|#)isDisabled\\b", "to": "RobotState$1isDisabled" },
+      { "from": "\\bDriverStation(\\.|::|#)isAutonomous\\b", "to": "RobotState$1isAutonomous" },
+      { "from": "\\bDriverStation(\\.|::|#)isTeleop\\b", "to": "RobotState$1isTeleop" },
+      { "from": "\\bDriverStation(\\.|::|#)isTest\\b", "to": "RobotState$1isUtility" },
+      {
+        "from": "\\bDriverStation(\\.|::|#)isAutonomousEnabled\\b",
+        "to": "RobotState$1isAutonomousEnabled"
+      },
+      {
+        "from": "\\bDriverStation(\\.|::|#)isTeleopEnabled\\b",
+        "to": "RobotState$1isTeleopEnabled"
+      },
+      {
+        "from": "\\bDriverStation(\\.|::|#)isTestEnabled\\b",
+        "to": "RobotState$1isUtilityEnabled"
+      },
+      { "from": "\\bDriverStation(\\.|::|#)isFMSAttached\\b", "to": "RobotState$1isFMSAttached" },
+      { "from": "\\bDriverStation(\\.|::|#)isDSAttached\\b", "to": "RobotState$1isDSAttached" },
+      { "from": "\\btestInit\\(\\)", "to": "utilityStart()" },
+      { "from": "\\btestPeriodic\\(\\)", "to": "utilityPeriodic()" },
+      { "from": "\\btestExit\\(\\)", "to": "utilityEnd()" },
+      { "from": "\\bdisabledInit\\(\\)", "to": "disabledStart()" },
+      { "from": "\\bdisabledExit\\(\\)", "to": "disabledEnd()" },
+      { "from": "\\bautonomousInit\\(\\)", "to": "autonomousStart()" },
+      { "from": "\\bautonomousExit\\(\\)", "to": "autonomousEnd()" },
+      { "from": "\\bteleopInit\\(\\)", "to": "teleopStart()" },
+      { "from": "\\bteleopExit\\(\\)", "to": "teleopEnd()" },
+      { "from": "\\butilityInit\\(\\)", "to": "utilityStart()" },
+      { "from": "\\butilityExit\\(\\)", "to": "utilityEnd()" },
+      { "from": "\\bsimulationInit\\(\\)", "to": "simulationStart()" },
       { "from": "org.wpilib.hardware.motor.", "to": "org.wpilib.drivers.motor." },
       {
-        "from": "org.wpilib.drivers.motor.MotorController",
+        "from": "org.wpilib.drivers.motor.MotorController\\b",
         "to": "org.wpilib.hardware.motor.MotorController"
       },
       {
-        "from": "org.wpilib.drivers.motor.MotorSafety",
+        "from": "org.wpilib.drivers.motor.MotorSafety\\b",
         "to": "org.wpilib.hardware.motor.MotorSafety"
       },
       {
-        "from": "org.wpilib.drivers.motor.PWMMotorController",
+        "from": "org.wpilib.drivers.motor.PWMMotorController\\b",
         "to": "org.wpilib.hardware.motor.PWMMotorController"
       },
+      { "from": "\\b(Protobuf)?ChassisSpeeds(Struct|Proto)?\\b", "to": "$1ChassisVelocities$2" },
+      { "from": "\\btoChassisSpeeds\\b", "to": "toChassisVelocities" },
+      { "from": "\\bSwerveModuleState(Struct|Proto)?\\b", "to": "SwerveModuleVelocity$1" },
+      { "from": "\\btoSwerveModuleStates\\b", "to": "toSwerveModuleVelocities" },
+      { "from": "\\btoWheelSpeeds\\b", "to": "toWheelVelocities" },
+      { "from": "\\bdesaturateWheelSpeeds\\b", "to": "desaturateWheelVelocities" },
       {
-        "from": "org.wpilib.math.kinematics.ChassisSpeeds",
-        "to": "org.wpilib.math.kinematics.ChassisVelocities"
-      },
-      { "from": "ChassisSpeeds", "to": "ChassisVelocities" },
-      { "from": "DriverStation.reportError", "to": "DriverStationErrors.reportError" },
-      { "from": "DriverStation.reportWarning", "to": "DriverStationErrors.reportWarning" },
-      { "from": "\\.vxMetersPerSecond", "to": ".vx" },
-      { "from": "\\.vyMetersPerSecond", "to": ".vy" },
-      { "from": "\\.omegaRadiansPerSecond", "to": ".omega" },
-      { "from": "\\.speedMetersPerSecond", "to": ".velocity" },
-      { "from": "getVelocityRadPerSec\\(\\)", "to": "getVelocity()" },
-      {
-        "from": "getAngularVelocityRadPerSec\\(\\)",
-        "to": "getAngularVelocity()"
-      },
-      { "from": "getAngularPositionRotations\\(\\)", "to": "getAngularPosition()" },
-      { "from": "getNEO550\\(", "to": "getNeo550(" },
-      { "from": "getNEO\\(", "to": "getNeo(" },
-      { "from": "scrollAtRelativeSpeed\\(", "to": "scrollAtRelativeVelocity(" },
-      { "from": "scrollAtAbsoluteSpeed\\(", "to": "scrollAtAbsoluteVelocity(" },
-      { "from": "AlertType.kError", "to": "Level.HIGH" },
-      { "from": "AlertType.kWarning", "to": "Level.MEDIUM" },
-      { "from": "AlertType.kInfo", "to": "Level.LOW" },
-      { "from": "Color.kDenim", "to": "Color.DENIM" },
-      { "from": "Color.kFirstBlue", "to": "Color.FIRST_BLUE" },
-      { "from": "Color.kFirstRed", "to": "Color.FIRST_RED" },
-      { "from": "Color.kAliceBlue", "to": "Color.ALICE_BLUE" },
-      { "from": "Color.kAntiqueWhite", "to": "Color.ANTIQUE_WHITE" },
-      { "from": "Color.kAqua", "to": "Color.AQUA" },
-      { "from": "Color.kAquamarine", "to": "Color.AQUAMARINE" },
-      { "from": "Color.kAzure", "to": "Color.AZURE" },
-      { "from": "Color.kBeige", "to": "Color.BEIGE" },
-      { "from": "Color.kBisque", "to": "Color.BISQUE" },
-      { "from": "Color.kBlack", "to": "Color.BLACK" },
-      { "from": "Color.kBlanchedAlmond", "to": "Color.BLANCHED_ALMOND" },
-      { "from": "Color.kBlue", "to": "Color.BLUE" },
-      { "from": "Color.kBlueViolet", "to": "Color.BLUE_VIOLET" },
-      { "from": "Color.kBrown", "to": "Color.BROWN" },
-      { "from": "Color.kBurlywood", "to": "Color.BURLYWOOD" },
-      { "from": "Color.kCadetBlue", "to": "Color.CADET_BLUE" },
-      { "from": "Color.kChartreuse", "to": "Color.CHARTREUSE" },
-      { "from": "Color.kChocolate", "to": "Color.CHOCOLATE" },
-      { "from": "Color.kCoral", "to": "Color.CORAL" },
-      { "from": "Color.kCornflowerBlue", "to": "Color.CORNFLOWER_BLUE" },
-      { "from": "Color.kCornsilk", "to": "Color.CORNSILK" },
-      { "from": "Color.kCrimson", "to": "Color.CRIMSON" },
-      { "from": "Color.kCyan", "to": "Color.CYAN" },
-      { "from": "Color.kDarkBlue", "to": "Color.DARK_BLUE" },
-      { "from": "Color.kDarkCyan", "to": "Color.DARK_CYAN" },
-      { "from": "Color.kDarkGoldenrod", "to": "Color.DARK_GOLDENROD" },
-      { "from": "Color.kDarkGray", "to": "Color.DARK_GRAY" },
-      { "from": "Color.kDarkGreen", "to": "Color.DARK_GREEN" },
-      { "from": "Color.kDarkKhaki", "to": "Color.DARK_KHAKI" },
-      { "from": "Color.kDarkMagenta", "to": "Color.DARK_MAGENTA" },
-      { "from": "Color.kDarkOliveGreen", "to": "Color.DARK_OLIVE_GREEN" },
-      { "from": "Color.kDarkOrange", "to": "Color.DARK_ORANGE" },
-      { "from": "Color.kDarkOrchid", "to": "Color.DARK_ORCHID" },
-      { "from": "Color.kDarkRed", "to": "Color.DARK_RED" },
-      { "from": "Color.kDarkSalmon", "to": "Color.DARK_SALMON" },
-      { "from": "Color.kDarkSeaGreen", "to": "Color.DARK_SEA_GREEN" },
-      { "from": "Color.kDarkSlateBlue", "to": "Color.DARK_SLATE_BLUE" },
-      { "from": "Color.kDarkSlateGray", "to": "Color.DARK_SLATE_GRAY" },
-      { "from": "Color.kDarkTurquoise", "to": "Color.DARK_TURQUOISE" },
-      { "from": "Color.kDarkViolet", "to": "Color.DARK_VIOLET" },
-      { "from": "Color.kDeepPink", "to": "Color.DEEP_PINK" },
-      { "from": "Color.kDeepSkyBlue", "to": "Color.DEEP_SKY_BLUE" },
-      { "from": "Color.kDimGray", "to": "Color.DIM_GRAY" },
-      { "from": "Color.kDodgerBlue", "to": "Color.DODGER_BLUE" },
-      { "from": "Color.kFirebrick", "to": "Color.FIREBRICK" },
-      { "from": "Color.kFloralWhite", "to": "Color.FLORAL_WHITE" },
-      { "from": "Color.kForestGreen", "to": "Color.FOREST_GREEN" },
-      { "from": "Color.kFuchsia", "to": "Color.FUCHSIA" },
-      { "from": "Color.kGainsboro", "to": "Color.GAINSBORO" },
-      { "from": "Color.kGhostWhite", "to": "Color.GHOST_WHITE" },
-      { "from": "Color.kGold", "to": "Color.GOLD" },
-      { "from": "Color.kGoldenrod", "to": "Color.GOLDENROD" },
-      { "from": "Color.kGray", "to": "Color.GRAY" },
-      { "from": "Color.kGreen", "to": "Color.GREEN" },
-      { "from": "Color.kGreenYellow", "to": "Color.GREEN_YELLOW" },
-      { "from": "Color.kHoneydew", "to": "Color.HONEYDEW" },
-      { "from": "Color.kHotPink", "to": "Color.HOT_PINK" },
-      { "from": "Color.kIndianRed", "to": "Color.INDIAN_RED" },
-      { "from": "Color.kIndigo", "to": "Color.INDIGO" },
-      { "from": "Color.kIvory", "to": "Color.IVORY" },
-      { "from": "Color.kKhaki", "to": "Color.KHAKI" },
-      { "from": "Color.kLavender", "to": "Color.LAVENDER" },
-      { "from": "Color.kLavenderBlush", "to": "Color.LAVENDER_BLUSH" },
-      { "from": "Color.kLawnGreen", "to": "Color.LAWN_GREEN" },
-      { "from": "Color.kLemonChiffon", "to": "Color.LEMON_CHIFFON" },
-      { "from": "Color.kLightBlue", "to": "Color.LIGHT_BLUE" },
-      { "from": "Color.kLightCoral", "to": "Color.LIGHT_CORAL" },
-      { "from": "Color.kLightCyan", "to": "Color.LIGHT_CYAN" },
-      { "from": "Color.kLightGoldenrodYellow", "to": "Color.LIGHT_GOLDENROD_YELLOW" },
-      { "from": "Color.kLightGray", "to": "Color.LIGHT_GRAY" },
-      { "from": "Color.kLightGreen", "to": "Color.LIGHT_GREEN" },
-      { "from": "Color.kLightPink", "to": "Color.LIGHT_PINK" },
-      { "from": "Color.kLightSalmon", "to": "Color.LIGHT_SALMON" },
-      { "from": "Color.kLightSeaGreen", "to": "Color.LIGHT_SEA_GREEN" },
-      { "from": "Color.kLightSkyBlue", "to": "Color.LIGHT_SKY_BLUE" },
-      { "from": "Color.kLightSlateGray", "to": "Color.LIGHT_SLATE_GRAY" },
-      { "from": "Color.kLightSteelBlue", "to": "Color.LIGHT_STEEL_BLUE" },
-      { "from": "Color.kLightYellow", "to": "Color.LIGHT_YELLOW" },
-      { "from": "Color.kLime", "to": "Color.LIME" },
-      { "from": "Color.kLimeGreen", "to": "Color.LIME_GREEN" },
-      { "from": "Color.kLinen", "to": "Color.LINEN" },
-      { "from": "Color.kMagenta", "to": "Color.MAGENTA" },
-      { "from": "Color.kMaroon", "to": "Color.MAROON" },
-      { "from": "Color.kMediumAquamarine", "to": "Color.MEDIUM_AQUAMARINE" },
-      { "from": "Color.kMediumBlue", "to": "Color.MEDIUM_BLUE" },
-      { "from": "Color.kMediumOrchid", "to": "Color.MEDIUM_ORCHID" },
-      { "from": "Color.kMediumPurple", "to": "Color.MEDIUM_PURPLE" },
-      { "from": "Color.kMediumSeaGreen", "to": "Color.MEDIUM_SEA_GREEN" },
-      { "from": "Color.kMediumSlateBlue", "to": "Color.MEDIUM_SLATE_BLUE" },
-      { "from": "Color.kMediumSpringGreen", "to": "Color.MEDIUM_SPRING_GREEN" },
-      { "from": "Color.kMediumTurquoise", "to": "Color.MEDIUM_TURQUOISE" },
-      { "from": "Color.kMediumVioletRed", "to": "Color.MEDIUM_VIOLET_RED" },
-      { "from": "Color.kMidnightBlue", "to": "Color.MIDNIGHT_BLUE" },
-      { "from": "Color.kMintcream", "to": "Color.MINT_CREAM" },
-      { "from": "Color.kMistyRose", "to": "Color.MISTY_ROSE" },
-      { "from": "Color.kMoccasin", "to": "Color.MOCCASIN" },
-      { "from": "Color.kNavajoWhite", "to": "Color.NAVAJO_WHITE" },
-      { "from": "Color.kNavy", "to": "Color.NAVY" },
-      { "from": "Color.kOldLace", "to": "Color.OLD_LACE" },
-      { "from": "Color.kOlive", "to": "Color.OLIVE" },
-      { "from": "Color.kOliveDrab", "to": "Color.OLIVE_DRAB" },
-      { "from": "Color.kOrange", "to": "Color.ORANGE" },
-      { "from": "Color.kOrangeRed", "to": "Color.ORANGE_RED" },
-      { "from": "Color.kOrchid", "to": "Color.ORCHID" },
-      { "from": "Color.kPaleGoldenrod", "to": "Color.PALE_GOLDENROD" },
-      { "from": "Color.kPaleGreen", "to": "Color.PALE_GREEN" },
-      { "from": "Color.kPaleTurquoise", "to": "Color.PALE_TURQUOISE" },
-      { "from": "Color.kPaleVioletRed", "to": "Color.PALE_VIOLET_RED" },
-      { "from": "Color.kPapayaWhip", "to": "Color.PAPAYA_WHIP" },
-      { "from": "Color.kPeachPuff", "to": "Color.PEACH_PUFF" },
-      { "from": "Color.kPeru", "to": "Color.PERU" },
-      { "from": "Color.kPink", "to": "Color.PINK" },
-      { "from": "Color.kPlum", "to": "Color.PLUM" },
-      { "from": "Color.kPowderBlue", "to": "Color.POWDER_BLUE" },
-      { "from": "Color.kPurple", "to": "Color.PURPLE" },
-      { "from": "Color.kRed", "to": "Color.RED" },
-      { "from": "Color.kRosyBrown", "to": "Color.ROSY_BROWN" },
-      { "from": "Color.kRoyalBlue", "to": "Color.ROYAL_BLUE" },
-      { "from": "Color.kSaddleBrown", "to": "Color.SADDLE_BROWN" },
-      { "from": "Color.kSalmon", "to": "Color.SALMON" },
-      { "from": "Color.kSandyBrown", "to": "Color.SANDY_BROWN" },
-      { "from": "Color.kSeaGreen", "to": "Color.SEA_GREEN" },
-      { "from": "Color.kSeashell", "to": "Color.SEASHELL" },
-      { "from": "Color.kSienna", "to": "Color.SIENNA" },
-      { "from": "Color.kSilver", "to": "Color.SILVER" },
-      { "from": "Color.kSkyBlue", "to": "Color.SKY_BLUE" },
-      { "from": "Color.kSlateBlue", "to": "Color.SLATE_BLUE" },
-      { "from": "Color.kSlateGray", "to": "Color.SLATE_GRAY" },
-      { "from": "Color.kSnow", "to": "Color.SNOW" },
-      { "from": "Color.kSpringGreen", "to": "Color.SPRING_GREEN" },
-      { "from": "Color.kSteelBlue", "to": "Color.STEEL_BLUE" },
-      { "from": "Color.kTan", "to": "Color.TAN" },
-      { "from": "Color.kTeal", "to": "Color.TEAL" },
-      { "from": "Color.kThistle", "to": "Color.THISTLE" },
-      { "from": "Color.kTomato", "to": "Color.TOMATO" },
-      { "from": "Color.kTurquoise", "to": "Color.TURQUOISE" },
-      { "from": "Color.kViolet", "to": "Color.VIOLET" },
-      { "from": "Color.kWheat", "to": "Color.WHEAT" },
-      { "from": "Color.kWhite", "to": "Color.WHITE" },
-      { "from": "Color.kWhiteSmoke", "to": "Color.WHITE_SMOKE" },
-      { "from": "Color.kYellow", "to": "Color.YELLOW" },
-      { "from": "Color.kYellowGreen", "to": "Color.YELLOW_GREEN" },
-      { "from": "MathUtil.clamp\\(", "to": "Math.clamp(" },
-      { "from": "MathUtil.interpolate\\(", "to": "MathUtil.lerp(" },
-      { "from": "MathUtil.inverseInterpolate\\(", "to": "MathUtil.inverseLerp(" },
-      {
-        "from": "Timer.getFPGATimestamp\\(\\)",
-        "to": "Timer.getMonotonicTimestamp()"
+        "from": "\\bChassisVelocities\\.fromFieldRelativeSpeeds\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "new ChassisVelocities($1).toRobotRelative($2)"
       },
       {
-        "from": "RobotController.getMeasureInputVoltage\\(\\)",
-        "to": "RobotController.getMeasureBatteryVoltage()"
+        "from": "\\bChassisVelocities\\.fromFieldRelativeSpeeds\\(\\s*([\\w.]+(?:\\(\\))?),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "$1.toRobotRelative($2)"
       },
       {
-        "from": "RobotController.getInputVoltage\\(\\)",
-        "to": "RobotController.getBatteryVoltage()"
+        "from": "\\bChassisVelocities\\.fromFieldRelativeSpeeds\\(\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "($1).toRobotRelative($2)"
       },
-      { "from": "org.wpilib.driverstation.Alert", "to": "org.wpilib.util.Alert" },
-      { "from": "org.wpilib.driverstation.Alert.Level", "to": "org.wpilib.util.Alert.Level" },
-      { "from": "SmartDashboard.putNumber", "to": "Telemetry.log" },
-      { "from": "SmartDashboard.putString", "to": "Telemetry.log" },
-      { "from": "SmartDashboard.putBoolean", "to": "Telemetry.log" },
+      {
+        "from": "\\bChassisVelocities\\.fromRobotRelativeSpeeds\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "new ChassisVelocities($1).toFieldRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromRobotRelativeSpeeds\\(\\s*([\\w.]+(?:\\(\\))?),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "$1.toFieldRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.fromRobotRelativeSpeeds\\(\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "($1).toFieldRelative($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.discretize\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "new ChassisVelocities($1).discretize($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.discretize\\(\\s*([\\w.]+(?:\\(\\))?),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "$1.discretize($2)"
+      },
+      {
+        "from": "\\bChassisVelocities\\.discretize\\(\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),\\s*((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+?)\\s*\\)",
+        "to": "($1).discretize($2)"
+      },
+      { "from": "\\bDriverStation.reportError\\b", "to": "DriverStationErrors.reportError" },
+      { "from": "\\bDriverStation.reportWarning\\b", "to": "DriverStationErrors.reportWarning" },
+      { "from": "\\.vxMetersPerSecond\\b(?!\\s*\\()", "to": ".vx" },
+      { "from": "\\.vyMetersPerSecond\\b(?!\\s*\\()", "to": ".vy" },
+      { "from": "\\.omegaRadiansPerSecond\\b(?!\\s*\\()", "to": ".omega" },
+      { "from": "\\.speedMetersPerSecond\\b(?!\\s*\\()", "to": ".velocity" },
+      {
+        "from": "\\.distanceMeters\\b(?!\\s*\\()(?<=\\bSwerveModulePosition\\b[^]*)",
+        "to": ".distance"
+      },
+      {
+        "from": "\\.(front|rear)(Left|Right)Meters(?:PerSecond)?\\b(?!\\s*\\()(?<=\\bMecanumDriveWheel(?:Velocities|Positions)\\b[^]*)",
+        "to": ".$1$2"
+      },
+      {
+        "from": "\\.(left|right)Meters(?:PerSecond)?\\b(?!\\s*\\()(?<=\\bDifferentialDriveWheel(?:Velocities|Positions)\\b[^]*)",
+        "to": ".$1"
+      },
+      { "from": "(\\.|::)getPoseMeters\\b", "to": "$1getPose" },
+      { "from": "\\.nominalVoltageVolts\\b(?!\\s*\\()", "to": ".nominalVoltage" },
+      { "from": "\\.stallTorqueNewtonMeters\\b(?!\\s*\\()", "to": ".stallTorque" },
+      { "from": "\\.stallCurrentAmps\\b(?!\\s*\\()", "to": ".stallCurrent" },
+      { "from": "\\.freeCurrentAmps\\b(?!\\s*\\()", "to": ".freeCurrent" },
+      { "from": "\\.freeSpeedRadPerSec\\b(?!\\s*\\()", "to": ".freeSpeed" },
+      { "from": "\\.rOhms\\b(?!\\s*\\()", "to": ".R" },
+      { "from": "\\.KvRadPerSecPerVolt\\b(?!\\s*\\()", "to": ".Kv" },
+      { "from": "\\.KtNMPerAmp\\b(?!\\s*\\()", "to": ".Kt" },
+      {
+        "from": "\\b(\\w+)\\.getVelocityRadPerSec\\(\\)(?<=\\b(?:SingleJointedArmSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getVelocity()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularVelocityRadPerSec\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngularVelocity()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularPositionRotations\\(\\)(?<=\\b(?:DCMotorSim)\\s+\\1\\b[^]*)",
+        "to": "($1.getAngularPosition() / (2 * Math.PI))"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularVelocityRPM\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "($1.getAngularVelocity() * 60 / (2 * Math.PI))"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularPositionRad\\(\\)(?<=\\b(?:DCMotorSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngularPosition()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngularAccelerationRadPerSecSq\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngularAcceleration()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getTorqueNewtonMeters\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getTorque()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getJKgMetersSquared\\(\\)(?<=\\b(?:DCMotorSim|FlywheelSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getJ()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getAngleRads\\(\\)(?<=\\b(?:SingleJointedArmSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getAngle()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getPositionMeters\\(\\)(?<=\\b(?:ElevatorSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getPosition()"
+      },
+      {
+        "from": "\\b(\\w+)\\.getVelocityMetersPerSecond\\(\\)(?<=\\b(?:ElevatorSim)\\s+\\1\\b[^]*)",
+        "to": "$1.getVelocity()"
+      },
+      {
+        "from": "\\b(\\w+)\\.get(Left|Right)PositionMeters\\(\\)(?<=\\b(?:DifferentialDrivetrainSim)\\s+\\1\\b[^]*)",
+        "to": "$1.get$2Position()"
+      },
+      {
+        "from": "\\b(\\w+)\\.get(Left|Right)VelocityMetersPerSecond\\(\\)(?<=\\b(?:DifferentialDrivetrainSim)\\s+\\1\\b[^]*)",
+        "to": "$1.get$2Velocity()"
+      },
+      { "from": "(?<!(?<!\\bDCMotor)\\.)\\bgetNEO550\\(", "to": "getNeo550(" },
+      { "from": "(?<!(?<!\\bDCMotor)\\.)\\bgetNEO\\(", "to": "getNeo(" },
+      { "from": "\\bscrollAtRelativeSpeed\\(", "to": "scrollAtRelativeVelocity(" },
+      { "from": "\\bscrollAtAbsoluteSpeed\\(", "to": "scrollAtAbsoluteVelocity(" },
+      { "from": "\\bAlertType.kError\\b", "to": "Level.HIGH" },
+      { "from": "\\bAlertType.kWarning\\b", "to": "Level.MEDIUM" },
+      { "from": "\\bAlertType.kInfo\\b", "to": "Level.LOW" },
+      { "from": "\\bColor\\.kDenim\\b", "to": "Color.DENIM" },
+      { "from": "\\bColor\\.kFirstBlue\\b", "to": "Color.FIRST_BLUE" },
+      { "from": "\\bColor\\.kFirstRed\\b", "to": "Color.FIRST_RED" },
+      { "from": "\\bColor\\.kAliceBlue\\b", "to": "Color.ALICE_BLUE" },
+      { "from": "\\bColor\\.kAntiqueWhite\\b", "to": "Color.ANTIQUE_WHITE" },
+      { "from": "\\bColor\\.kAqua\\b", "to": "Color.AQUA" },
+      { "from": "\\bColor\\.kAquamarine\\b", "to": "Color.AQUAMARINE" },
+      { "from": "\\bColor\\.kAzure\\b", "to": "Color.AZURE" },
+      { "from": "\\bColor\\.kBeige\\b", "to": "Color.BEIGE" },
+      { "from": "\\bColor\\.kBisque\\b", "to": "Color.BISQUE" },
+      { "from": "\\bColor\\.kBlack\\b", "to": "Color.BLACK" },
+      { "from": "\\bColor\\.kBlanchedAlmond\\b", "to": "Color.BLANCHED_ALMOND" },
+      { "from": "\\bColor\\.kBlue\\b", "to": "Color.BLUE" },
+      { "from": "\\bColor\\.kBlueViolet\\b", "to": "Color.BLUE_VIOLET" },
+      { "from": "\\bColor\\.kBrown\\b", "to": "Color.BROWN" },
+      { "from": "\\bColor\\.kBurlywood\\b", "to": "Color.BURLYWOOD" },
+      { "from": "\\bColor\\.kCadetBlue\\b", "to": "Color.CADET_BLUE" },
+      { "from": "\\bColor\\.kChartreuse\\b", "to": "Color.CHARTREUSE" },
+      { "from": "\\bColor\\.kChocolate\\b", "to": "Color.CHOCOLATE" },
+      { "from": "\\bColor\\.kCoral\\b", "to": "Color.CORAL" },
+      { "from": "\\bColor\\.kCornflowerBlue\\b", "to": "Color.CORNFLOWER_BLUE" },
+      { "from": "\\bColor\\.kCornsilk\\b", "to": "Color.CORNSILK" },
+      { "from": "\\bColor\\.kCrimson\\b", "to": "Color.CRIMSON" },
+      { "from": "\\bColor\\.kCyan\\b", "to": "Color.CYAN" },
+      { "from": "\\bColor\\.kDarkBlue\\b", "to": "Color.DARK_BLUE" },
+      { "from": "\\bColor\\.kDarkCyan\\b", "to": "Color.DARK_CYAN" },
+      { "from": "\\bColor\\.kDarkGoldenrod\\b", "to": "Color.DARK_GOLDENROD" },
+      { "from": "\\bColor\\.kDarkGray\\b", "to": "Color.DARK_GRAY" },
+      { "from": "\\bColor\\.kDarkGreen\\b", "to": "Color.DARK_GREEN" },
+      { "from": "\\bColor\\.kDarkKhaki\\b", "to": "Color.DARK_KHAKI" },
+      { "from": "\\bColor\\.kDarkMagenta\\b", "to": "Color.DARK_MAGENTA" },
+      { "from": "\\bColor\\.kDarkOliveGreen\\b", "to": "Color.DARK_OLIVE_GREEN" },
+      { "from": "\\bColor\\.kDarkOrange\\b", "to": "Color.DARK_ORANGE" },
+      { "from": "\\bColor\\.kDarkOrchid\\b", "to": "Color.DARK_ORCHID" },
+      { "from": "\\bColor\\.kDarkRed\\b", "to": "Color.DARK_RED" },
+      { "from": "\\bColor\\.kDarkSalmon\\b", "to": "Color.DARK_SALMON" },
+      { "from": "\\bColor\\.kDarkSeaGreen\\b", "to": "Color.DARK_SEA_GREEN" },
+      { "from": "\\bColor\\.kDarkSlateBlue\\b", "to": "Color.DARK_SLATE_BLUE" },
+      { "from": "\\bColor\\.kDarkSlateGray\\b", "to": "Color.DARK_SLATE_GRAY" },
+      { "from": "\\bColor\\.kDarkTurquoise\\b", "to": "Color.DARK_TURQUOISE" },
+      { "from": "\\bColor\\.kDarkViolet\\b", "to": "Color.DARK_VIOLET" },
+      { "from": "\\bColor\\.kDeepPink\\b", "to": "Color.DEEP_PINK" },
+      { "from": "\\bColor\\.kDeepSkyBlue\\b", "to": "Color.DEEP_SKY_BLUE" },
+      { "from": "\\bColor\\.kDimGray\\b", "to": "Color.DIM_GRAY" },
+      { "from": "\\bColor\\.kDodgerBlue\\b", "to": "Color.DODGER_BLUE" },
+      { "from": "\\bColor\\.kFirebrick\\b", "to": "Color.FIREBRICK" },
+      { "from": "\\bColor\\.kFloralWhite\\b", "to": "Color.FLORAL_WHITE" },
+      { "from": "\\bColor\\.kForestGreen\\b", "to": "Color.FOREST_GREEN" },
+      { "from": "\\bColor\\.kFuchsia\\b", "to": "Color.FUCHSIA" },
+      { "from": "\\bColor\\.kGainsboro\\b", "to": "Color.GAINSBORO" },
+      { "from": "\\bColor\\.kGhostWhite\\b", "to": "Color.GHOST_WHITE" },
+      { "from": "\\bColor\\.kGold\\b", "to": "Color.GOLD" },
+      { "from": "\\bColor\\.kGoldenrod\\b", "to": "Color.GOLDENROD" },
+      { "from": "\\bColor\\.kGray\\b", "to": "Color.GRAY" },
+      { "from": "\\bColor\\.kGreen\\b", "to": "Color.GREEN" },
+      { "from": "\\bColor\\.kGreenYellow\\b", "to": "Color.GREEN_YELLOW" },
+      { "from": "\\bColor\\.kHoneydew\\b", "to": "Color.HONEYDEW" },
+      { "from": "\\bColor\\.kHotPink\\b", "to": "Color.HOT_PINK" },
+      { "from": "\\bColor\\.kIndianRed\\b", "to": "Color.INDIAN_RED" },
+      { "from": "\\bColor\\.kIndigo\\b", "to": "Color.INDIGO" },
+      { "from": "\\bColor\\.kIvory\\b", "to": "Color.IVORY" },
+      { "from": "\\bColor\\.kKhaki\\b", "to": "Color.KHAKI" },
+      { "from": "\\bColor\\.kLavender\\b", "to": "Color.LAVENDER" },
+      { "from": "\\bColor\\.kLavenderBlush\\b", "to": "Color.LAVENDER_BLUSH" },
+      { "from": "\\bColor\\.kLawnGreen\\b", "to": "Color.LAWN_GREEN" },
+      { "from": "\\bColor\\.kLemonChiffon\\b", "to": "Color.LEMON_CHIFFON" },
+      { "from": "\\bColor\\.kLightBlue\\b", "to": "Color.LIGHT_BLUE" },
+      { "from": "\\bColor\\.kLightCoral\\b", "to": "Color.LIGHT_CORAL" },
+      { "from": "\\bColor\\.kLightCyan\\b", "to": "Color.LIGHT_CYAN" },
+      { "from": "\\bColor\\.kLightGoldenrodYellow\\b", "to": "Color.LIGHT_GOLDENROD_YELLOW" },
+      { "from": "\\bColor\\.kLightGray\\b", "to": "Color.LIGHT_GRAY" },
+      { "from": "\\bColor\\.kLightGreen\\b", "to": "Color.LIGHT_GREEN" },
+      { "from": "\\bColor\\.kLightPink\\b", "to": "Color.LIGHT_PINK" },
+      { "from": "\\bColor\\.kLightSalmon\\b", "to": "Color.LIGHT_SALMON" },
+      { "from": "\\bColor\\.kLightSeaGreen\\b", "to": "Color.LIGHT_SEA_GREEN" },
+      { "from": "\\bColor\\.kLightSkyBlue\\b", "to": "Color.LIGHT_SKY_BLUE" },
+      { "from": "\\bColor\\.kLightSlateGray\\b", "to": "Color.LIGHT_SLATE_GRAY" },
+      { "from": "\\bColor\\.kLightSteelBlue\\b", "to": "Color.LIGHT_STEEL_BLUE" },
+      { "from": "\\bColor\\.kLightYellow\\b", "to": "Color.LIGHT_YELLOW" },
+      { "from": "\\bColor\\.kLime\\b", "to": "Color.LIME" },
+      { "from": "\\bColor\\.kLimeGreen\\b", "to": "Color.LIME_GREEN" },
+      { "from": "\\bColor\\.kLinen\\b", "to": "Color.LINEN" },
+      { "from": "\\bColor\\.kMagenta\\b", "to": "Color.MAGENTA" },
+      { "from": "\\bColor\\.kMaroon\\b", "to": "Color.MAROON" },
+      { "from": "\\bColor\\.kMediumAquamarine\\b", "to": "Color.MEDIUM_AQUAMARINE" },
+      { "from": "\\bColor\\.kMediumBlue\\b", "to": "Color.MEDIUM_BLUE" },
+      { "from": "\\bColor\\.kMediumOrchid\\b", "to": "Color.MEDIUM_ORCHID" },
+      { "from": "\\bColor\\.kMediumPurple\\b", "to": "Color.MEDIUM_PURPLE" },
+      { "from": "\\bColor\\.kMediumSeaGreen\\b", "to": "Color.MEDIUM_SEA_GREEN" },
+      { "from": "\\bColor\\.kMediumSlateBlue\\b", "to": "Color.MEDIUM_SLATE_BLUE" },
+      { "from": "\\bColor\\.kMediumSpringGreen\\b", "to": "Color.MEDIUM_SPRING_GREEN" },
+      { "from": "\\bColor\\.kMediumTurquoise\\b", "to": "Color.MEDIUM_TURQUOISE" },
+      { "from": "\\bColor\\.kMediumVioletRed\\b", "to": "Color.MEDIUM_VIOLET_RED" },
+      { "from": "\\bColor\\.kMidnightBlue\\b", "to": "Color.MIDNIGHT_BLUE" },
+      { "from": "\\bColor\\.kMintcream\\b", "to": "Color.MINTCREAM" },
+      { "from": "\\bColor\\.kMistyRose\\b", "to": "Color.MISTY_ROSE" },
+      { "from": "\\bColor\\.kMoccasin\\b", "to": "Color.MOCCASIN" },
+      { "from": "\\bColor\\.kNavajoWhite\\b", "to": "Color.NAVAJO_WHITE" },
+      { "from": "\\bColor\\.kNavy\\b", "to": "Color.NAVY" },
+      { "from": "\\bColor\\.kOldLace\\b", "to": "Color.OLD_LACE" },
+      { "from": "\\bColor\\.kOlive\\b", "to": "Color.OLIVE" },
+      { "from": "\\bColor\\.kOliveDrab\\b", "to": "Color.OLIVE_DRAB" },
+      { "from": "\\bColor\\.kOrange\\b", "to": "Color.ORANGE" },
+      { "from": "\\bColor\\.kOrangeRed\\b", "to": "Color.ORANGE_RED" },
+      { "from": "\\bColor\\.kOrchid\\b", "to": "Color.ORCHID" },
+      { "from": "\\bColor\\.kPaleGoldenrod\\b", "to": "Color.PALE_GOLDENROD" },
+      { "from": "\\bColor\\.kPaleGreen\\b", "to": "Color.PALE_GREEN" },
+      { "from": "\\bColor\\.kPaleTurquoise\\b", "to": "Color.PALE_TURQUOISE" },
+      { "from": "\\bColor\\.kPaleVioletRed\\b", "to": "Color.PALE_VIOLET_RED" },
+      { "from": "\\bColor\\.kPapayaWhip\\b", "to": "Color.PAPAYA_WHIP" },
+      { "from": "\\bColor\\.kPeachPuff\\b", "to": "Color.PEACH_PUFF" },
+      { "from": "\\bColor\\.kPeru\\b", "to": "Color.PERU" },
+      { "from": "\\bColor\\.kPink\\b", "to": "Color.PINK" },
+      { "from": "\\bColor\\.kPlum\\b", "to": "Color.PLUM" },
+      { "from": "\\bColor\\.kPowderBlue\\b", "to": "Color.POWDER_BLUE" },
+      { "from": "\\bColor\\.kPurple\\b", "to": "Color.PURPLE" },
+      { "from": "\\bColor\\.kRed\\b", "to": "Color.RED" },
+      { "from": "\\bColor\\.kRosyBrown\\b", "to": "Color.ROSY_BROWN" },
+      { "from": "\\bColor\\.kRoyalBlue\\b", "to": "Color.ROYAL_BLUE" },
+      { "from": "\\bColor\\.kSaddleBrown\\b", "to": "Color.SADDLE_BROWN" },
+      { "from": "\\bColor\\.kSalmon\\b", "to": "Color.SALMON" },
+      { "from": "\\bColor\\.kSandyBrown\\b", "to": "Color.SANDY_BROWN" },
+      { "from": "\\bColor\\.kSeaGreen\\b", "to": "Color.SEA_GREEN" },
+      { "from": "\\bColor\\.kSeashell\\b", "to": "Color.SEASHELL" },
+      { "from": "\\bColor\\.kSienna\\b", "to": "Color.SIENNA" },
+      { "from": "\\bColor\\.kSilver\\b", "to": "Color.SILVER" },
+      { "from": "\\bColor\\.kSkyBlue\\b", "to": "Color.SKY_BLUE" },
+      { "from": "\\bColor\\.kSlateBlue\\b", "to": "Color.SLATE_BLUE" },
+      { "from": "\\bColor\\.kSlateGray\\b", "to": "Color.SLATE_GRAY" },
+      { "from": "\\bColor\\.kSnow\\b", "to": "Color.SNOW" },
+      { "from": "\\bColor\\.kSpringGreen\\b", "to": "Color.SPRING_GREEN" },
+      { "from": "\\bColor\\.kSteelBlue\\b", "to": "Color.STEEL_BLUE" },
+      { "from": "\\bColor\\.kTan\\b", "to": "Color.TAN" },
+      { "from": "\\bColor\\.kTeal\\b", "to": "Color.TEAL" },
+      { "from": "\\bColor\\.kThistle\\b", "to": "Color.THISTLE" },
+      { "from": "\\bColor\\.kTomato\\b", "to": "Color.TOMATO" },
+      { "from": "\\bColor\\.kTurquoise\\b", "to": "Color.TURQUOISE" },
+      { "from": "\\bColor\\.kViolet\\b", "to": "Color.VIOLET" },
+      { "from": "\\bColor\\.kWheat\\b", "to": "Color.WHEAT" },
+      { "from": "\\bColor\\.kWhite\\b", "to": "Color.WHITE" },
+      { "from": "\\bColor\\.kWhiteSmoke\\b", "to": "Color.WHITE_SMOKE" },
+      { "from": "\\bColor\\.kYellow\\b", "to": "Color.YELLOW" },
+      { "from": "\\bColor\\.kYellowGreen\\b", "to": "Color.YELLOW_GREEN" },
+      { "from": "\\bMathUtil.clamp\\(", "to": "Math.clamp(" },
+      { "from": "\\bMathUtil.interpolate\\(", "to": "MathUtil.lerp(" },
+      { "from": "\\bMathUtil.inverseInterpolate\\(", "to": "MathUtil.inverseLerp(" },
+      { "from": "\\bTimer(\\.|::)getFPGATimestamp\\b", "to": "Timer$1getMonotonicTimestamp" },
+      {
+        "from": "\\bRobotController(\\.|::)getMeasureInputVoltage\\b",
+        "to": "RobotController$1getMeasureBatteryVoltage"
+      },
+      {
+        "from": "\\bRobotController(\\.|::)getInputVoltage\\b",
+        "to": "RobotController$1getBatteryVoltage"
+      },
+      { "from": "org.wpilib.driverstation.Alert\\b", "to": "org.wpilib.util.Alert" },
+      { "from": "org.wpilib.driverstation.Alert.Level\\b", "to": "org.wpilib.util.Alert.Level" },
+      { "from": "\\bSmartDashboard\\.putNumber(?:Array)?\\b", "to": "Telemetry.log" },
+      { "from": "\\bSmartDashboard\\.putString(?:Array)?\\b", "to": "Telemetry.log" },
+      { "from": "\\bSmartDashboard\\.putBoolean(?:Array)?\\b", "to": "Telemetry.log" },
+      { "from": "\\bSendableChooser\\b", "to": "Selectable" },
+      {
+        "from": "\\b(\\w+)\\.setDefaultOption\\((?<=\\bSelectable<[^;=()]*>\\s+\\1\\b[^]*)",
+        "to": "$1.addDefault("
+      },
+      {
+        "from": "\\b(\\w+)\\.addOption\\((?<=\\bSelectable<[^;=()]*>\\s+\\1\\b[^]*)",
+        "to": "$1.add("
+      },
+      {
+        "from": "\\bSmartDashboard\\.putData\\(((?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+),(\\s*(?:this\\.)?)(\\w+)\\s*\\)(?<=\\bSelectable<[^;=()]*>\\s+\\3\\b[^]*)",
+        "to": "Tunables.publish($1,$2$3)"
+      },
       {
         "from": "edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;",
-        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;"
+        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;\nimport org.wpilib.tunable.Tunables;"
       },
       {
         "from": "org.wpilib.smartdashboard.SmartDashboard;",
-        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;"
+        "to": "org.wpilib.telemetry.Telemetry;\nimport org.wpilib.tunable.Tunable;\nimport org.wpilib.tunable.Selectable;\nimport org.wpilib.tunable.Tunables;"
       },
-      { "from": "org.wpilib.math.util.Units", "to": "org.wpilib.math.util.UnitConversions" },
-      { "from": "Units\\.metersToFeet\\(", "to": "UnitConversions.metersToFeet(" },
-      { "from": "Units\\.feetToMeters\\(", "to": "UnitConversions.feetToMeters(" },
-      { "from": "Units\\.metersToInches\\(", "to": "UnitConversions.metersToInches(" },
-      { "from": "Units\\.inchesToMeters\\(", "to": "UnitConversions.inchesToMeters(" },
-      { "from": "Units\\.degreesToRadians\\(", "to": "UnitConversions.degreesToRadians(" },
-      { "from": "Units\\.radiansToDegrees\\(", "to": "UnitConversions.radiansToDegrees(" },
-      { "from": "Units\\.radiansToRotations\\(", "to": "UnitConversions.radiansToRotations(" },
-      { "from": "Units\\.degreesToRotations\\(", "to": "UnitConversions.degreesToRotations(" },
-      { "from": "Units\\.rotationsToDegrees\\(", "to": "UnitConversions.rotationsToDegrees(" },
-      { "from": "Units\\.rotationsToRadians\\(", "to": "UnitConversions.rotationsToRadians(" },
+      { "from": "org.wpilib.math.util.Units\\b", "to": "org.wpilib.math.util.UnitConversions" },
+      { "from": "\\bUnits\\.metersToFeet\\(", "to": "UnitConversions.metersToFeet(" },
+      { "from": "\\bUnits\\.feetToMeters\\(", "to": "UnitConversions.feetToMeters(" },
+      { "from": "\\bUnits\\.metersToInches\\(", "to": "UnitConversions.metersToInches(" },
+      { "from": "\\bUnits\\.inchesToMeters\\(", "to": "UnitConversions.inchesToMeters(" },
+      { "from": "\\bUnits\\.degreesToRadians\\(", "to": "UnitConversions.degreesToRadians(" },
+      { "from": "\\bUnits\\.radiansToDegrees\\(", "to": "UnitConversions.radiansToDegrees(" },
+      { "from": "\\bUnits\\.radiansToRotations\\(", "to": "UnitConversions.radiansToRotations(" },
+      { "from": "\\bUnits\\.degreesToRotations\\(", "to": "UnitConversions.degreesToRotations(" },
+      { "from": "\\bUnits\\.rotationsToDegrees\\(", "to": "UnitConversions.rotationsToDegrees(" },
+      { "from": "\\bUnits\\.rotationsToRadians\\(", "to": "UnitConversions.rotationsToRadians(" },
       {
-        "from": "Units\\.rotationsPerMinuteToRadiansPerSecond\\(",
+        "from": "\\bUnits\\.rotationsPerMinuteToRadiansPerSecond\\(",
         "to": "UnitConversions.rotationsPerMinuteToRadiansPerSecond("
       },
       {
-        "from": "Units\\.radiansPerSecondToRotationsPerMinute\\(",
+        "from": "\\bUnits\\.radiansPerSecondToRotationsPerMinute\\(",
         "to": "UnitConversions.radiansPerSecondToRotationsPerMinute("
       },
       {
-        "from": "Units\\.milesPerHourToMetersPerSecond\\(",
+        "from": "\\bUnits\\.milesPerHourToMetersPerSecond\\(",
         "to": "UnitConversions.milesPerHourToMetersPerSecond("
       },
       {
-        "from": "Units\\.metersPerSecondToMilesPerHour\\(",
+        "from": "\\bUnits\\.metersPerSecondToMilesPerHour\\(",
         "to": "UnitConversions.metersPerSecondToMilesPerHour("
       },
       {
-        "from": "Units\\.millisecondsToSeconds\\(",
+        "from": "\\bUnits\\.millisecondsToSeconds\\(",
         "to": "UnitConversions.millisecondsToSeconds("
       },
       {
-        "from": "Units\\.secondsToMilliseconds\\(",
+        "from": "\\bUnits\\.secondsToMilliseconds\\(",
         "to": "UnitConversions.secondsToMilliseconds("
       },
-      { "from": "Units\\.kilogramsToLbs\\(", "to": "UnitConversions.kilogramsToLbs(" },
-      { "from": "Units\\.lbsToKilograms\\(", "to": "UnitConversions.lbsToKilograms(" },
-      { "from": "SysIdRoutine.Direction.kForward", "to": "SysIdRoutine.Direction.FORWARD" },
-      { "from": "SysIdRoutine.Direction.kReverse", "to": "SysIdRoutine.Direction.REVERSE" },
+      { "from": "\\bUnits\\.kilogramsToLbs\\(", "to": "UnitConversions.kilogramsToLbs(" },
+      { "from": "\\bUnits\\.lbsToKilograms\\(", "to": "UnitConversions.lbsToKilograms(" },
       {
-        "from": "edu.wpi.first.wpilibj2.command.button.CommandPS4Controller",
+        "from": "\\bkForward\\b(?<=\\bSysIdRoutine\\.Direction(?:\\.kForward|;[^]*\\bDirection\\.kForward|\\.(?:kForward|\\*);[^]*))",
+        "to": "FORWARD"
+      },
+      {
+        "from": "\\bkReverse\\b(?<=\\bSysIdRoutine\\.Direction(?:\\.kReverse|;[^]*\\bDirection\\.kReverse|\\.(?:kReverse|\\*);[^]*))",
+        "to": "REVERSE"
+      },
+      {
+        "from": "edu.wpi.first.wpilibj2.command.button.CommandPS4Controller\\b",
         "to": "org.wpilib.command2.button.CommandDualShock4Controller"
       },
       {
-        "from": "edu.wpi.first.wpilibj2.command.button.CommandPS5Controller",
+        "from": "edu.wpi.first.wpilibj2.command.button.CommandPS5Controller\\b",
         "to": "org.wpilib.command2.button.CommandDualSenseController"
       },
-      { "from": "CommandPS4Controller", "to": "CommandDualShock4Controller" },
-      { "from": "CommandPS5Controller", "to": "CommandDualSenseController" },
-      { "from": "EncodingType.k4X", "to": "EncodingType.X4" },
-      { "from": "EncodingType.k2X", "to": "EncodingType.X2" },
-      { "from": "EncodingType.k1X", "to": "EncodingType.X1" },
+      { "from": "\\bCommandPS4Controller\\b", "to": "CommandDualShock4Controller" },
+      { "from": "\\bCommandPS5Controller\\b", "to": "CommandDualSenseController" },
+      { "from": "\\bPS4Controller(Sim)?\\b", "to": "DualShock4Controller$1" },
+      { "from": "\\bPS5Controller(Sim)?\\b", "to": "DualSenseController$1" },
+      { "from": "\\bget(Left|Right)TriggerAxis\\b", "to": "get$1Trigger" },
       {
-        "from": "LinearSystemId.createSingleJointedArmSystem",
+        "from": "\\b(\\w+)(\\s*\\.\\s*)set(Left|Right)TriggerAxis\\b(?:(?<=(?:\\bXboxControllerSim\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+XboxControllerSim\\b)[^]*)|(?=[^]*(?:\\bXboxControllerSim\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+XboxControllerSim\\b)))",
+        "to": "$1$2set$3Trigger"
+      },
+      { "from": "\\b(get|set)([LR]2)Axis\\b", "to": "$1$2" },
+      {
+        "from": "\\b(\\w+)((?:\\s*\\.\\s*getHID\\(\\))?\\s*(?:\\.|::)\\s*)(get|set)BackButton(Pressed|Released)?\\b(?:(?<=(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)[^]*)|(?=[^]*(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)))",
+        "to": "$1$2$3ViewButton$4"
+      },
+      {
+        "from": "\\b(\\w+)((?:\\s*\\.\\s*getHID\\(\\))?\\s*(?:\\.|::)\\s*)(get|set)StartButton(Pressed|Released)?\\b(?:(?<=(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)[^]*)|(?=[^]*(?:\\b(?:Command)?XboxController(?:Sim)?\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+(?:Command)?XboxController(?:Sim)?\\b)))",
+        "to": "$1$2$3MenuButton$4"
+      },
+      { "from": "\\bget(Left|Right)Bumper(Pressed|Released)?\\b", "to": "get$1BumperButton$2" },
+      {
+        "from": "\\b(\\w+)(\\s*\\.\\s*)back\\(\\)(?:(?<=(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)[^]*)|(?=[^]*(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)))",
+        "to": "$1$2view()"
+      },
+      {
+        "from": "\\b(\\w+)(\\s*\\.\\s*)start\\(\\)(?:(?<=(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)[^]*)|(?=[^]*(?:\\bCommandXboxController\\s+\\1\\b|\\b\\1\\s*=\\s*new\\s+CommandXboxController\\b)))",
+        "to": "$1$2menu()"
+      },
+      {
+        "from": "\\b(\\w+)\\.pov(Up|Down|Left|Right)\\(\\)(?<=\\b(?:Command(?:Xbox|DualShock4|DualSense)Controller)\\s+\\1\\b[^]*)",
+        "to": "$1.dpad$2()"
+      },
+      { "from": "\\bEncodingType.k4X\\b", "to": "EncodingType.X4" },
+      { "from": "\\bEncodingType.k2X\\b", "to": "EncodingType.X2" },
+      { "from": "\\bEncodingType.k1X\\b", "to": "EncodingType.X1" },
+      {
+        "from": "\\bLinearSystemId.createSingleJointedArmSystem\\b",
         "to": "Models.singleJointedArmFromPhysicalConstants"
       },
       {
-        "from": "LinearSystemId.createFlywheelSystem",
+        "from": "\\bLinearSystemId.createFlywheelSystem\\b",
         "to": "Models.flywheelFromPhysicalConstants"
       },
       {
-        "from": "LinearSystemId.createElevatorSystem",
+        "from": "\\bLinearSystemId.createElevatorSystem\\b",
         "to": "Models.elevatorFromPhysicalConstants"
       },
       {
-        "from": "LinearSystemId.identifyVelocitySystem",
+        "from": "\\bLinearSystemId.identifyVelocitySystem\\b",
         "to": "Models.angularVelocityFromSysId"
       },
       {
-        "from": "LinearSystemId.createDrivetrainVelocitySystem",
+        "from": "\\bLinearSystemId\\.identifyPositionSystem\\b",
+        "to": "Models.angularPositionFromSysId"
+      },
+      {
+        "from": "\\bLinearSystemId.createDrivetrainVelocitySystem\\b",
         "to": "Models.differentialDriveFromPhysicalConstants"
       },
       {
-        "from": "LinearSystemId.identifyDrivetrainSystem",
+        "from": "\\bLinearSystemId.identifyDrivetrainSystem\\b",
         "to": "Models.differentialDriveFromSysId"
       },
       {
-        "from": "LinearSystemId\\.createDCMotorSystem\\(\\s*([^,]+),",
-        "to": "Models.angularPositionFromPhysicalConstants($1,"
+        "from": "\\bLinearSystemId\\.createDCMotorSystem\\((?=(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+,(?:[^(),]|\\((?:[^()]|\\((?:[^()]|\\([^()]*\\))*\\))*\\))+\\))",
+        "to": "Models.angularPositionFromSysId("
       },
       {
-        "from": "Models.singleJointedArmFromPhysicalConstants",
+        "from": "\\bLinearSystemId\\.createDCMotorSystem\\(",
+        "to": "Models.angularPositionFromPhysicalConstants("
+      },
+      {
+        "from": "\\bModels.singleJointedArmFromPhysicalConstants\\b",
         "to": "Models.angularPositionFromPhysicalConstants"
       },
       {
-        "from": "Models.flywheelFromPhysicalConstants",
+        "from": "\\bModels.flywheelFromPhysicalConstants\\b",
         "to": "Models.angularVelocityFromPhysicalConstants"
       },
       {
-        "from": "Models.elevatorFromPhysicalConstants",
+        "from": "\\bModels.elevatorFromPhysicalConstants\\b",
         "to": "Models.linearPositionFromPhysicalConstants"
       },
-      { "from": "Models.flywheelFromSysId", "to": "Models.angularVelocityFromSysId" },
-      { "from": "Models.singleJointedArmFromSysId", "to": "Models.angularPositionFromSysId" },
-      { "from": "Models.elevatorFromSysId", "to": "Models.linearPositionFromSysId" },
-      { "from": "org.wpilib.simulation.RoboRioSim", "to": "org.wpilib.simulation.SystemcoreSim" },
-      { "from": "RoboRioSim", "to": "SystemcoreSim" },
+      { "from": "\\bModels.flywheelFromSysId\\b", "to": "Models.angularVelocityFromSysId" },
+      { "from": "\\bModels.singleJointedArmFromSysId\\b", "to": "Models.angularPositionFromSysId" },
+      { "from": "\\bModels.elevatorFromSysId\\b", "to": "Models.linearPositionFromSysId" },
       {
-        "from": "org.wpilib.hardware.rotation.Encoder",
+        "from": "org.wpilib.simulation.RoboRioSim\\b",
+        "to": "org.wpilib.simulation.SystemcoreSim"
+      },
+      { "from": "\\bRoboRioSim\\b", "to": "SystemcoreSim" },
+      {
+        "from": "org.wpilib.hardware.rotation.Encoder\\b",
         "to": "org.wpilib.hardware.rotation.QuadratureEncoder"
       },
       {
-        "from": "org.wpilib.simulation.EncoderSim",
+        "from": "org.wpilib.simulation.EncoderSim\\b",
         "to": "org.wpilib.simulation.QuadratureEncoderSim"
       },
       { "from": "\\bEncoderSim\\b", "to": "QuadratureEncoderSim" },
-      { "from": "\\bEncoder\\b", "to": "QuadratureEncoder" },
+      {
+        "from": "\\bEncoder\\b(?<=\\bimport org\\.wpilib\\.(?:hardware\\.rotation\\.QuadratureEncoder|\\*);[^]*)",
+        "to": "QuadratureEncoder"
+      },
       {
         "from": "org.wpilib.hardware.rotation.DutyCycle\\b",
         "to": "org.wpilib.hardware.discrete.DutyCycle"
+      },
+      {
+        "from": "\\btest\\b(?=\\s*(?:\\(\\)|;))(?<=\\bRobotModeTriggers\\.(?:test|(?:test|\\*);[^]*[^.\\w]test))",
+        "to": "utility"
+      },
+      { "from": "\\bTrajectory(Generator|Parameterizer)\\b", "to": "DrivetrainSplineTrajectory$1" },
+      {
+        "from": "\\bDrivetrainSplineTrajectoryGenerator\\.generateTrajectory\\b",
+        "to": "DrivetrainSplineTrajectoryGenerator.generate"
+      },
+      {
+        "from": "(?<![^\\n])(import org\\.wpilib\\.[\\w.]+;)\\r?\\n(?<=(?<![^\\n])\\1(?:(?!\\/\\*|\\*\\/)[^])*\\1\\r?\\n)",
+        "to": ""
+      },
+      {
+        "from": "\\bThreads\\.setCurrentThreadPriority\\(\\s*true,\\s*",
+        "to": "Threads.setCurrentThreadPriority("
+      },
+      {
+        "from": "\\bThreads\\.setCurrentThreadPriority\\(\\s*false,\\s*\\d+\\s*\\)",
+        "to": "Threads.setCurrentThreadPriority(0)"
+      },
+      { "from": "\\bstartClient4\\b", "to": "startClient" },
+      {
+        "from": "\\bAprilTag\\b(?<=(?<![^\\n])import org\\.wpilib\\.fields\\.FieldTag;[^]*)",
+        "to": "FieldTag"
+      },
+      { "from": "\\b(\\w+)\\.ID\\b(?<=\\bFieldTag\\s+\\1\\b[^]*)", "to": "$1.getID()" },
+      {
+        "from": "\\b(\\w+)\\.pose\\b(?!\\s*\\()(?<=\\bFieldTag\\s+\\1\\b[^]*)",
+        "to": "$1.getPose()"
       }
     ]
   }
