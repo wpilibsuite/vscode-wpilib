@@ -118,22 +118,21 @@ export class ProjectInfoGatherer {
       extensionList += `    ${extension.id} (${extension.version})\n`;
     }
 
-    const infoString = vscode.l10n.t(
-      'WPILib Information:\nProject Version: {0}\nGradleRIO Version: {1}\nVS Code Version: {2}\nWPILib Extension Version: {3}\nLanguage: {4}\nC++ Extension Version: {5}\nJava Extension Version: {6}\nJava Debug Extension Version: {7}\nJava Dependencies Extension Version: {8}\nJava Version: {9}\nJava Location: {10}\nVendor Libraries: {11}\nVS Code Extensions: {12}\n',
-      projectInfo.wpilibProjectVersion,
-      projectInfo.wpilibGradleRioVersion,
-      vscode.version,
-      projectInfo.wpilibExtensionVersion,
-      projectInfo.wpilibLanguage,
-      cppExt,
-      javaExt,
-      debugExt,
-      depViewer,
-      jdkVer,
-      String(jdkLoc),
-      vendorLibs,
-      extensionList
-    );
+    const infoString = `WPILib Information:
+Project Version: ${projectInfo.wpilibProjectVersion}
+GradleRIO Version: ${projectInfo.wpilibGradleRioVersion}
+VS Code Version: ${vscode.version}
+WPILib Extension Version: ${projectInfo.wpilibExtensionVersion}
+Language: ${projectInfo.wpilibLanguage}
+C++ Extension Version: ${cppExt}
+Java Extension Version: ${javaExt}
+Java Debug Extension Version: ${debugExt}
+Java Dependencies Extension Version: ${depViewer}
+Java Version: ${jdkVer}
+Java Location: ${jdkLoc}
+Vendor Libraries: ${vendorLibs}
+VS Code Extensions: ${extensionList}
+`;
 
     const action = await vscode.window.showInformationMessage(
       infoString,

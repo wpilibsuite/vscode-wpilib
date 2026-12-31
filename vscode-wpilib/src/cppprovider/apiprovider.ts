@@ -449,7 +449,7 @@ export class ApiProvider implements CustomConfigurationProvider {
       return;
     }
     const result = await vscode.window.showQuickPick(selections, {
-      placeHolder: vscode.l10n.t('Pick a configuration'),
+      placeHolder: vscode.l10n.t('Pick an Intellisense configuration'),
     });
     if (result !== undefined) {
       if (result !== this.selectedName.Value) {
