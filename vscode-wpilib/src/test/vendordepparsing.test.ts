@@ -4,7 +4,14 @@ import * as assert from 'assert';
 import { mkdtemp, rm, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
 import * as path from 'path';
-import { isJsonDependency, parseVendordepJson } from '../shared/vendorlibrariesbase';
+import {
+  getDependencyInstallDecision,
+  getRequiredDependency,
+  IJsonDependency,
+  IJsonRequires,
+  isJsonDependency,
+  parseVendordepJson,
+} from '../shared/vendorlibrariesbase';
 import { isNewerProjectVersion } from '../versions';
 
 suite('Vendordep Parsing Tests', () => {
@@ -52,6 +59,71 @@ suite('Vendordep Parsing Tests', () => {
     assert.strictEqual(await parseVendordepJson(file), undefined);
   });
 
+  test('Resolves required vendordeps from local copies when no URL is available', async () => {
+    const required: IJsonRequires = {
+      uuid: '11111111-2222-3333-4444-555555555555',
+      errorMessage: 'WPILib dependency is required',
+      offlineFileName: 'WPILib.json',
+    };
+    const localDependency: IJsonDependency = {
+      name: 'WPILib Dependency',
+      version: '2027.1-1.0',
+      uuid: required.uuid,
+      jsonUrl: '',
+      fileName: 'WPILib.json',
+    };
+
+    assert.strictEqual(await getRequiredDependency(required, [localDependency]), localDependency);
+    assert.strictEqual(await getRequiredDependency(required, []), undefined);
+  });
+
+  test('Classifies installed versions as duplicates or updates according to install policy', () => {
+    const installed = makeDependency('2027.1-1.0');
+    const sameVersion = makeDependency('2027.1-1.0');
+    const update = makeDependency('2027.1-2.0');
+
+    assert.deepStrictEqual(getDependencyInstallDecision(sameVersion, [installed], 'replace'), {
+      type: 'already-installed',
+    });
+    assert.deepStrictEqual(getDependencyInstallDecision(update, [installed], 'reject'), {
+      type: 'duplicate',
+    });
+    assert.deepStrictEqual(getDependencyInstallDecision(update, [installed], 'confirm'), {
+      type: 'confirm-update',
+      existing: installed,
+    });
+    assert.deepStrictEqual(getDependencyInstallDecision(update, [installed], 'replace'), {
+      type: 'install',
+    });
+  });
+
+  test('Rejects conflicting dependencies only when the conflicting UUID is installed', () => {
+    const conflict = {
+      uuid: '66666666-7777-8888-9999-000000000000',
+      errorMessage: 'These libraries cannot be used together',
+      offlineFileName: 'Conflicting.json',
+    };
+    const dependency = { ...makeDependency('2027.1-1.0'), conflictsWith: [conflict] };
+    const existing = makeDependency('2027.1-1.0', dependency.uuid);
+    const conflictingDependency = makeDependency('2027.1-1.0', conflict.uuid);
+
+    assert.deepStrictEqual(
+      getDependencyInstallDecision(dependency, [conflictingDependency], 'replace'),
+      { type: 'conflict', conflict }
+    );
+    assert.deepStrictEqual(
+      getDependencyInstallDecision(
+        { ...makeDependency('2027.1-2.0', dependency.uuid), conflictsWith: [conflict] },
+        [existing, conflictingDependency],
+        'confirm'
+      ),
+      { type: 'confirm-update', existing, conflict }
+    );
+    assert.deepStrictEqual(getDependencyInstallDecision(dependency, [], 'replace'), {
+      type: 'install',
+    });
+  });
+
   test('Compares parsed vendordep versions by the first three fields only', async () => {
     const oldFile = await writeVendordep(
       JSON.stringify({
@@ -83,4 +155,14 @@ suite('Vendordep Parsing Tests', () => {
     assert.strictEqual(isNewerProjectVersion(newDep.version, oldDep.version), true);
     assert.strictEqual(isNewerProjectVersion(oldDep.version, newDep.version), false);
   });
+
+  function makeDependency(version: string, uuid = '11111111-2222-3333-4444-555555555555') {
+    return {
+      name: 'Test Library',
+      version,
+      uuid,
+      jsonUrl: 'https://example.com/Test.json',
+      fileName: 'Test.json',
+    };
+  }
 });

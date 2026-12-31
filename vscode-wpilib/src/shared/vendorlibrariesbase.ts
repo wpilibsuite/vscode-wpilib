@@ -20,13 +20,49 @@ export interface IJsonRequires {
   uuid: string;
   errorMessage: string;
   offlineFileName: string;
-  onlineUrl: string;
+  onlineUrl?: string;
 }
 
 export interface IJsonConflicts {
   uuid: string;
   errorMessage: string;
   offlineFileName: string;
+}
+
+export type ExistingDependencyBehavior = 'reject' | 'confirm' | 'replace';
+
+export type DependencyInstallDecision =
+  | { type: 'install' }
+  | { type: 'already-installed' }
+  | { type: 'duplicate' }
+  | { type: 'confirm-update'; existing: IJsonDependency; conflict?: IJsonConflicts }
+  | { type: 'conflict'; conflict: IJsonConflicts };
+
+export function getDependencyInstallDecision(
+  dependency: IJsonDependency,
+  installed: IJsonDependency[],
+  existingBehavior: ExistingDependencyBehavior
+): DependencyInstallDecision {
+  const existing = installed.find((dep) => dep.uuid === dependency.uuid);
+  const conflict = dependency.conflictsWith?.find((item) =>
+    installed.some((dep) => dep.uuid === item.uuid)
+  );
+
+  if (existing) {
+    if (existing.version === dependency.version) {
+      return { type: 'already-installed' };
+    }
+    if (existingBehavior === 'reject') {
+      return { type: 'duplicate' };
+    }
+    if (existingBehavior === 'confirm') {
+      return conflict
+        ? { type: 'confirm-update', existing, conflict }
+        : { type: 'confirm-update', existing };
+    }
+  }
+
+  return conflict ? { type: 'conflict', conflict } : { type: 'install' };
 }
 
 export function isJsonDependency(arg: unknown): arg is IJsonDependency {
@@ -142,4 +178,30 @@ export async function loadFileFromUrl(url: string): Promise<IJsonDependency> {
     logger.error(`Failed to load file from URL: ${url}`, error);
     throw error;
   }
+}
+
+export async function getRequiredDependency(
+  required: IJsonRequires,
+  localDependencies: IJsonDependency[]
+): Promise<IJsonDependency | undefined> {
+  if (required.onlineUrl) {
+    try {
+      const dependency = await loadFileFromUrl(required.onlineUrl);
+      if (dependency.uuid === required.uuid) {
+        return dependency;
+      }
+      logger.warn('Required dependency URL returned an unexpected vendordep', {
+        url: required.onlineUrl,
+        expectedUUID: required.uuid,
+        actualUUID: dependency.uuid,
+      });
+    } catch (error) {
+      logger.warn('Failed to load required dependency from URL', {
+        url: required.onlineUrl,
+        error,
+      });
+    }
+  }
+
+  return localDependencies.find((dependency) => dependency.uuid === required.uuid);
 }
