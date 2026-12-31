@@ -8,7 +8,10 @@ import { localize as i18n } from './locale';
 import { logger } from './logger';
 import {
   getDependencies,
+  getDependencyInstallDecision,
   getHomeDirDeps,
+  getRequiredDependency,
+  ExistingDependencyBehavior,
   IJsonDependency,
   installDependency,
   loadFileFromUrl,
@@ -130,6 +133,121 @@ export class VendorLibraries {
     return loadFileFromUrl(url);
   }
 
+  public async installVendorDependency(
+    workspace: vscode.WorkspaceFolder,
+    dependency: IJsonDependency,
+    existingBehavior: ExistingDependencyBehavior = 'reject'
+  ): Promise<boolean> {
+    const installed = await this.getInstalledDependencies(workspace);
+    const decision = getDependencyInstallDecision(dependency, installed, existingBehavior);
+    switch (decision.type) {
+      case 'already-installed':
+        vscode.window.showInformationMessage(
+          i18n(
+            'message',
+            '{0} version {1} is already installed.',
+            dependency.name,
+            dependency.version
+          )
+        );
+        return false;
+      case 'duplicate':
+        vscode.window.showWarningMessage(i18n('message', 'Library already installed'));
+        return false;
+      case 'confirm-update': {
+        const result = await vscode.window.showWarningMessage(
+          i18n(
+            'message',
+            '{0} version {1} is already installed. Would you like to update to {2}?',
+            dependency.name,
+            decision.existing.version,
+            dependency.version
+          ),
+          { modal: true },
+          i18n('ui', 'Yes'),
+          i18n('ui', 'No')
+        );
+        if (result !== i18n('ui', 'Yes')) {
+          return false;
+        }
+        if (decision.conflict) {
+          vscode.window.showErrorMessage(i18n('message', '{0}', decision.conflict.errorMessage), {
+            modal: true,
+          });
+          return false;
+        }
+        break;
+      }
+      case 'conflict':
+        vscode.window.showErrorMessage(i18n('message', '{0}', decision.conflict.errorMessage), {
+          modal: true,
+        });
+        return false;
+      case 'install':
+        break;
+    }
+
+    const success = await installDependency(dependency, this.getWpVendorFolder(workspace), true);
+    if (!success) {
+      vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', dependency.name));
+      return false;
+    }
+
+    await this.installRequiredDependencies(workspace, dependency, installed);
+    return true;
+  }
+
+  public async installVendorDependencyFromUrl(
+    workspace: vscode.WorkspaceFolder,
+    url: string | undefined,
+    existingBehavior: ExistingDependencyBehavior = 'reject'
+  ): Promise<boolean> {
+    if (!url?.trim()) {
+      vscode.window.showErrorMessage(i18n('message', 'Please enter a valid URL'));
+      return false;
+    }
+
+    let dependency: IJsonDependency;
+    try {
+      dependency = await this.getJsonDepURL(url.trim());
+    } catch (error) {
+      logger.error('Failed to load vendor file from URL', { url, error });
+      vscode.window.showErrorMessage(i18n('message', 'Failed to load vendor file from URL.'));
+      return false;
+    }
+    return this.installVendorDependency(workspace, dependency, existingBehavior);
+  }
+
+  private async installRequiredDependencies(
+    workspace: vscode.WorkspaceFolder,
+    dependency: IJsonDependency,
+    installed: IJsonDependency[]
+  ): Promise<void> {
+    if (!dependency.requires?.length) {
+      return;
+    }
+
+    const localDependencies = await getHomeDirDeps();
+    for (const required of dependency.requires) {
+      if (installed.some((dep) => dep.uuid === required.uuid)) {
+        continue;
+      }
+
+      const requiredDependency = await getRequiredDependency(required, localDependencies);
+      if (
+        !requiredDependency ||
+        !(await installDependency(requiredDependency, this.getWpVendorFolder(workspace), true))
+      ) {
+        vscode.window.showWarningMessage(
+          i18n('message', 'Failed to install required dependency: {0}', required.errorMessage)
+        );
+        continue;
+      }
+
+      installed.push(requiredDependency);
+    }
+  }
+
   private async manageCurrentLibraries(workspace: vscode.WorkspaceFolder): Promise<void> {
     const installedDeps = await this.getInstalledDependencies(workspace);
     const deps: IJsonDependency[] = [];
@@ -214,14 +332,7 @@ export class VendorLibraries {
         if (toUpdate) {
           let anySucceeded = false;
           for (const ti of toUpdate) {
-            const success = await installDependency(
-              ti.dep,
-              this.getWpVendorFolder(workspace),
-              true
-            );
-            if (!success) {
-              vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', ti.dep.name));
-            } else {
+            if (await this.installVendorDependency(workspace, ti.dep, 'replace')) {
               anySucceeded = true;
             }
           }
@@ -274,14 +385,7 @@ export class VendorLibraries {
         if (toUpdate) {
           let anySucceeded = false;
           for (const ti of toUpdate) {
-            const success = await installDependency(
-              ti.dep,
-              this.getWpVendorFolder(workspace),
-              true
-            );
-            if (!success) {
-              vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', ti.dep.name));
-            } else {
+            if (await this.installVendorDependency(workspace, ti.dep, 'replace')) {
               anySucceeded = true;
             }
           }
@@ -323,10 +427,7 @@ export class VendorLibraries {
       if (toInstall) {
         let anySucceeded = false;
         for (const ti of toInstall) {
-          const success = await installDependency(ti.dep, this.getWpVendorFolder(workspace), true);
-          if (!success) {
-            vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', ti.dep.name));
-          } else {
+          if (await this.installVendorDependency(workspace, ti.dep, 'replace')) {
             anySucceeded = true;
           }
         }
@@ -347,22 +448,9 @@ export class VendorLibraries {
     });
 
     if (result) {
-      const file = await loadFileFromUrl(result);
-      // Load existing libraries
-      const existing = await this.getInstalledDependencies(workspace);
-
-      for (const dep of existing) {
-        if (dep.uuid === file.uuid) {
-          vscode.window.showWarningMessage(i18n('message', 'Library already installed'));
-          return;
-        }
-      }
-
-      const success = await installDependency(file, this.getWpVendorFolder(workspace), true);
+      const success = await this.installVendorDependencyFromUrl(workspace, result);
       if (success) {
         await this.offerBuild(workspace, true);
-      } else {
-        vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', file.name));
       }
     }
   }

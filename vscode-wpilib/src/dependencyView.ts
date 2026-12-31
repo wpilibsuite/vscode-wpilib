@@ -3,7 +3,7 @@ import { IExternalAPI } from './api';
 import { localize as i18n } from './locale';
 import { logger } from './logger';
 import { IProjectInfo, ProjectInfoGatherer } from './projectinfo';
-import { getHomeDirDeps, IJsonDependency, installDependency } from './shared/vendorlibrariesbase';
+import { getHomeDirDeps, IJsonDependency } from './shared/vendorlibrariesbase';
 import { VendorLibraries } from './vendorlibraries';
 import { isNewerVersion, stripProjectVersionNonBreaking } from './versions';
 import {
@@ -230,62 +230,23 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       const dep = await this.listToDependency(avail);
 
       if (dep) {
-        let conflictdep = undefined;
-        if (dep.conflictsWith) {
-          // Check to see if it conflicts with currently installed deps
-          for (const conflict of dep.conflictsWith) {
-            if (this.installedDeps.find((installedDep) => installedDep.uuid === conflict.uuid)) {
-              conflictdep = conflict;
-              break;
+        const success = await this.vendorLibraries.installVendorDependency(this.wp, dep, 'replace');
+        if (success) {
+          if (avail.instructions) {
+            this.showingInstructions = true;
+            try {
+              new URL(avail.instructions);
+              await vscode.commands.executeCommand('simpleBrowser.show', avail.instructions);
+            } catch (e) {
+              vscode.window.showErrorMessage(
+                `Could not display website! Invalid URL: "${avail.instructions}"`
+              );
             }
           }
+          this.changed = Date.now();
         }
-
-        // If no conflict is found install otherwise show dialog
-        if (!conflictdep) {
-          const success = await installDependency(
-            dep,
-            this.vendorLibraries.getWpVendorFolder(this.wp),
-            true
-          );
-
-          if (success) {
-            if (avail.instructions) {
-              this.showingInstructions = true;
-              try {
-                new URL(avail.instructions);
-                await vscode.commands.executeCommand('simpleBrowser.show', avail.instructions);
-              } catch (e) {
-                vscode.window.showErrorMessage(
-                  `Could not display website! Invalid URL: "${avail.instructions}"`
-                );
-              }
-            }
-            this.changed = Date.now();
-
-            if (dep.requires) {
-              // Check to see if there are required deps and install those too
-              for (const required of dep.requires) {
-                const reqDep = this.availableDepsList.find(
-                  (requiredDep) => requiredDep.uuid === required.uuid
-                );
-                const newDep = await this.listToDependency(reqDep);
-                if (reqDep && newDep) {
-                  await installDependency(
-                    newDep,
-                    this.vendorLibraries.getWpVendorFolder(this.wp),
-                    true
-                  );
-                  // Do not show install instructions for required deps only selected.
-                }
-              }
-            }
-          }
-        } else {
-          vscode.window.showErrorMessage(i18n('message', '{0}', conflictdep.errorMessage), {
-            modal: true,
-          });
-        }
+      } else {
+        vscode.window.showErrorMessage(i18n('message', 'Failed to load vendor file from URL.'));
       }
     }
   }
@@ -328,105 +289,14 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       return;
     }
 
-    try {
-      // Attempt to fetch and parse the dependency from the URL
-      const file = await this.vendorLibraries.getJsonDepURL(url.trim());
-
-      if (!file) {
-        vscode.window.showErrorMessage(i18n('message', 'Failed to load vendor file from URL.'));
-        return;
-      }
-
-      // Load existing libraries to check for conflicts and duplicates
-      const existing = await this.vendorLibraries.getCurrentlyInstalledLibraries(this.wp);
-
-      // Check if already installed
-      for (const dep of existing) {
-        if (dep.uuid === file.uuid) {
-          if (dep.version === file.version) {
-            vscode.window.showInformationMessage(
-              i18n('message', '{0} version {1} is already installed.', file.name, file.version)
-            );
-            return;
-          } else {
-            const res = await vscode.window.showWarningMessage(
-              i18n(
-                'message',
-                '{0} version {1} is already installed. Would you like to update to {2}?',
-                file.name,
-                dep.version,
-                file.version
-              ),
-              { modal: true },
-              i18n('ui', 'Yes'),
-              i18n('ui', 'No')
-            );
-            if (res !== i18n('ui', 'Yes')) {
-              return;
-            }
-          }
-        }
-      }
-
-      // Check for conflicts with currently installed dependencies
-      let conflictDep = undefined;
-      if (file.conflictsWith) {
-        for (const conflict of file.conflictsWith) {
-          const existingDep = existing.find((installedDep) => installedDep.uuid === conflict.uuid);
-          if (existingDep) {
-            conflictDep = conflict;
-            break;
-          }
-        }
-      }
-
-      // If no conflict is found, proceed with installation
-      if (!conflictDep) {
-        const success = await installDependency(
-          file,
-          this.vendorLibraries.getWpVendorFolder(this.wp),
-          true
-        );
-
-        if (success) {
-          this.changed = Date.now();
-
-          // Install required dependencies if any
-          if (file.requires) {
-            for (const required of file.requires) {
-              try {
-                const requiredDep = await this.vendorLibraries.getJsonDepURL(required.onlineUrl);
-                await installDependency(
-                  requiredDep,
-                  this.vendorLibraries.getWpVendorFolder(this.wp),
-                  true
-                );
-              } catch (err) {
-                vscode.window.showWarningMessage(
-                  i18n(
-                    'message',
-                    'Failed to install required dependency: {0}',
-                    required.errorMessage
-                  )
-                );
-              }
-            }
-          }
-
-          // Refresh the view to show the newly installed dependency
-          await this._refresh(this.wp);
-        } else {
-          vscode.window.showErrorMessage(i18n('message', 'Failed to install {0}', file.name));
-        }
-      } else {
-        // Show conflict error
-        vscode.window.showErrorMessage(i18n('message', '{0}', conflictDep.errorMessage), {
-          modal: true,
-        });
-      }
-    } catch (err) {
-      // Error handling matches the command palette version
-      vscode.window.showErrorMessage(i18n('message', 'Failed to load vendor file from URL.'));
+    const success = await this.vendorLibraries.installVendorDependencyFromUrl(
+      this.wp,
+      url.trim(),
+      'confirm'
+    );
+    if (success) {
+      this.changed = Date.now();
+      await this._refresh(this.wp);
     }
   }
 
