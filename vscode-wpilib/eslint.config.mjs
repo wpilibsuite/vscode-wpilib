@@ -32,6 +32,8 @@ const noLiteralStringRule = [
         'var\\([\\s\\S]*',
         // Windows filesystem paths
         '[A-Za-z]:\\\\[\\s\\S]*',
+        // URLs
+        '/^https?:\/\/\S+$/i',
       ],
     },
     callees: {

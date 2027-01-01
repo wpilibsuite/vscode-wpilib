@@ -168,9 +168,9 @@ async function checkForGradleRIOUpdate(currentVersion: string): Promise<IOnlineT
 }
 
 async function checkForRemoteGradleRIOUpdate(currentVersion: string): Promise<string | undefined> {
-  const META_DATA_URL = 'https://plugins.gradle.org/m2/org/wpilib/GradleRIO/maven-metadata.xml';
+  const metaDataUrl = 'https://plugins.gradle.org/m2/org/wpilib/GradleRIO/maven-metadata.xml';
   try {
-    const response = await fetch(META_DATA_URL, {
+    const response = await fetch(metaDataUrl, {
       signal: AbortSignal.timeout(5000),
     });
     if (response.ok) {
