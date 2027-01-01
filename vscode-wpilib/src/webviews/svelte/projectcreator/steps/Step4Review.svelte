@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ProjectType } from '../../../types/projectcreator';
+  import { getLanguageDisplayName, ProjectType } from '../../../types/projectcreator';
   import SummaryBox from '../../components/shared/SummaryBox.svelte';
   import { createTranslator } from '../../lib/i18n';
 
@@ -30,7 +30,7 @@
   <SummaryBox
     items={[
       { label: t('Project Type'), value: projectTypeLabel },
-      { label: t('Language'), value: language },
+      { label: t('Language'), value: getLanguageDisplayName(language) },
       { label: t('Project Base'), value: base },
       { label: t('Location'), value: location },
       { label: t('Team Number'), value: teamNumber || t('Not specified') },

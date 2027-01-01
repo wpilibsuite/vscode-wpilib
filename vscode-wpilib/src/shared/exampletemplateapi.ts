@@ -16,6 +16,8 @@ export class ExampleTemplateAPI implements IExampleTemplateAPI {
       creator: provider,
       description: provider.getDescription(),
       label: provider.getDisplayName(),
+      tags: provider.getTags?.() ?? [],
+      projectKind: provider.getProjectKind?.() ?? 'template',
     };
     this.templates.push(lp);
   }
@@ -24,6 +26,8 @@ export class ExampleTemplateAPI implements IExampleTemplateAPI {
       creator: provider,
       description: provider.getDescription(),
       label: provider.getDisplayName(),
+      tags: provider.getTags?.() ?? [],
+      projectKind: provider.getProjectKind?.() ?? 'example',
     };
     this.examples.push(lp);
   }

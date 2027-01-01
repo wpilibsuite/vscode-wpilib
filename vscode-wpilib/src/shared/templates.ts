@@ -52,6 +52,12 @@ export async function registerProjectTemplates(
         getDisplayName(): string {
           return e.name;
         },
+        getTags(): string[] {
+          return e.tags ?? [];
+        },
+        getProjectKind() {
+          return 'template';
+        },
         async generate(folderInto: vscode.Uri): Promise<boolean> {
           try {
             let testFolder;

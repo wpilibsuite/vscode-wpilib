@@ -3,9 +3,26 @@ export enum ProjectType {
   Template,
 }
 
+export type ProjectOptionKind = 'template' | 'example' | 'snippet';
+
+export type ExampleContent = 'examples' | 'snippets';
+
+export function getLanguageDisplayName(lang: string): string {
+  if (lang === 'java') {
+    return 'Java';
+  }
+  if (lang === 'cpp') {
+    return 'C++';
+  }
+  return lang;
+}
+
 export type ProjectBaseOption = {
   label: string;
+  displayLabel: string;
   description: string;
+  tags: string[];
+  kind: ProjectOptionKind;
 };
 
 export type ProjectCreationData = {
@@ -42,11 +59,18 @@ export type BaseProjectsRequest = {
   data: ProjectBaseData;
 };
 
+export type SnippetProjectsRequest = {
+  type: 'snippets';
+  language: string;
+  requestId: number;
+};
+
 export type ProjectCreatorRequest =
   | CreateProjectRequest
   | NewProjectFolderRequest
   | ProjectLanguagesRequest
-  | BaseProjectsRequest;
+  | BaseProjectsRequest
+  | SnippetProjectsRequest;
 
 export type NewProjectFolderResponse = {
   type: 'newproject';
@@ -63,7 +87,14 @@ export type BaseProjectsResponse = {
   baseOptions: ProjectBaseOption[];
 };
 
+export type SnippetProjectsResponse = {
+  type: 'snippets';
+  snippetOptions: ProjectBaseOption[];
+  requestId: number;
+};
+
 export type ProjectCreatorResponse =
   | NewProjectFolderResponse
   | ProjectLanguagesResponse
-  | BaseProjectsResponse;
+  | BaseProjectsResponse
+  | SnippetProjectsResponse;

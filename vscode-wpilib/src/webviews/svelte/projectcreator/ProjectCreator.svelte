@@ -1,5 +1,6 @@
 <script lang="ts">
   import type {
+    ExampleContent,
     ProjectBaseOption,
     ProjectCreatorRequest,
     ProjectCreatorResponse,
@@ -30,16 +31,36 @@
   let languages: string[] = $state([]);
   let selectedLanguage = $state('');
   let bases: ProjectBaseOption[] = $state([]);
+  let snippets: ProjectBaseOption[] = $state([]);
   let selectedBase = $state('');
+  let exampleContent: ExampleContent = $state('examples');
+  let selectedTags: string[] = $state([]);
+  let snippetsLanguage = '';
+  let snippetRequestId = 0;
   const form = new ProjectInformation(t);
 
   const showDesktop = $derived(selectedLanguage === 'cpp' && !/romi|xrp/i.test(selectedBase));
+
+  const requestSnippets = () => {
+    if (!selectedLanguage || snippetsLanguage === selectedLanguage) {
+      return;
+    }
+
+    snippets = [];
+    snippetsLanguage = selectedLanguage;
+    const requestId = ++snippetRequestId;
+    vscode.postMessage({ type: 'snippets', language: selectedLanguage, requestId });
+  };
 
   const selectProjectType = (type: ProjectType) => {
     projectType = type;
     languages = [];
     selectedLanguage = '';
     bases = [];
+    snippets = [];
+    snippetsLanguage = '';
+    snippetRequestId++;
+    selectedTags = [];
     selectedBase = '';
     vscode.postMessage({ type: 'language', projectType: type });
   };
@@ -48,10 +69,17 @@
     selectedLanguage = language;
     selectedBase = '';
     bases = [];
+    snippets = [];
+    snippetsLanguage = '';
+    snippetRequestId++;
+    selectedTags = [];
     if (!showDesktop) {
       form.desktop = false;
     }
     vscode.postMessage({ type: 'base', data: { language, projectType: type } });
+    if (exampleContent === 'snippets') {
+      requestSnippets();
+    }
   };
 
   const createProject = (type: ProjectType) =>
@@ -79,6 +107,13 @@
         break;
       case 'base':
         bases = message.baseOptions;
+        selectedTags = [];
+        break;
+      case 'snippets':
+        if (message.requestId !== snippetRequestId) {
+          break;
+        }
+        snippets = message.snippetOptions;
         break;
     }
   };
@@ -102,11 +137,16 @@
   {:else if currentStep === 2}
     {@const type = projectType}
     <Step2LanguageBase
+      projectType={type}
       {languages}
       {bases}
+      {snippets}
       {selectedLanguage}
       bind:selectedBase
+      bind:exampleContent
+      bind:selectedTags
       onLanguageChange={(language: string) => selectLanguage(type, language)}
+      onRequestSnippets={requestSnippets}
       onNext={() => (currentStep = 3)}
       onBack={() => (currentStep = 1)}
     />
