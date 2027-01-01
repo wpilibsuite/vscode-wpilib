@@ -37,13 +37,12 @@
       )}
     </p>
     <p>
-      For more details, see
+      {l10n.t('For more details, see ')}
       <a
         href="https://docs.wpilib.org/en/stable/docs/software/wpilib-overview/importing-gradle-project.html"
       >
-        {l10n.t('Importing a Gradle Project')}
+        {l10n.t('Importing a Gradle Project on wpilib-docs.')}
       </a>
-      {l10n.t('on wpilib-docs.')}
     </p>
   </div>
 </div>
