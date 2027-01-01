@@ -21,7 +21,7 @@ function validateTeamNumber(value: string): string | null {
     return null;
   }
   const teamNumber = /^\d+$/.test(trimmed) ? Number.parseInt(trimmed, 10) : NaN;
-  return teamNumber >= 1 && teamNumber <= 25599 ? l10n.t('Invalid Team Number') : null;
+  return teamNumber >= 1 && teamNumber <= 25599 ? null : l10n.t('Invalid Team Number');
 }
 
 class ValidatedField {
