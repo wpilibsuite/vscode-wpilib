@@ -15,12 +15,10 @@ function decodeStringLiteral(literal) {
     if (esc.startsWith('u{')) {
       return String.fromCodePoint(Number.parseInt(esc.slice(2, -1), 16));
     }
-    if (esc.startsWith('u')) {
+    if (esc.startsWith('u') || esc.startsWith('x')) {
       return String.fromCharCode(Number.parseInt(esc.slice(1), 16));
     }
-    if (esc.startsWith('x')) {
-      return String.fromCharCode(Number.parseInt(esc.slice(1), 16));
-    }
+    // Keep escape sequences for special characters, but unescape things like ', ", and \\
     switch (esc) {
       case 'n':
         return '\n';
@@ -43,17 +41,13 @@ function decodeStringLiteral(literal) {
 }
 
 function extractSvelteStrings() {
-  const keys = [];
-  const seen = new Set();
+  const keys = new Set();
   const pattern = /l10n\.t\(\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g;
   for (const file of globSync('src/**/*.svelte').sort()) {
     const text = readFileSync(file, 'utf8');
     for (const match of text.matchAll(pattern)) {
       const key = decodeStringLiteral(match[1]);
-      if (!seen.has(key)) {
-        seen.add(key);
-        keys.push(key);
-      }
+      keys.add(key);
     }
   }
   return keys;
