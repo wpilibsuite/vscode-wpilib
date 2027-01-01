@@ -47,4 +47,4 @@ For adding a language, you need the language code supported by VS Code (for exam
 2. Create `package.nls.<locale>.json`, translating the values of `package.nls.json`.
 3. Commit both files. No code changes are needed; VS Code picks the files up based on the `"l10n"` entry in `package.json` and the `package.nls` naming convention.
 
-Existing translations to model yours on: `l10n/bundle.l10n.zh-CN.json` and `package.nls.zh-CN.json`. Untranslated strings simply fall back to English, so partial translations are fine.
+Existing translations to model yours on: `l10n/bundle.l10n.zh-CN.json` and `package.nls.zh-CN.json`. Untranslated strings simply fall back to English, so partial translations are fine. Do not translate proper names such as WPILib. For example if the string is "Welcome to WPILib New Project Creator" a Chinese translation would be: "欢迎使用 WPILib 新项目创建工具"

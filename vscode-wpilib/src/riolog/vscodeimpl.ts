@@ -9,7 +9,7 @@ import { IErrorMessage, IPrintMessage } from './shared/message';
 export function createRioLogWindowView(resourceRoot: string, disposables: IDisposable[]) {
   const webview = vscode.window.createWebviewPanel(
     'wpilib:riologlive',
-    vscode.l10n.t('RioLog'),
+    'RioLog',
     vscode.ViewColumn.Three,
     {
       enableCommandUris: true,

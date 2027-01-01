@@ -19,6 +19,8 @@ const noLiteralStringRule = [
         '[A-Z][A-Z0-9_-]*',
         'use strict',
         'WPILib',
+        'RioLog',
+        'GradleRIO',
         // Lowercase-first machine tokens (identifiers, paths, CLI flags).
         // Display strings are sentences/capitalized titles, so still enforced.
         '[-/a-z0-9][a-zA-Z0-9._/\\-:]*',

@@ -124,7 +124,6 @@
   "Files placed in this directory will be deployed to the Systemcore into the\n'deploy' directory in the home folder. Use the 'Filesystem.getDeployDirectory' wpilib function\nto get a proper path relative to the deploy directory.": "Files placed in this directory will be deployed to the Systemcore into the\n'deploy' directory in the home folder. Use the 'Filesystem.getDeployDirectory' wpilib function\nto get a proper path relative to the deploy directory.",
   "Files placed in this directory will be deployed to the Systemcore into the\n'deploy' directory in the home folder. Use the 'wpi::filesystem::GetDeployDirectory'\nfunction from the 'wpi/system/Filesystem.hpp' header to get a proper path relative to the deploy\ndirectory.": "Files placed in this directory will be deployed to the Systemcore into the\n'deploy' directory in the home folder. Use the 'wpi::filesystem::GetDeployDirectory'\nfunction from the 'wpi/system/Filesystem.hpp' header to get a proper path relative to the deploy\ndirectory.",
   "Please select project type, language, and base.": "Please select project type, language, and base.",
-  "RioLog": "RioLog",
   "JSON Files": "JSON Files",
   "Save RioLog": "Save RioLog",
   "RioLog saved to {0}": "RioLog saved to {0}",
