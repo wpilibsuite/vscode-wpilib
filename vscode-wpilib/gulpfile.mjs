@@ -3,24 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { execFile } from 'child_process';
 import { globSync, readFileSync, writeFileSync } from 'fs';
 import { rm } from 'fs/promises';
-import { createRequire } from 'module';
 import * as path from 'path';
-import { promisify } from 'util';
+import { getL10nJson } from '@vscode/l10n-dev';
 import gulp from 'gulp';
-
-const execFileAsync = promisify(execFile);
-
-// Resolve the l10n-dev CLI so it runs with the current Node executable,
-// avoiding platform-specific bin shims.
-const require = createRequire(import.meta.url);
-const l10nDevCli = path.join(
-  path.dirname(require.resolve('@vscode/l10n-dev/package.json')),
-  'dist',
-  'cli.js'
-);
 
 function decodeStringLiteral(literal) {
   const body = literal.slice(1, -1);
@@ -73,11 +60,18 @@ function extractSvelteStrings() {
 }
 
 gulp.task('l10n-extract', async () => {
-  await execFileAsync(process.execPath, [l10nDevCli, 'export', '--outDir', './l10n', './src'], {
-    stdio: 'inherit',
-  });
-
+  const sourceFiles = globSync('src/**/*.{ts,tsx,js,jsx}')
+    .sort()
+    .map((file) => ({
+      extension: path.extname(file),
+      contents: readFileSync(file, 'utf8'),
+    }));
+  const extractedBundle = await getL10nJson(sourceFiles);
   const bundlePath = './l10n/bundle.l10n.json';
+  if (Object.keys(extractedBundle).length > 0) {
+    writeFileSync(bundlePath, JSON.stringify(extractedBundle, null, 2));
+  }
+
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8'));
   let added = 0;
   for (const key of extractSvelteStrings()) {
