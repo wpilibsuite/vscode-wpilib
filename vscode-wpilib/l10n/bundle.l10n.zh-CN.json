@@ -6,7 +6,7 @@
   "Offline": "离线",
   "Pick a language (Currently {0})": "选择语言 (当前为 {0})",
   "Pick a language": "选择语言",
-  "Old Version: {0}": "旧版本: {0}",
+  "{0} (Old Version: {1})": "{0} (旧版本: {1})",
   "Manage current libraries": "管理当前的库",
   "Check for updates (offline)": "离线检查更新",
   "Check for updates (online)": "在线检查更新",
