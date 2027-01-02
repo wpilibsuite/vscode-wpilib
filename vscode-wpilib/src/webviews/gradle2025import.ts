@@ -22,7 +22,7 @@ export class Gradle2025Import extends WebViewBase<Gradle2025Request> {
   private onLoad?: () => Promise<void>;
 
   constructor(resourceRoot: string) {
-    super('wpilibgradle2025import', 'WPILib Gradle 2025 Import', resourceRoot, 'gradle2025import');
+    super('wpilibgradle2025import', 'WPILib Gradle 2026 Import', resourceRoot, 'gradle2025import');
 
     this.disposables.push(
       vscode.commands.registerCommand('wpilibcore.importGradle2025Project', () => {

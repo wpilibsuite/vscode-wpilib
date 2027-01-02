@@ -12,13 +12,7 @@
   <h1 class="project-title">WPILib Help</h1>
 
   <div class="project-row">
-    <p>
-      Welcome to WPILib Help! Thank you for beta testing the Systemcore and 2027 WPILib. Please see
-      <a href="https://github.com/wpilibsuite/SystemcoreTesting/">
-        https://github.com/wpilibsuite/SystemcoreTesting/
-      </a>
-      for the expectations for testing and to provide your feedback.
-    </p>
+    <p>Welcome to WPILib Help!</p>
 
     <p>
       To open this window again, open the Command Palette (F1 or View-&gt;Command Palette), and
@@ -27,7 +21,7 @@
     </p>
     <p>
       For more help, see
-      <a href="https://docs.wpilib.org/en/latest">the 2027 WPILib documentation.</a>
+      <a href="https://docs.wpilib.org/en/stable">the 2027 WPILib documentation.</a>
     </p>
   </div>
 
@@ -55,8 +49,8 @@
       </li>
       <li>Run RioLog: Click on the Command Palette and type "WPILib: Start RioLog"</li>
       <li>
-        Import a project: Click on the Command Palette and type "WPILib: Import a WPILib 2025-2026
-        Gradle project"
+        Import a project: Click on the Command Palette and type "WPILib: Import a WPILib 2026 Gradle
+        project"
       </li>
     </ul>
   </div>
