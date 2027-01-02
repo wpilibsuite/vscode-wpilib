@@ -5,7 +5,7 @@ import { WebViewBase } from './webviewbase';
 
 export class Help extends WebViewBase<HelpMessage> {
   constructor(resourceRoot: string) {
-    super('wpilibhelp', 'WPILib Help', resourceRoot, 'help');
+    super('wpilibhelp', vscode.l10n.t('WPILib Help'), resourceRoot, 'help');
 
     this.disposables.push(
       vscode.commands.registerCommand('wpilibcore.help', () => {

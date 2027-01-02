@@ -3,6 +3,7 @@
 </script>
 
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import { onMount } from 'svelte';
   import type { Gradle2025Request, Gradle2025Response } from '../../types/gradle2025import';
   import WizardProgress from '../components/shared/WizardProgress.svelte';
@@ -16,9 +17,9 @@
   const logoPath = `${getResourceBase()}/wpilib-generic.svg`;
 
   const steps = [
-    { step: 1, label: 'Select Source' },
-    { step: 2, label: 'Configure Project' },
-    { step: 3, label: 'Review & Import' },
+    { step: 1, label: l10n.t('Select Source') },
+    { step: 2, label: l10n.t('Configure Project') },
+    { step: 3, label: l10n.t('Review & Import') },
   ];
 
   let currentStep: 1 | 2 | 3 = $state(1);
@@ -66,7 +67,7 @@
 <div class="project-container">
   <img src={logoPath} alt="WPILib" height="75" />
 
-  <h1 class="project-title">Import WPILib 2025-2026 Project</h1>
+  <h1 class="project-title">{l10n.t('Import WPILib 2025-2026 Project')}</h1>
 
   <WizardProgress {steps} {currentStep} />
 

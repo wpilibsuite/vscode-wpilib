@@ -34,12 +34,12 @@ export async function startUnixSimulation(commands: IUnixSimulateCommands): Prom
       },
     ],
     console: 'integratedTerminal',
-    name: 'WPILib C++ Simulate',
+    name: vscode.l10n.t('WPILib C++ Simulate'),
     program: commands.executablePath,
     request: 'launch',
     setupCommands: [
       {
-        description: 'Enable pretty-printing for gdb',
+        description: vscode.l10n.t('Enable pretty-printing for gdb'),
         ignoreFailures: true,
         text: 'enable-pretty-printing',
       },

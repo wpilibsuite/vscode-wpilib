@@ -121,7 +121,7 @@ export class HeaderTreeProvider implements vscode.TreeDataProvider<Entry> {
     if (element.type === vscode.FileType.File) {
       treeItem.command = {
         command: 'fileExplorer.openFile',
-        title: 'Open File',
+        title: vscode.l10n.t('Open File'),
         arguments: [element.uri],
       };
       treeItem.contextValue = 'file';
@@ -210,18 +210,18 @@ export class HeaderTreeProvider implements vscode.TreeDataProvider<Entry> {
         }
       }
 
-      let exeType = '';
+      let binaryName = bin.componentName;
       if (bin.executable) {
-        exeType = ' (Exe)';
+        binaryName = vscode.l10n.t('{0} (Exe)', bin.componentName);
       } else if (bin.sharedLibrary) {
-        exeType = ' (Shared)';
+        binaryName = vscode.l10n.t('{0} (Shared)', bin.componentName);
       } else if (bin.sharedLibrary !== undefined && bin.executable !== undefined) {
-        exeType = ' (Static)';
+        binaryName = vscode.l10n.t('{0} (Static)', bin.componentName);
       }
 
       entries.push({
         binaryFiles: bin.libHeaders,
-        binaryName: bin.componentName + ` ${exeType}`,
+        binaryName,
         type: vscode.FileType.Unknown,
         uri: vscode.Uri.file(bin.componentName),
       });

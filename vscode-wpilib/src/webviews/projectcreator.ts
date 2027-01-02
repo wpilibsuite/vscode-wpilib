@@ -3,7 +3,6 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExampleTemplateAPI } from '../api';
-import { localize as i18n } from '../locale';
 import { setDesktopEnabled } from '../shared/generator';
 import { promptForProjectOpen } from '../utilities';
 import {
@@ -21,10 +20,9 @@ export class ProjectCreator extends WebViewBase<ProjectCreatorRequest> {
   constructor(exampleTemplateApi: IExampleTemplateAPI, resourceRoot: string) {
     super(
       'wpilibprojectcreator',
-      i18n('projectcreator', 'WPILib Project Creator'),
+      vscode.l10n.t('WPILib Project Creator'),
       resourceRoot,
-      'projectcreator',
-      ['projectcreator']
+      'projectcreator'
     );
     this.exampleTemplateApi = exampleTemplateApi;
 
@@ -67,7 +65,7 @@ export class ProjectCreator extends WebViewBase<ProjectCreatorRequest> {
 
   private async createProject(data: ProjectCreationData) {
     if (!path.isAbsolute(data.toFolder)) {
-      vscode.window.showErrorMessage(i18n('message', 'Can only extract to absolute path'));
+      vscode.window.showErrorMessage(vscode.l10n.t('Can only extract to absolute path'));
       return;
     }
     const successful = await this.exampleTemplateApi.createProject(
@@ -129,7 +127,7 @@ export class ProjectCreator extends WebViewBase<ProjectCreatorRequest> {
       canSelectFiles: false,
       canSelectFolders: true,
       canSelectMany: false,
-      openLabel: i18n('ui', 'Select Folder'),
+      openLabel: vscode.l10n.t('Select Folder'),
       defaultUri: toFolder.length > 0 ? vscode.Uri.file(toFolder) : undefined,
     };
     const result = await vscode.window.showOpenDialog(open);

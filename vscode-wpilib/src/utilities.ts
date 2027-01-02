@@ -4,7 +4,6 @@ import { readFile, cp } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { IExecuteAPI, IPreferences } from './api';
-import { localize as i18n } from './locale';
 import { setExecutePermissions, setWritableRecursive } from './shared/permissions';
 
 // General utilities usable by multiple classes
@@ -22,13 +21,13 @@ export function getIsLinux(): boolean {
 }
 
 export async function getClassName(): Promise<string | undefined> {
-  const promptString = 'Please enter a class name';
+  const promptString = vscode.l10n.t('Please enter a class name');
   const className = await vscode.window.showInputBox({
     prompt: promptString,
     validateInput: (s) => {
       const match = s.match('^([a-zA-Z_]{1}[a-zA-Z0-9_]*)$');
       if (match === null || match.length === 0) {
-        return 'Invalid Classname';
+        return vscode.l10n.t('Invalid Classname');
       }
       return undefined;
     },
@@ -37,14 +36,14 @@ export async function getClassName(): Promise<string | undefined> {
 }
 
 export async function getPackageName(): Promise<string | undefined> {
-  const promptString = 'Please enter a package name';
+  const promptString = vscode.l10n.t('Please enter a package name');
   const packageName = await vscode.window.showInputBox({
     prompt: promptString,
     validateInput: (s) => {
       const match = s.match('^([a-zA-Z_]{1}[a-zA-Z0-9_]*(\\.[a-zA-Z_]{1}[a-zA-Z0-9_]*)*)$');
 
       if (match === null || match.length === 0) {
-        return 'Invalid Package Name';
+        return vscode.l10n.t('Invalid Package Name');
       }
 
       return undefined;
@@ -66,22 +65,22 @@ export async function gradleRun(
   executeApi: IExecuteAPI,
   preferences: IPreferences
 ): Promise<number> {
-  let command = './gradlew ' + args + ' ' + preferences.getAdditionalGradleArguments();
+  let COMMAND = './gradlew ' + args + ' ' + preferences.getAdditionalGradleArguments();
   if (preferences.getOffline()) {
-    command += ' --offline';
+    COMMAND += ' --offline';
   }
 
   let varCommands;
 
   if (javaHome) {
-    command += ` -Dorg.gradle.java.home="${javaHome}"`;
+    COMMAND += ` -Dorg.gradle.java.home="${javaHome}"`;
     varCommands = {
       ['JAVA_HOME']: javaHome,
     };
   }
 
   await setExecutePermissions(path.join(workspace.uri.fsPath, 'gradlew'));
-  return executeApi.executeCommand(command, name, rootDir, workspace, varCommands);
+  return executeApi.executeCommand(COMMAND, name, rootDir, workspace, varCommands);
 }
 
 export let extensionContext: vscode.ExtensionContext;
@@ -104,19 +103,19 @@ export async function getDesktopEnabled(buildgradle: string): Promise<boolean | 
 
 export async function promptForProjectOpen(toFolder: vscode.Uri): Promise<boolean> {
   const openSelection = await vscode.window.showInformationMessage(
-    i18n('message', 'Project successfully created. Would you like to open the folder?'),
+    vscode.l10n.t('Project successfully created. Would you like to open the folder?'),
     {
       modal: true,
     },
-    { title: i18n('ui', 'Yes (Current Window)') },
-    { title: i18n('ui', 'Yes (New Window)') },
-    { title: i18n('ui', 'No'), isCloseAffordance: true }
+    { title: vscode.l10n.t('Yes (Current Window)') },
+    { title: vscode.l10n.t('Yes (New Window)') },
+    { title: vscode.l10n.t('No'), isCloseAffordance: true }
   );
   if (!openSelection) {
     return true;
-  } else if (openSelection.title === i18n('ui', 'Yes (Current Window)')) {
+  } else if (openSelection.title === vscode.l10n.t('Yes (Current Window)')) {
     await vscode.commands.executeCommand('vscode.openFolder', toFolder, false);
-  } else if (openSelection.title === i18n('ui', 'Yes (New Window)')) {
+  } else if (openSelection.title === vscode.l10n.t('Yes (New Window)')) {
     await vscode.commands.executeCommand('vscode.openFolder', toFolder, true);
   }
   return true;

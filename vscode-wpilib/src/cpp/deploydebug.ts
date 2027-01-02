@@ -82,18 +82,18 @@ class DebugCodeDeployer implements ICodeDeployer {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    let command = 'deploy ' + args.join(' ') + ' -PdebugMode -PteamNumber=' + teamNumber;
+    let COMMAND = 'deploy ' + args.join(' ') + ' -PdebugMode -PteamNumber=' + teamNumber;
     const prefs = this.preferences.getPreferences(workspace);
     // If deploy offline, and builds online, set flags
     // Otherwise, build offline will be set later
     if (prefs.getDeployOffline() && !prefs.getOffline()) {
-      command += ' --offline';
+      COMMAND += ' --offline';
     }
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'C++ Debug',
+      vscode.l10n.t('C++ Debug'),
       this.executeApi,
       prefs
     );
@@ -108,7 +108,7 @@ class DebugCodeDeployer implements ICodeDeployer {
     const parsedDebugInfo: ICppDebugInfo[] = jsonc.parse(debugInfo) as ICppDebugInfo[];
     if (parsedDebugInfo.length === 0) {
       await vscode.window.showInformationMessage(
-        'No target configurations found. Is this a robot project?',
+        vscode.l10n.t('No target configurations found. Is this a robot project?'),
         {
           modal: true,
         }
@@ -122,10 +122,10 @@ class DebugCodeDeployer implements ICodeDeployer {
         arr.push(new CppQuickPick<ICppDebugInfo>(i, i.name));
       }
       const picked = await vscode.window.showQuickPick(arr, {
-        placeHolder: 'Select a target',
+        placeHolder: vscode.l10n.t('Select a target'),
       });
       if (!picked) {
-        vscode.window.showInformationMessage('Target cancelled');
+        vscode.window.showInformationMessage(vscode.l10n.t('Target cancelled'));
         return false;
       }
       targetDebugInfo = picked.debugInfo;
@@ -138,7 +138,7 @@ class DebugCodeDeployer implements ICodeDeployer {
 
     if (targetInfoArray.length === 0) {
       await vscode.window.showInformationMessage(
-        'No debug configurations found. Is this a robot project?',
+        vscode.l10n.t('No debug configurations found. Is this a robot project?'),
         {
           modal: true,
         }
@@ -154,10 +154,10 @@ class DebugCodeDeployer implements ICodeDeployer {
         arr.push(new CppQuickPick<ICppDebugCommand>(i, i.name));
       }
       const picked = await vscode.window.showQuickPick(arr, {
-        placeHolder: 'Select an artifact',
+        placeHolder: vscode.l10n.t('Select an artifact'),
       });
       if (!picked) {
-        vscode.window.showInformationMessage('Artifact cancelled');
+        vscode.window.showInformationMessage(vscode.l10n.t('Artifact cancelled'));
         return false;
       }
       targetInfoParsed = picked.debugInfo;
@@ -201,7 +201,7 @@ class DebugCodeDeployer implements ICodeDeployer {
     return 'cpp';
   }
   public getDescription(): string {
-    return 'C++ Debugging';
+    return vscode.l10n.t('C++ Debugging');
   }
 }
 
@@ -225,18 +225,18 @@ class DeployCodeDeployer implements ICodeDeployer {
     _: vscode.Uri | undefined,
     ...args: string[]
   ): Promise<boolean> {
-    let command = 'deploy ' + args.join(' ') + ' -PteamNumber=' + teamNumber;
+    let COMMAND = 'deploy ' + args.join(' ') + ' -PteamNumber=' + teamNumber;
     const prefs = this.preferences.getPreferences(workspace);
     // If deploy offline, and builds online, set flags
     // Otherwise, build offline will be set later
     if (prefs.getDeployOffline() && !prefs.getOffline()) {
-      command += ' --offline';
+      COMMAND += ' --offline';
     }
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'C++ Deploy',
+      vscode.l10n.t('C++ Deploy'),
       this.executeApi,
       prefs
     );
@@ -249,7 +249,7 @@ class DeployCodeDeployer implements ICodeDeployer {
     return 'cpp';
   }
   public getDescription(): string {
-    return 'C++ Deployment';
+    return vscode.l10n.t('C++ Deployment');
   }
 }
 
@@ -274,13 +274,13 @@ class SimulateCodeDeployer implements ICodeDeployer {
     ...args: string[]
   ): Promise<boolean> {
     // Support release
-    const command = 'simulateExternalNativeDebug ' + args.join(' ');
+    const COMMAND = 'simulateExternalNativeDebug ' + args.join(' ');
     const prefs = this.preferences.getPreferences(workspace);
     const result = await gradleRun(
-      command,
+      COMMAND,
       workspace.uri.fsPath,
       workspace,
-      'C++ Simulate',
+      vscode.l10n.t('C++ Simulate'),
       this.executeApi,
       prefs
     );
@@ -295,7 +295,7 @@ class SimulateCodeDeployer implements ICodeDeployer {
     const parsedSimulateInfo: ICppSimulateInfo[] = jsonc.parse(simulateInfo) as ICppSimulateInfo[];
     if (parsedSimulateInfo.length === 0) {
       await vscode.window.showInformationMessage(
-        'No debug configurations found. Do you have desktop builds enabled?',
+        vscode.l10n.t('No debug configurations found. Do you have desktop builds enabled?'),
         {
           modal: true,
         }
@@ -309,10 +309,10 @@ class SimulateCodeDeployer implements ICodeDeployer {
         arr.push(new CppQuickPick<ICppSimulateInfo>(i, i.name));
       }
       const picked = await vscode.window.showQuickPick(arr, {
-        placeHolder: 'Select an artifact',
+        placeHolder: vscode.l10n.t('Select an artifact'),
       });
       if (!picked) {
-        vscode.window.showInformationMessage('Artifact cancelled');
+        vscode.window.showInformationMessage(vscode.l10n.t('Artifact cancelled'));
         return false;
       }
       targetSimulateInfo = picked.debugInfo;
@@ -338,10 +338,10 @@ class SimulateCodeDeployer implements ICodeDeployer {
         }
         const quickPick = await vscode.window.showQuickPick(extList, {
           canPickMany: true,
-          placeHolder: 'Pick extensions to run',
+          placeHolder: vscode.l10n.t('Pick extensions to run'),
         });
         if (!quickPick) {
-          vscode.window.showInformationMessage('Simulation cancelled');
+          vscode.window.showInformationMessage(vscode.l10n.t('Simulation cancelled'));
           return false;
         }
         for (const qp of quickPick) {
@@ -394,7 +394,7 @@ class SimulateCodeDeployer implements ICodeDeployer {
     return 'cpp';
   }
   public getDescription(): string {
-    return 'C++ Simulation';
+    return vscode.l10n.t('C++ Simulation');
   }
 }
 

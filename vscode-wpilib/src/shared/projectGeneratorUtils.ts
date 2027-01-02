@@ -2,7 +2,7 @@
 
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import * as path from 'path';
-import { localize as i18n } from '../locale';
+import * as vscode from 'vscode';
 import { logger } from '../logger';
 import * as fileUtils from './fileUtils';
 import * as pathUtils from './pathUtils';
@@ -110,17 +110,15 @@ export async function setupDeployDirectory(
     const deployDir = path.join(toFolder, 'src', 'main', 'deploy');
     await mkdir(deployDir, { recursive: true });
 
-    const hintKey = isJava ? 'generateJavaDeployHint' : 'generateCppDeployHint';
     const hintText = isJava
-      ? `Files placed in this directory will be deployed to the Systemcore into the
-'deploy' directory in the home folder. Use the 'Filesystem.getDeployDirectory' wpilib function
-to get a proper path relative to the deploy directory.`
-      : `Files placed in this directory will be deployed to the Systemcore into the
-'deploy' directory in the home folder. Use the 'wpi::filesystem::GetDeployDirectory'
-function from the 'wpi/system/Filesystem.hpp' header to get a proper path relative to the deploy
-directory.`;
+      ? vscode.l10n.t(
+          "Files placed in this directory will be deployed to the Systemcore into the\n'deploy' directory in the home folder. Use the 'Filesystem.getDeployDirectory' wpilib function\nto get a proper path relative to the deploy directory."
+        )
+      : vscode.l10n.t(
+          "Files placed in this directory will be deployed to the Systemcore into the\n'deploy' directory in the home folder. Use the 'wpi::filesystem::GetDeployDirectory'\nfunction from the 'wpi/system/Filesystem.hpp' header to get a proper path relative to the deploy\ndirectory."
+        );
 
-    await writeFile(path.join(deployDir, 'example.txt'), i18n('generator', [hintKey, hintText]));
+    await writeFile(path.join(deployDir, 'example.txt'), hintText);
 
     return true;
   } catch (error) {

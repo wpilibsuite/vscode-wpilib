@@ -1,3 +1,4 @@
+import '../lib/i18n';
 import { mount } from 'svelte';
 import Gradle2025Import from './Gradle2025Import.svelte';
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import { onMount } from 'svelte';
   import type {
     AvailableDependency,
@@ -33,14 +34,14 @@
     onclick={() => vscode.postMessage({ type: 'updateall' })}
   >
     <i class="codicon codicon-sync"></i>
-    <span>Update All Dependencies</span>
+    <span>{l10n.t('Update All Dependencies')}</span>
   </button>
 </div>
 
 <details class="vscode-collapsible">
   <summary>
     <i class="codicon codicon-chevron-right icon-arrow"></i>
-    <h2 class="title">Install from URL</h2>
+    <h2 class="title">{l10n.t('Install from URL')}</h2>
   </summary>
   <UrlInstallSection onInstall={(url) => vscode.postMessage({ type: 'installFromUrl', url })} />
 </details>
@@ -48,14 +49,14 @@
 <details class="vscode-collapsible always-show-actions" open>
   <summary>
     <i class="codicon codicon-chevron-right icon-arrow"></i>
-    <h2 class="title">Installed Dependencies</h2>
+    <h2 class="title">{l10n.t('Installed Dependencies')}</h2>
     <div class="actions">
       <span class="vscode-badge counter">{installedDependencies.length}</span>
     </div>
   </summary>
 
   {#if installedDependencies.length === 0}
-    <div class="empty-state">No dependencies installed</div>
+    <div class="empty-state">{l10n.t('No dependencies installed')}</div>
   {:else}
     <InstalledDependencies
       dependencies={installedDependencies}
@@ -68,13 +69,13 @@
 <details class="vscode-collapsible always-show-actions" open>
   <summary>
     <i class="codicon codicon-chevron-right icon-arrow"></i>
-    <h2 class="title">Available Dependencies</h2>
+    <h2 class="title">{l10n.t('Available Dependencies')}</h2>
     <div class="actions">
       <span class="vscode-badge counter">{availableDependencies.length}</span>
     </div>
   </summary>
   {#if availableDependencies.length === 0}
-    <div class="empty-state">No additional dependencies available</div>
+    <div class="empty-state">{l10n.t('No additional dependencies available')}</div>
   {:else}
     <AvailableDependencies
       dependencies={availableDependencies}

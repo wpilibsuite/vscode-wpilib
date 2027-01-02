@@ -11,7 +11,6 @@ import { onVendorDepsChanged } from '../vendorlibraries';
 import { registerCodeBuilderAndTester } from './buildtest';
 import { registerCommandTemplates } from './commands';
 import { registerCodeDeployerAndDebugger } from './deploydebug';
-import { localize as i18n } from '../locale';
 
 // this method is called when your extension is activated
 // your extension is activated the very first time the command is executed
@@ -27,7 +26,7 @@ export async function activateJava(context: vscode.ExtensionContext, coreExports
   const javaDebugExtension = vscode.extensions.getExtension('vscjava.vscode-java-debug');
   if (!javaDebugExtension) {
     vscode.window.showWarningMessage(
-      i18n('message', 'Could not find Debugger for Java extension. Debugging is disabled.')
+      vscode.l10n.t('Could not find Debugger for Java extension. Debugging is disabled.')
     );
 
     allowDebug = false;

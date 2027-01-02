@@ -67,7 +67,7 @@ export async function startWindowsSimulation(
       },
     ],
     console: 'integratedTerminal',
-    name: 'WPILib C++ Simulate',
+    name: vscode.l10n.t('WPILib C++ Simulate'),
     program: commands.launchfile,
     request: 'launch',
     stopAtEntry: commands.stopAtEntry,

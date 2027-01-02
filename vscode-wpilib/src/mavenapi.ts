@@ -22,11 +22,11 @@ export interface IMavenMetaData {
 }
 
 export function getMavenMetadataContents(repoRoot: string): Promise<string> {
-  const xmlFile =
+  const XML_FILE =
     repoRoot[repoRoot.length - 1] === '/'
       ? repoRoot + 'maven-metadata.xml'
       : repoRoot + '/maven-metadata.xml';
-  return downloadTextFile(xmlFile);
+  return downloadTextFile(XML_FILE);
 }
 
 export function getMavenMetadata(xmlFile: string): Promise<IMavenMetaData> {

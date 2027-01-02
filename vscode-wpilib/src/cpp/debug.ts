@@ -13,6 +13,7 @@ export interface IDebugCommands {
 }
 
 export async function startDebugging(commands: IDebugCommands): Promise<void> {
+  const SET_SYSROOT_COMMAND = 'set sysroot ' + commands.sysroot;
   const config: vscode.DebugConfiguration = {
     MIMode: 'gdb',
     additionalSOLibSearchPath: commands.soLibPath,
@@ -25,12 +26,12 @@ export async function startDebugging(commands: IDebugCommands): Promise<void> {
     request: 'launch',
     setupCommands: [
       {
-        description: 'Enable pretty-printing for gdb',
+        description: vscode.l10n.t('Enable pretty-printing for gdb'),
         ignoreFailures: true,
         text: 'enable-pretty-printing',
       },
       {
-        text: 'set sysroot ' + commands.sysroot,
+        text: SET_SYSROOT_COMMAND,
       },
     ],
     type: 'cppdbg',

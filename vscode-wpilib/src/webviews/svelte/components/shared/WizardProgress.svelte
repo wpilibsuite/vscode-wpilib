@@ -6,6 +6,8 @@
 </script>
 
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
+
   type Props = {
     steps: WizardProgressStep[];
     currentStep: number;
@@ -14,7 +16,7 @@
   let { steps, currentStep }: Props = $props();
 </script>
 
-<div class="wizard-progress" role="list" aria-label="Wizard progress">
+<div class="wizard-progress" role="list" aria-label={l10n.t('Wizard progress')}>
   {#each steps as step (step.step)}
     <div
       role="listitem"

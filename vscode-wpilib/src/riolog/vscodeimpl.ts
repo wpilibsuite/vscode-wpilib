@@ -2,7 +2,7 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { getWebviewHtml } from '../webviews/webviewHtml';
+import { getWebviewHtml, getWebviewLocalResourceRoots } from '../webviews/webviewHtml';
 import { IDisposable } from './shared/interfaces';
 import { IErrorMessage, IPrintMessage } from './shared/message';
 
@@ -15,10 +15,10 @@ export function createRioLogWindowView(resourceRoot: string, disposables: IDispo
       enableCommandUris: true,
       enableScripts: true,
       retainContextWhenHidden: true,
-      localResourceRoots: [
+      localResourceRoots: getWebviewLocalResourceRoots([
         vscode.Uri.file(path.join(resourceRoot, 'media')),
         vscode.Uri.file(path.join(resourceRoot, 'dist')),
-      ],
+      ]),
     }
   );
 
@@ -33,8 +33,8 @@ export function createRioLogWindowView(resourceRoot: string, disposables: IDispo
 export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): Promise<boolean> {
   const uri = await vscode.window.showSaveDialog({
     defaultUri: vscode.Uri.file('riolog.json'),
-    filters: { 'JSON Files': ['json'] },
-    saveLabel: 'Save RioLog',
+    filters: { [vscode.l10n.t('JSON Files')]: ['json'] },
+    saveLabel: vscode.l10n.t('Save RioLog'),
   });
 
   if (!uri) {
@@ -44,10 +44,10 @@ export async function handleSave(saveData: (IPrintMessage | IErrorMessage)[]): P
   try {
     await vscode.workspace.fs.writeFile(uri, Buffer.from(JSON.stringify(saveData, null, 2)));
 
-    vscode.window.showInformationMessage(`RioLog saved to ${uri.fsPath}`);
+    vscode.window.showInformationMessage(vscode.l10n.t('RioLog saved to {0}', uri.fsPath));
     return true;
   } catch (err) {
-    vscode.window.showErrorMessage(`Failed to save RioLog: ${err}`);
+    vscode.window.showErrorMessage(vscode.l10n.t('Failed to save RioLog: {0}', String(err)));
     return false;
   }
 }

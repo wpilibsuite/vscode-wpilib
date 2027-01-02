@@ -1,3 +1,4 @@
+import '../lib/i18n';
 import { mount } from 'svelte';
 import Help from './Help.svelte';
 

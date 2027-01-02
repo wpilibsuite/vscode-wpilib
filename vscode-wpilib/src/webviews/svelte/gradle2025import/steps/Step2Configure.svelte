@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as l10n from '@vscode/l10n';
   import ValidationError from '../../components/shared/ValidationError.svelte';
   import type { ProjectInformation } from '../../lib/ProjectInformation.svelte';
   import type { HardwareOption } from '../Gradle2025Import.svelte';
@@ -15,13 +16,13 @@
 </script>
 
 <div class="step-header">
-  <h2>Step 2: Configure Project</h2>
-  <p>Configure the new project's location and settings.</p>
+  <h2>{l10n.t('Step 2: Configure Project')}</h2>
+  <p>{l10n.t("Configure the new project's location and settings.")}</p>
 </div>
 
 <div class="project-row">
-  <div id="projectfolderdiv" class="project-label"><b>Base Folder</b></div>
-  <span>Select a base folder to place the new project into.</span>
+  <div id="projectfolderdiv" class="project-label"><b>{l10n.t('Base Folder')}</b></div>
+  <span>{l10n.t('Select a base folder to place the new project into.')}</span>
 </div>
 
 <div class="project-row">
@@ -39,12 +40,12 @@
 
 <div class="project-row">
   <button id="projectSelectButton" type="button" class="vscode-button" onclick={onSelectFolder}>
-    Select Base Folder
+    {l10n.t('Select Base Folder')}
   </button>
 </div>
 
 <div class="project-row">
-  <div class="project-label"><b>Project Name</b></div>
+  <div class="project-label"><b>{l10n.t('Project Name')}</b></div>
   <div class="project-field-container">
     <input
       id="projectName"
@@ -58,7 +59,7 @@
 </div>
 
 <div class="project-row">
-  <div class="project-label"><b>Team Number</b></div>
+  <div class="project-label"><b>{l10n.t('Team Number')}</b></div>
   <div class="project-field-container">
     <input
       id="teamNumber"
@@ -78,9 +79,9 @@
       <span class="icon">
         <i class="codicon codicon-check icon-checked"></i>
       </span>
-      <span class="text">Create a new folder</span>
+      <span class="text">{l10n.t('Create a new folder')}</span>
     </label>
-    <span class="checkbox-help">Creates a new folder at Base Folder/Project Name</span>
+    <span class="checkbox-help">{l10n.t('Creates a new folder at Base Folder/Project Name')}</span>
   </div>
 </div>
 
@@ -91,15 +92,15 @@
       <span class="icon">
         <i class="codicon codicon-check icon-checked"></i>
       </span>
-      <span class="text">Enable Desktop Support</span>
+      <span class="text">{l10n.t('Enable Desktop Support')}</span>
     </label>
-    <span class="checkbox-help">Enables desktop simulation and unit testing</span>
+    <span class="checkbox-help">{l10n.t('Enables desktop simulation and unit testing')}</span>
   </div>
 </div>
 
 <div class="project-row">
-  <h3>Hardware Platform</h3>
-  <p>Select a hardware platform if applicable:</p>
+  <h3>{l10n.t('Hardware Platform')}</h3>
+  <p>{l10n.t('Select a hardware platform if applicable:')}</p>
   <div class="radio-option">
     <input id="noneCB" type="radio" name="hardware" value="none" bind:group={hardware} />
     <label for="noneCB">Systemcore</label>
@@ -116,7 +117,7 @@
 
 <div class="wizard-navigation">
   <button id="back-to-step-1" type="button" class="vscode-button secondary" onclick={onBack}>
-    Back
+    {l10n.t('Back')}
   </button>
   <button
     id="next-to-step-3"
@@ -125,6 +126,6 @@
     disabled={!form.valid}
     onclick={onNext}
   >
-    Next
+    {l10n.t('Next')}
   </button>
 </div>

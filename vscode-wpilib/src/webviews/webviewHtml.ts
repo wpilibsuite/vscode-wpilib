@@ -7,24 +7,22 @@ import * as vscode from 'vscode';
  * @param resourceRoot The extension's `resources` folder
  * @param entry Name of the bundle in `resources/dist`, without its extension.
  * @param css Stylesheets in `resources/media`.
- * @param locales Translations by locale domain.
  * @returns The webview HTML.
  */
 export function getWebviewHtml(
   webview: vscode.Webview,
   resourceRoot: vscode.Uri,
   entry: string,
-  css: string[],
-  locales: Record<string, unknown> = {}
+  css: string[]
 ): string {
   const uri = (...segments: string[]) =>
     webview.asWebviewUri(vscode.Uri.joinPath(resourceRoot, ...segments)).toString();
 
   const stylesheets = css.map((file) => `<link rel="stylesheet" href="${uri('media', file)}" />`);
-  const localeScripts = Object.entries(locales).map(
-    ([domain, messages]) =>
-      `<script data-locale data-domain="${domain}" type="application/json">${JSON.stringify(messages).replace(/</g, '\\u003c')}</script>`
-  );
+
+  const l10nUri = vscode.l10n.uri
+    ? JSON.stringify(webview.asWebviewUri(vscode.l10n.uri).toString())
+    : 'undefined';
 
   return `<!doctype html>
 <html lang="en">
@@ -35,8 +33,13 @@ export function getWebviewHtml(
   </head>
   <body>
     <div id="app" data-resource-base="${uri()}"></div>
-    ${localeScripts.join('\n    ')}
+    <script>window.__wpilibL10nUri = ${l10nUri};</script>
     <script type="module" src="${uri('dist', `${entry}.js`)}"></script>
   </body>
 </html>`;
+}
+
+export function getWebviewLocalResourceRoots(resourceRoots: vscode.Uri[]): vscode.Uri[] {
+  const l10nUri = vscode.l10n.uri;
+  return l10nUri ? [...resourceRoots, vscode.Uri.joinPath(l10nUri, '..')] : resourceRoots;
 }

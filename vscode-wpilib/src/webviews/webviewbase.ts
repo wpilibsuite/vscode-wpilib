@@ -2,8 +2,7 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { loadLocaleFile } from '../locale';
-import { getWebviewHtml } from './webviewHtml';
+import { getWebviewHtml, getWebviewLocalResourceRoots } from './webviewHtml';
 
 export abstract class WebViewBase<TMessage = unknown> {
   protected webview?: vscode.WebviewPanel;
@@ -13,8 +12,7 @@ export abstract class WebViewBase<TMessage = unknown> {
     protected readonly viewType: string,
     protected readonly title: string,
     protected readonly resourceRoot: string,
-    private readonly entry: string,
-    private readonly localeDomains: string[] = []
+    private readonly entry: string
   ) {}
 
   protected abstract onMessage(message: TMessage): void | Promise<void>;
@@ -29,7 +27,7 @@ export abstract class WebViewBase<TMessage = unknown> {
         enableScripts: true,
         retainContextWhenHidden: true,
         ...(options || {}),
-        localResourceRoots: [vscode.Uri.file(this.resourceRoot)],
+        localResourceRoots: getWebviewLocalResourceRoots([vscode.Uri.file(this.resourceRoot)]),
       });
 
       this.webview.iconPath = vscode.Uri.file(path.join(this.resourceRoot, 'wpilib-icon-128.png'));
@@ -37,8 +35,7 @@ export abstract class WebViewBase<TMessage = unknown> {
         this.webview.webview,
         vscode.Uri.file(this.resourceRoot),
         this.entry,
-        ['icons.css', 'vscode-elements.css', 'main.css'],
-        Object.fromEntries(this.localeDomains.map((domain) => [domain, loadLocaleFile(domain)]))
+        ['icons.css', 'vscode-elements.css', 'main.css']
       );
 
       this.webview.webview.onDidReceiveMessage((message: TMessage) => this.onMessage(message));

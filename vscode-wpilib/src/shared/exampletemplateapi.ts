@@ -4,7 +4,6 @@ import { mkdir, readFile, writeFile } from 'fs/promises';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { ICreatorQuickPick, IExampleTemplateAPI, IExampleTemplateCreator } from '../api';
-import { localize as i18n } from '../locale';
 import { IPreferencesJson } from './preferencesjson';
 
 export class ExampleTemplateAPI implements IExampleTemplateAPI {
@@ -87,7 +86,7 @@ export class ExampleTemplateAPI implements IExampleTemplateAPI {
       }
     }
     vscode.window.showErrorMessage(
-      i18n('message', 'Please select project type, language, and base.')
+      vscode.l10n.t('Please select project type, language, and base.')
     );
     return false;
   }
