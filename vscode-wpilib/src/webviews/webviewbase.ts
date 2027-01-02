@@ -2,7 +2,7 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { getWebviewHtml } from './webviewHtml';
+import { getWebviewHtml, getWebviewLocalResourceRoots } from './webviewHtml';
 
 export abstract class WebViewBase<TMessage = unknown> {
   protected webview?: vscode.WebviewPanel;
@@ -27,7 +27,7 @@ export abstract class WebViewBase<TMessage = unknown> {
         enableScripts: true,
         retainContextWhenHidden: true,
         ...(options || {}),
-        localResourceRoots: [vscode.Uri.file(this.resourceRoot)],
+        localResourceRoots: getWebviewLocalResourceRoots([vscode.Uri.file(this.resourceRoot)]),
       });
 
       this.webview.iconPath = vscode.Uri.file(path.join(this.resourceRoot, 'wpilib-icon-128.png'));

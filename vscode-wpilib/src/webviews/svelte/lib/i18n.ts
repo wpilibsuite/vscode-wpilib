@@ -1,11 +1,15 @@
 import * as l10n from '@vscode/l10n';
 
-// Configures @vscode/l10n from the host-injected bundle.
-// Imported for side effects by each entry point.
 declare global {
   interface Window {
-    __wpilibL10nBundle?: l10n.l10nJsonFormat;
+    __wpilibL10nUri?: string;
   }
 }
 
-l10n.config({ contents: window.__wpilibL10nBundle ?? {} });
+if (window.__wpilibL10nUri) {
+  try {
+    await l10n.config({ uri: window.__wpilibL10nUri });
+  } catch (error) {
+    console.error('Failed to load the webview localization bundle.', error);
+  }
+}

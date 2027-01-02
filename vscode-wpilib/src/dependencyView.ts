@@ -11,7 +11,7 @@ import {
   DependencyViewResponse,
   InstalledDependency,
 } from './webviews/types/dependencyview';
-import { getWebviewHtml } from './webviews/webviewHtml';
+import { getWebviewHtml, getWebviewLocalResourceRoots } from './webviews/webviewHtml';
 
 const collator = Intl.Collator('en', { sensitivity: 'base' });
 const sort = (a: { name: string }, b: { name: string }) => collator.compare(a.name, b.name);
@@ -59,10 +59,10 @@ export class DependencyViewProvider implements vscode.WebviewViewProvider {
       // Allow scripts in the webview
       enableScripts: true,
 
-      localResourceRoots: [
+      localResourceRoots: getWebviewLocalResourceRoots([
         vscode.Uri.joinPath(this._extensionUri, 'resources', 'media'),
         vscode.Uri.joinPath(this._extensionUri, 'resources', 'dist'),
-      ],
+      ]),
     };
 
     this.wp = await this.externalApi.getPreferencesAPI().getFirstOrSelectedWorkspace();

@@ -20,8 +20,9 @@ export function getWebviewHtml(
 
   const stylesheets = css.map((file) => `<link rel="stylesheet" href="${uri('media', file)}" />`);
 
-  // Escape '<' so bundle contents cannot break out of the script tag.
-  const l10nBundle = JSON.stringify(vscode.l10n.bundle ?? {}).replace(/</g, '\\u003c');
+  const l10nUri = vscode.l10n.uri
+    ? JSON.stringify(webview.asWebviewUri(vscode.l10n.uri).toString())
+    : 'undefined';
 
   return `<!doctype html>
 <html lang="en">
@@ -32,8 +33,13 @@ export function getWebviewHtml(
   </head>
   <body>
     <div id="app" data-resource-base="${uri()}"></div>
-    <script>window.__wpilibL10nBundle = ${l10nBundle};</script>
+    <script>window.__wpilibL10nUri = ${l10nUri};</script>
     <script type="module" src="${uri('dist', `${entry}.js`)}"></script>
   </body>
 </html>`;
+}
+
+export function getWebviewLocalResourceRoots(resourceRoots: vscode.Uri[]): vscode.Uri[] {
+  const l10nUri = vscode.l10n.uri;
+  return l10nUri ? [...resourceRoots, vscode.Uri.joinPath(l10nUri, '..')] : resourceRoots;
 }

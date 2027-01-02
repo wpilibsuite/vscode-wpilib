@@ -2,7 +2,7 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { getWebviewHtml } from '../webviews/webviewHtml';
+import { getWebviewHtml, getWebviewLocalResourceRoots } from '../webviews/webviewHtml';
 import { IDisposable } from './shared/interfaces';
 import { IErrorMessage, IPrintMessage } from './shared/message';
 
@@ -15,10 +15,10 @@ export function createRioLogWindowView(resourceRoot: string, disposables: IDispo
       enableCommandUris: true,
       enableScripts: true,
       retainContextWhenHidden: true,
-      localResourceRoots: [
+      localResourceRoots: getWebviewLocalResourceRoots([
         vscode.Uri.file(path.join(resourceRoot, 'media')),
         vscode.Uri.file(path.join(resourceRoot, 'dist')),
-      ],
+      ]),
     }
   );
 
