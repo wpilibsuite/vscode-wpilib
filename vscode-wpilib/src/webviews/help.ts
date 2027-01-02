@@ -26,7 +26,7 @@ export class Help extends WebViewBase<HelpMessage> {
       case 'openDocumentation':
         vscode.commands.executeCommand(
           'vscode.open',
-          vscode.Uri.parse('https://docs.wpilib.org/en/latest')
+          vscode.Uri.parse('https://docs.wpilib.org/en/stable')
         );
         break;
     }

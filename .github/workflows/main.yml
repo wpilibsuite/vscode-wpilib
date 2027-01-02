@@ -118,6 +118,7 @@ jobs:
         with:
           body_path: ${{ github.workspace }}/.github/ReleaseBody.txt
           prerelease: true
+          generate_release_notes: true
           files: "artifacts/**/*"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
